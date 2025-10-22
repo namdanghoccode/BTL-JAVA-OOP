@@ -15,9 +15,10 @@ public class NavigationPanel extends JPanel {
             "All Department Info", "Add Department", "Update Department", "Delete Department",
             "Logout"
     };
-    private static final LinkedHashMap<String, JButton> map = new LinkedHashMap<>();
+    private final LinkedHashMap<String, JButton> buttonMap;
 
     public NavigationPanel() {
+        this.buttonMap = new LinkedHashMap<>();
         configurePanel();
         createAndAddButtons();
     }
@@ -36,12 +37,16 @@ public class NavigationPanel extends JPanel {
             btn.setBackground(BUTTON_COLOR);
             btn.setOpaque(true);
             btn.setBorderPainted(false);
-            map.put(label, btn);
+            this.buttonMap.put(label, btn);
             add(btn);
         }
     }
 
     public JButton getLogoutButton() {
-        return map.get("Logout");
+        return this.buttonMap.get("Logout");
+    }
+
+    public JButton getButton(String label) {
+        return this.buttonMap.get(label);
     }
 }

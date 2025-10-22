@@ -1,7 +1,6 @@
 package Java_project.Controller;
 
 import Java_project.View.*;
-import Java_project.Controller.*;
 import Java_project.Model.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

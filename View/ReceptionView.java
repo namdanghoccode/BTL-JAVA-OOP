@@ -39,6 +39,10 @@ public class ReceptionView extends JFrame {
         return this.navigationPanel;
     }
 
+    public ContentPanel getContentPanel() {
+        return contentPanel;
+    }
+
     public void setVisible(boolean visible){
         frame.setVisible(visible);
     }

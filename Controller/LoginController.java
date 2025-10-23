@@ -29,11 +29,11 @@ public class LoginController {
 
             // Dựa vào kết quả, yêu cầu View hiển thị thông báo
             if (isValid) {
-                loginView.showMessage("Đăng nhập thành công!");
+                loginView.showMessage("Login successful!");
                 ReceptionController receptionController = new ReceptionController();
                 loginView.dispose(); // Đóng cửa sổ login
             } else {
-                loginView.showMessage("Sai tên đăng nhập hoặc mật khẩu!");
+                loginView.showMessage("Wrong username or password!");
             }
         }
     }

@@ -44,16 +44,16 @@ public class UpdateRoomController {
 
             // --- 2. Kiểm tra (validate) dữ liệu ---
             if (roomNO == null || roomNO.trim().isEmpty()) {
-                JOptionPane.showMessageDialog(view, "Lỗi: Không tìm thấy Số phòng. Không thể cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Error: Room Number not found. Cannot update.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             if (price <= 0) {
-                JOptionPane.showMessageDialog(view, "Giá phòng phải là một số dương.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Room price must be a positive number.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             if (availableBeds > totalBeds) {
-                JOptionPane.showMessageDialog(view, "Số giường trống không thể lớn hơn tổng số giường.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Available beds cannot be greater than total beds.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -62,18 +62,18 @@ public class UpdateRoomController {
 
             // 4. Phản hồi cho người dùng
             if (success) {
-                JOptionPane.showMessageDialog(view, "Cập nhật phòng thành công!", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Room updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
 
                 // Tự động làm mới JTable bên RoomView
                 roomController.loadData();
             } else {
-                JOptionPane.showMessageDialog(view, "Cập nhật thất bại. Vui lòng thử lại.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Update failed. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(view, "Lỗi: Định dạng dữ liệu không hợp lệ. Không thể cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Error: Invalid data format. Cannot update.", "Error", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(view, "Đã xảy ra lỗi: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -83,7 +83,7 @@ public class UpdateRoomController {
      */
     private void resetForm() {
         // Đặt lại các giá trị như trong constructor của UpdateRoomView
-        view.getIdField().setText("(Chọn phòng để sửa)");
+        view.getIdField().setText("(Select room to edit)");
         view.getRoomNoField().setText("");
         view.getRoomTypeCombo().setSelectedIndex(0);
         view.getPriceSpinner().setValue(10000);

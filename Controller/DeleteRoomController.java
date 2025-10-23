@@ -35,15 +35,15 @@ public class DeleteRoomController {
 
         // 2. Kiểm tra (validate) dữ liệu đầu vào
         if (roomNo == null || roomNo.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(view, "Vui lòng nhập số phòng.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Please enter the Room Number.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         // 3. HỎI XÁC NHẬN (Bước quan trọng nhất khi xóa)
         int choice = JOptionPane.showConfirmDialog(
                 view, // Hiển thị dialog đè lên panel hiện tại
-                "Bạn có chắc chắn muốn xóa phòng '" + roomNo + "' không?\nThao tác này không thể hoàn tác.",
-                "Xác nhận xóa",
+                "Are you sure you want to delete room '" + roomNo + "'?\nThis action cannot be undone.",
+                "Confirm Deletion",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
         );
@@ -58,7 +58,7 @@ public class DeleteRoomController {
 
         // 6. Thông báo kết quả cho người dùng
         if (success) {
-            JOptionPane.showMessageDialog(view, "Đã xóa phòng '" + roomNo + "' thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Room '" + roomNo + "' has been deleted successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
 
             // Tự động làm mới JTable ở panel "All Room Info"
             if (roomController != null) {
@@ -68,7 +68,7 @@ public class DeleteRoomController {
             // Xóa văn bản (text) khỏi trường tìm kiếm
             view.resetForm();
         } else {
-            JOptionPane.showMessageDialog(view, "Xóa thất bại. Không tìm thấy phòng '" + roomNo + "' hoặc có lỗi CSDL.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Delete failed. Room '" + roomNo + "' not found or a database error occurred.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

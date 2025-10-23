@@ -168,16 +168,6 @@ public class AddRoomView extends JPanel {
         gbc.anchor = GridBagConstraints.WEST;
         add(availableBedsSpinner, gbc);
 
-        // ----- Hàng 6: Status -----
-        gbc.gridx = 0;
-        gbc.gridy = 6; // <-- Thay đổi
-        gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Trạng thái:", labelFont), gbc);
-
-        gbc.gridx = 1;
-        gbc.anchor = GridBagConstraints.WEST;
-        add(statusCombo, gbc);
-
         // ----- Hàng 7: Các nút bấm -----
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
         buttonPanel.setBackground(Color.WHITE); // Nền panel nút phải trong suốt

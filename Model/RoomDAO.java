@@ -67,4 +67,27 @@ public class RoomDAO {
         // 4. Trả về model đã hoàn chỉnh
         return model;
     }
+
+    // Thêm một bản ghi vào cơ sở dữ liệu
+    public boolean addRoom(String roomNo, String roomType, int price, int totalBeds, int availableBeds, String status) {
+        try(Connection conn = DatabaseConnector.getConnection()) {
+            String sqlQuery = "INSERT INTO Room (RoomNo, RoomType, PricePerDay, TotalBeds, AvailableBeds) VALUES ("
+                    + "'" + roomNo + "', "
+                    + "'" + roomType + "', "
+                    + price + ", "
+                    + totalBeds + ", "
+                    + availableBeds
+                    + ")";
+
+            Statement statement = conn.createStatement();
+
+            int rowAffected = statement.executeUpdate(sqlQuery);
+
+            return rowAffected > 0;
+
+        } catch(SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

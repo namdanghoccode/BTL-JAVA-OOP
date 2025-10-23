@@ -16,7 +16,10 @@ public class ReceptionController {
     private AddRoomView addRoomView;
     private ContentPanel mainContentPanel;
 
-    private RoomController roomController; // <-- LỖI 3: Thêm biến này
+    private RoomController roomController;
+    private AddRoomController addRoomController;
+
+    private RoomDAO roomDAO;
 
     private final Map<String, Runnable> actionMap = new HashMap<>();
     private ButtonController navigationButtonController;
@@ -43,10 +46,13 @@ public class ReceptionController {
 
     // Khởi tạo tất cả các View/Panel con và Controller tương ứng của chúng.
     private void initializeSubModules() {
+        this.roomDAO = new RoomDAO();
+
         this.roomView = new RoomView();
-        this.roomController = new RoomController(this.roomView, new RoomDAO());
+        this.roomController = new RoomController(this.roomView, this.roomDAO);
 
         this.addRoomView = new AddRoomView();
+        this.addRoomController = new AddRoomController(this.addRoomView, this.roomDAO, this.roomController);
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.

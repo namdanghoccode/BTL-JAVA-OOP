@@ -4,10 +4,9 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
 
-// 1. Đặt tên là "Base..." và khai báo là "abstract"
 public abstract class BaseRoomForm extends JPanel {
 
-    // 2. Đổi các component thành "protected"
+    // Components
     protected JTextField idField;
     protected JTextField roomNoField;
     protected JComboBox<String> roomTypeCombo;
@@ -18,25 +17,28 @@ public abstract class BaseRoomForm extends JPanel {
     protected JButton saveButton;
     protected JButton cancelButton;
 
+    // Styling Constants
     protected final Font labelFont = new Font("Segoe UI", Font.BOLD, 14);
     protected final Font componentFont = new Font("Segoe UI", Font.PLAIN, 14);
+    protected final Color saveButtonColor = new Color(0x004D4D);
+    protected final Color cancelButtonColor = new Color(0xD32F2F);
+    protected final Color disabledBgColor = new Color(0xEEEEEE);
+    protected final Color panelBgColor = Color.WHITE;
+    protected final Dimension panelSize = new Dimension(800, 500);
 
     /**
-     * Constructor cho lớp cha.
-     * @param titleText        Tiêu đề của panel (vd: "Thêm phòng")
-     * @param saveButtonText   Chữ trên nút lưu (vd: "Lưu lại")
+     * Constructor
      */
     public BaseRoomForm(String titleText, String saveButtonText) {
-        setLayout(new GridBagLayout());
-        initializeComponents(saveButtonText); // 3. Truyền saveButtonText vào
-        applyStyling(titleText);          // 4. Truyền titleText vào
+        initComponents(saveButtonText); //
+        styleComponents(titleText);     //
         layoutComponents();
     }
 
     /**
-     * Khởi tạo component, nhận text của nút "Lưu" làm tham số.
+     * Chỉ khởi tạo các đối tượng (ĐỔI TÊN HÀM)
      */
-    private void initializeComponents(String saveButtonText) {
+    private void initComponents(String saveButtonText) {
         idField = new JTextField(15);
         roomNoField = new JTextField(15);
 
@@ -50,20 +52,18 @@ public abstract class BaseRoomForm extends JPanel {
         String[] statuses = {"Available", "Full", "Under Maintenance"};
         statusCombo = new JComboBox<>(statuses);
 
-        saveButton = new JButton(saveButtonText); // 5. Dùng text từ tham số
+        saveButton = new JButton(saveButtonText);
         cancelButton = new JButton("Cancel");
     }
 
     /**
-     * Áp dụng styling, nhận text của Tiêu đề làm tham số.
+     * Tập trung code styling (ĐỔI TÊN HÀM)
      */
-    private void applyStyling(String titleText) {
-        setPreferredSize(new Dimension(800, 500));
-        setBackground(Color.WHITE);
-
+    private void styleComponents(String titleText) {
+        // 1. Panel chính
+        setPreferredSize(panelSize);
+        setBackground(panelBgColor);
         Border padding = BorderFactory.createEmptyBorder(10, 10, 10, 10);
-
-        // 6. Dùng titleText từ tham số
         Border title = BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY),
                 titleText,
@@ -73,11 +73,11 @@ public abstract class BaseRoomForm extends JPanel {
         );
         setBorder(BorderFactory.createCompoundBorder(padding, title));
 
-        // Styling chung (giữ nguyên)
+        // 2. Components
         idField.setText("Auto create");
         idField.setEditable(false);
         idField.setFont(componentFont);
-        idField.setBackground(new Color(0xEEEEEE));
+        idField.setBackground(disabledBgColor);
 
         roomNoField.setFont(componentFont);
         roomTypeCombo.setFont(componentFont);
@@ -87,18 +87,19 @@ public abstract class BaseRoomForm extends JPanel {
         statusCombo.setFont(componentFont);
 
         saveButton.setFont(labelFont);
-        saveButton.setBackground(new Color(0x004D4D));
+        saveButton.setBackground(saveButtonColor);
         saveButton.setForeground(Color.WHITE);
 
         cancelButton.setFont(labelFont);
-        cancelButton.setBackground(new Color(0xD32F2F));
+        cancelButton.setBackground(cancelButtonColor);
         cancelButton.setForeground(Color.WHITE);
     }
 
     /**
-     * Sắp xếp layout (giữ nguyên y hệt)
+     * Tập trung code layout (Giữ nguyên)
      */
     private void layoutComponents() {
+        setLayout(new GridBagLayout()); // Chuyển layout setup lên đầu
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 8, 8, 8);
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -115,27 +116,31 @@ public abstract class BaseRoomForm extends JPanel {
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(roomNoField, gbc);
 
-        // (Các hàng còn lại y hệt)
+        // Hàng 2: RoomType
         gbc.gridx = 0; gbc.gridy = 2; gbc.anchor = GridBagConstraints.EAST;
         add(createLabel("Room type:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(roomTypeCombo, gbc);
 
+        // Hàng 3: Price
         gbc.gridx = 0; gbc.gridy = 3; gbc.anchor = GridBagConstraints.EAST;
         add(createLabel("Price per day:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(priceSpinner, gbc);
 
+        // Hàng 4: TotalBeds
         gbc.gridx = 0; gbc.gridy = 4; gbc.anchor = GridBagConstraints.EAST;
         add(createLabel("Total beds:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(totalBedsSpinner, gbc);
 
+        // Hàng 5: AvailableBeds
         gbc.gridx = 0; gbc.gridy = 5; gbc.anchor = GridBagConstraints.EAST;
         add(createLabel("Available beds:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(availableBedsSpinner, gbc);
 
+        // Hàng 6: Status
         gbc.gridx = 0; gbc.gridy = 6; gbc.anchor = GridBagConstraints.EAST;
         add(createLabel("Status:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
@@ -153,13 +158,14 @@ public abstract class BaseRoomForm extends JPanel {
         add(buttonPanel, gbc);
     }
 
+    // Hàm helper
     private JLabel createLabel(String text, Font font) {
         JLabel label = new JLabel(text);
         label.setFont(font);
         return label;
     }
 
-    // --- GETTERS ---
+    // GETTERS
     public JTextField getIdField() { return idField; }
     public JTextField getRoomNoField() { return roomNoField; }
     public JComboBox<String> getRoomTypeCombo() { return roomTypeCombo; }

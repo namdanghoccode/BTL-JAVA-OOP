@@ -1,6 +1,6 @@
 package Java_project.Pattern;
 
-// Đây là class để chứa dữ liệu phòng
+// Class để chứa dữ liệu phòng
 public class Room {
     private int id;
     private String roomNo;
@@ -10,8 +10,7 @@ public class Room {
     private int availableBeds;
     private String status;
 
-    // (Thêm constructor, getters và setters đầy đủ ở đây)
-    // Ví dụ một constructor đầy đủ:
+    // Thêm constructor
     public Room(int id, String roomNo, String roomType, int price, int totalBeds, int availableBeds, String status) {
         this.id = id;
         this.roomNo = roomNo;
@@ -22,7 +21,7 @@ public class Room {
         this.status = status;
     }
 
-    // --- Ví dụ Getters ---
+    // Getters
     public int getId() { return id; }
     public String getRoomNo() { return roomNo; }
     public String getRoomType() { return roomType; }

@@ -17,6 +17,7 @@ public class LogoutController {
         initListeners();
     }
 
+    // Tạo ra các trình lắng nghe
     public void initListeners() {
        JButton quitButton = this.logoutView.getQuitButton();
        quitButton.addActionListener(e -> performLogout());
@@ -25,10 +26,12 @@ public class LogoutController {
        backButton.addActionListener(e -> hideLogoutDialog());
     }
 
+    // Ẩn dialog Logout
     public void hideLogoutDialog() {
         this.logoutView.dispose();
     }
 
+    // Thực hiện hành động Log out
     public void performLogout() {
         this.logoutView.dispose();
         this.receptionView.dispose();

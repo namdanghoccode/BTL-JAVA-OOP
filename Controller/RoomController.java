@@ -16,26 +16,26 @@ public class RoomController {
     }
 
     /**
-     * This public method is called by ReceptionController
-     * when the user clicks the "All Room Info" button.
+     * Phương thức public này được ReceptionController gọi
+     * khi người dùng nhấn nút "All Room Info".
      */
     public void loadData() {
         try {
-            // 1. Call DAO to get data (already as a TableModel)
-            // (Based on the RoomDAO.java you provided, this method throws SQLException)
+            // 1. Gọi DAO để lấy dữ liệu (đã là TableModel)
+            // (Dựa trên RoomDAO.java bạn cung cấp, phương thức này ném SQLException)
             DefaultTableModel model = dao.getAllRooms();
 
-            // 2. Update the JTable in the View with the new model
+            // 2. Cập nhật model mới cho JTable trong View
             view.getRoomTable().setModel(model);
 
         } catch (SQLException ex) {
-            // 3. If there is an error (DB down, wrong password, etc.),
-            // show an error message to the user.
-            ex.printStackTrace(); // Print stack trace to console for debugging
+            // 3. Nếu có lỗi (CSDL sập, sai mật khẩu...),
+            // hiển thị thông báo lỗi cho người dùng.
+            ex.printStackTrace(); // In lỗi ra console để debug
             JOptionPane.showMessageDialog(
-                    view, // Display on top of the view's panel
-                    "Error loading data from the database:\n" + ex.getMessage(),
-                    "Database Error",
+                    view, // Hiển thị trên panel của view
+                    "Lỗi khi tải dữ liệu từ cơ sở dữ liệu:\n" + ex.getMessage(),
+                    "Lỗi CSDL",
                     JOptionPane.ERROR_MESSAGE
             );
         }

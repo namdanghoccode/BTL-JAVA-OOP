@@ -15,14 +15,16 @@ public class NavigationPanel extends JPanel {
             "All Department Info", "Add Department", "Update Department", "Delete Department",
             "Logout"
     };
-    private final LinkedHashMap<String, JButton> buttonMap;
+    private final LinkedHashMap<String, JButton> buttonMap; // Dùng để liên mapping tên nút với nút bấm
 
+    // Hàm khởi tạo
     public NavigationPanel() {
         this.buttonMap = new LinkedHashMap<>();
         configurePanel();
         createAndAddButtons();
     }
 
+    // Panel setting
     private void configurePanel() {
         GridLayout gridLayout = new GridLayout(0, 4, 10, 10);
         setLayout(gridLayout);
@@ -30,6 +32,7 @@ public class NavigationPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0)); // Padding
     }
 
+    // Hàm tạo và thêm nút vào giao diện (Navigation Panel)
     private void createAndAddButtons() {
         for (String label : BUTTON_LABELS) {
             JButton btn = new JButton(label);
@@ -42,15 +45,8 @@ public class NavigationPanel extends JPanel {
         }
     }
 
-    public JButton getLogoutButton() {
-        return this.buttonMap.get("Logout");
-    }
-
+    // Gettters
     public LinkedHashMap<String, JButton> getButtonMap() {
         return this.buttonMap;
-    }
-
-    public JButton getButtonMap(String label) {
-        return this.buttonMap.get(label);
     }
 }

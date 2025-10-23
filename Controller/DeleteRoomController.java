@@ -8,67 +8,67 @@ import javax.swing.*;
 public class DeleteRoomController {
     private final DeleteRoomView view;
     private final RoomDAO dao;
-    private final RoomController roomController; // Needed to refresh the JTable
+    private final RoomController roomController; // Cần để làm mới (refresh) JTable
 
     public DeleteRoomController(DeleteRoomView view, RoomDAO dao, RoomController roomController) {
         this.view = view;
         this.dao = dao;
         this.roomController = roomController;
 
-        // Attach event listeners upon initialization
+        // Gắn trình lắng nghe sự kiện ngay khi khởi tạo
         attachListeners();
     }
 
     /**
-     * Attaches the listener for the "Delete" button.
+     * Gắn trình lắng nghe cho nút "Xóa".
      */
     private void attachListeners() {
         view.getDeleteButton().addActionListener(e -> processDelete());
     }
 
     /**
-     * Handles the entire logic when the user clicks the "Delete" button.
+     * Xử lý toàn bộ logic khi người dùng nhấn nút "Xóa".
      */
     private void processDelete() {
-        // 1. Get the room number from the text field
+        // 1. Lấy số phòng từ trường văn bản (text field)
         String roomNo = view.getRoomNoField().getText();
 
-        // 2. Validate the input
+        // 2. Kiểm tra (validate) dữ liệu đầu vào
         if (roomNo == null || roomNo.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(view, "Please enter the Room Number.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Vui lòng nhập số phòng.", "Lỗi", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 3. ASK FOR CONFIRMATION (The most important step for deletion)
+        // 3. HỎI XÁC NHẬN (Bước quan trọng nhất khi xóa)
         int choice = JOptionPane.showConfirmDialog(
-                view, // Display the dialog over the current panel
-                "Are you sure you want to delete room '" + roomNo + "'?\nThis action cannot be undone.",
-                "Confirm Deletion",
+                view, // Hiển thị dialog đè lên panel hiện tại
+                "Bạn có chắc chắn muốn xóa phòng '" + roomNo + "' không?\nThao tác này không thể hoàn tác.",
+                "Xác nhận xóa",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
         );
 
-        // 4. If the user does not select "YES", stop
+        // 4. Nếu người dùng không chọn "YES", thì dừng lại
         if (choice != JOptionPane.YES_OPTION) {
             return;
         }
 
-        // 5. Call the DAO to perform the deletion
+        // 5. Gọi DAO để thực hiện xóa
         boolean success = dao.deleteRoom(roomNo.trim());
 
-        // 6. Notify the user of the result
+        // 6. Thông báo kết quả cho người dùng
         if (success) {
-            JOptionPane.showMessageDialog(view, "Room '" + roomNo + "' has been deleted successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Đã xóa phòng '" + roomNo + "' thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
 
-            // Automatically refresh the JTable in the "All Room Info" panel
+            // Tự động làm mới JTable ở panel "All Room Info"
             if (roomController != null) {
                 roomController.loadData();
             }
 
-            // Clear the text from the search field
+            // Xóa văn bản (text) khỏi trường tìm kiếm
             view.resetForm();
         } else {
-            JOptionPane.showMessageDialog(view, "Delete failed. Room '" + roomNo + "' not found or a database error occurred.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Xóa thất bại. Không tìm thấy phòng '" + roomNo + "' hoặc có lỗi CSDL.", "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

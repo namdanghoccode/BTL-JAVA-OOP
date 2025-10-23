@@ -11,7 +11,6 @@ public class RoomDAO {
 
     /**
      * Lấy tất cả các phòng.
-     * THAY ĐỔI: Thêm 'throws SQLException' vào chữ ký phương thức.
      */
     public DefaultTableModel getAllRooms() throws SQLException {
         String sqlQuery = "select * from room";
@@ -32,7 +31,7 @@ public class RoomDAO {
     }
 
     /**
-     * Phương thức helper để xây dựng TableModel (không thay đổi)
+     * Phương thức helper để xây dựng TableModel
      */
     private DefaultTableModel buildTableModel(ResultSet rs) throws SQLException {
         ResultSetMetaData metaData = rs.getMetaData();
@@ -69,7 +68,6 @@ public class RoomDAO {
         return model;
     }
 
-    // Thêm một bản ghi vào cơ sở dữ liệu
     public boolean addRoom(String roomNo, String roomType, int price, int totalBeds, int availableBeds, String status) {
         try(Connection conn = DatabaseConnector.getConnection()) {
             String sqlQuery = "INSERT INTO Room (RoomNo, RoomType, PricePerDay, TotalBeds, AvailableBeds) VALUES ("

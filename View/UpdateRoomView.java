@@ -10,6 +10,7 @@ public class UpdateRoomView extends BaseRoomForm{
         statusCombo.setEnabled(false);
     }
 
+    // Gán dữ liệu cho các trường khi tìm thấy phòng để cập nhật
     public void setRoomData(int id, String roomNo, String roomType, int price, int totalBeds, int availableBeds) {
         idField.setText(String.valueOf(id));
         roomNoField.setText(roomNo);

@@ -13,27 +13,27 @@ public class LoginController {
         this.loginView = view;
         this.userDAO = dao;
 
-        // Assign the event handler from the Controller to the View's login button
+        // Gán trình xử lý sự kiện từ Controller cho nút login của View
         this.loginView.addLoginListener(new LoginListener());
     }
 
-    // Inner class to handle the login button click event
+    // Lớp nội (inner class) để xử lý sự kiện click nút login
     class LoginListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             String username = loginView.getUsername();
             String password = loginView.getUserPassword();
 
-            // Call the DAO to check the credentials
+            // Gọi DAO để kiểm tra thông tin
             boolean isValid = userDAO.validateUser(username, password);
 
-            // Based on the result, ask the View to display a message
+            // Dựa vào kết quả, yêu cầu View hiển thị thông báo
             if (isValid) {
-                loginView.showMessage("Login successful!");
+                loginView.showMessage("Đăng nhập thành công!");
                 ReceptionController receptionController = new ReceptionController();
-                loginView.dispose();
+                loginView.dispose(); // Đóng cửa sổ login
             } else {
-                loginView.showMessage("Invalid username or password!");
+                loginView.showMessage("Sai tên đăng nhập hoặc mật khẩu!");
             }
         }
     }

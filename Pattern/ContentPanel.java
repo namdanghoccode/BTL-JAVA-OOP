@@ -10,11 +10,12 @@ public class ContentPanel extends JPanel {
         setPreferredSize(new Dimension(1525, 670));
     }
 
+    // Hàm hiển thị khung giao diện
     public void showPanel(JPanel panel) {
         // Xóa tất cả component cũ
         removeAll();
 
-        // Thêm panel mới vào với GridBagConstraints rỗng (sẽ tự động căn giữa)
+        // Thêm panel mới vào
         add(panel, new GridBagConstraints());
 
         // Vẽ lại giao diện

@@ -17,25 +17,29 @@ public class ReceptionController {
     private UpdateRoomView updateRoomView;
     private DeleteRoomView deleteRoomView;
 
+    private ButtonController navigationButtonController;
     private RoomController roomController;
     private AddRoomController addRoomController;
-    private ButtonController navigationButtonController;
     private FindForUpdateController findForUpdateController;
     private UpdateRoomController updateRoomController;
     private DeleteRoomController deleteRoomController;
 
     private RoomDAO roomDAO;
 
-    private ContentPanel mainContentPanel;
+    private ContentPanel mainContentPanel; // Nơi hiển thị các chức năng
 
-    private final Map<String, Runnable> actionMap = new HashMap<>();
+    private final Map<String, Runnable> actionMap = new HashMap<>(); // Mapping tên hành động và các hành động
 
 
 
     public ReceptionController() {
+        // Tạo ra giao diện trang Reception
         this.receptionView = new ReceptionView();
+
+        // Tạo ra giao diện dialog Log Out
         this.logoutView = new LogoutView(this.receptionView.getFrame());
 
+        // Tạo ra giao diện để thực hiện hành động trong Content panel
         this.mainContentPanel = this.receptionView.getContentPanel();
 
         initializeSubModules();
@@ -43,12 +47,12 @@ public class ReceptionController {
 
         // Gắn các hành động
         NavigationPanel navPanel = this.receptionView.getNavigationPanel();
-        this.navigationButtonController = new ButtonController(
-                navPanel.getButtonMap(),
-                this.actionMap
-        );
+        this.navigationButtonController = new ButtonController(navPanel.getButtonMap(), this.actionMap);
+
+        // Thực hiện các hành động
         this.navigationButtonController.attachListeners();
 
+        // Cho trang Reception hiện ra
         this.receptionView.setVisible(true);
     }
 
@@ -72,7 +76,7 @@ public class ReceptionController {
         this.deleteRoomController = new DeleteRoomController(this.deleteRoomView, this.roomDAO, this.roomController);
     }
 
-    // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.
+    // Định nghĩa tất cả các hành động và đưa vào actionMap.
     private void defineActions() {
         actionMap.put("All Room Info", () -> {
             showPanelInContentArea(this.roomView);
@@ -85,14 +89,17 @@ public class ReceptionController {
         actionMap.put("Logout", this::showLogoutDialog);
     }
 
+    // Getter
     public UpdateRoomView getUpdateRoomView() {
             return this.updateRoomView;
     }
 
+    // Hiển thị ra khung giao diện của các nút
     public void showPanelInContentArea(JPanel panel) {
         mainContentPanel.showPanel(panel);
     }
 
+    // Hiển thị ra khung giao diện của nút Log out
     private void showLogoutDialog() {
         LogoutView logoutView = new LogoutView(this.receptionView.getFrame());
         new LogoutController(logoutView, this.receptionView);

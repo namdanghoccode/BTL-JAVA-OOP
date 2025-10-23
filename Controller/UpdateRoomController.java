@@ -1,95 +1,89 @@
 package Java_project.Controller;
 
 import Java_project.Model.RoomDAO;
-import Java_project.View.UpdateRoomView; // Assuming you have this file
+import Java_project.View.UpdateRoomView; // Giả sử bạn đã có file này
 import javax.swing.*;
 
 public class UpdateRoomController {
 
     private final UpdateRoomView view;
     private final RoomDAO dao;
-    private final RoomController roomController; // To refresh the main JTable
+    private final RoomController roomController; // Để làm mới (refresh) JTable chính
 
     /**
-     * Constructor for UpdateRoomController.
-     *
-     * @param view           The update view (UpdateRoomView)
-     * @param dao            The DAO (RoomDAO)
-     * @param roomController The main controller (to call loadData() after update)
+     * Constructor cho UpdateRoomController.
      */
     public UpdateRoomController(UpdateRoomView view, RoomDAO dao, RoomController roomController) {
         this.view = view;
         this.dao = dao;
         this.roomController = roomController;
 
-        // Attach listeners
+        // Gắn các trình lắng nghe
         attachListeners();
     }
 
     private void attachListeners() {
-        // "Update" button (variable name saveButton in UpdateRoomView)
+        // Nút "Cập nhật" (tên biến là saveButton trong UpdateRoomView)
         view.getSaveButton().addActionListener(e -> saveUpdatedRoom());
 
-        // "Cancel" button
+        // Nút "Hủy bỏ"
         view.getCancelButton().addActionListener(e -> resetForm());
     }
 
     /**
-     * Gets data from the form, validates it, and calls DAO to update the database.
+     * Lấy dữ liệu từ form, kiểm tra (validate) và gọi DAO để cập nhật CSDL.
      */
     private void saveUpdatedRoom() {
         try {
-            // --- 1. Get data from View ---
+            // --- 1. Lấy dữ liệu từ View ---
             String roomNO = view.getRoomNoField().getText();
             String roomType = (String) view.getRoomTypeCombo().getSelectedItem();
             int price = (Integer) view.getPriceSpinner().getValue();
             int totalBeds = (Integer) view.getTotalBedsSpinner().getValue();
             int availableBeds = (Integer) view.getAvailableBedsSpinner().getValue();
 
-            // --- 2. Validate data ---
+            // --- 2. Kiểm tra (validate) dữ liệu ---
             if (roomNO == null || roomNO.trim().isEmpty()) {
-                JOptionPane.showMessageDialog(view, "Error: Room Number not found. Cannot update.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Lỗi: Không tìm thấy Số phòng. Không thể cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             if (price <= 0) {
-                JOptionPane.showMessageDialog(view, "Room price must be a positive number.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Giá phòng phải là một số dương.", "Lỗi", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             if (availableBeds > totalBeds) {
-                JOptionPane.showMessageDialog(view, "Available beds cannot be greater than total beds.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Số giường trống không thể lớn hơn tổng số giường.", "Lỗi", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
-            // --- 3. Call DAO to update ---
-            // Note: We are not updating the RoomNo
+            // 3. Gọi DAO để cập nhật
             boolean success = dao.updateRoom(roomNO, roomType, price, totalBeds, availableBeds);
 
-            // --- 4. Respond to user ---
+            // 4. Phản hồi cho người dùng
             if (success) {
-                JOptionPane.showMessageDialog(view, "Room updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Cập nhật phòng thành công!", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
 
-                // Automatically refresh the JTable in RoomView
+                // Tự động làm mới JTable bên RoomView
                 roomController.loadData();
             } else {
-                JOptionPane.showMessageDialog(view, "Update failed. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Cập nhật thất bại. Vui lòng thử lại.", "Lỗi", JOptionPane.ERROR_MESSAGE);
             }
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(view, "Error: Invalid data format. Cannot update.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Lỗi: Định dạng dữ liệu không hợp lệ. Không thể cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(view, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Đã xảy ra lỗi: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
 
     /**
-     * Resets the form to its initial state.
-     * (This can be customized, e.g., switch back to the RoomView panel)
+     * Đặt lại form về trạng thái ban đầu.
      */
     private void resetForm() {
-        // Reset values as in the UpdateRoomView constructor
-        view.getIdField().setText("(Select room to edit)");
+        // Đặt lại các giá trị như trong constructor của UpdateRoomView
+        view.getIdField().setText("(Chọn phòng để sửa)");
         view.getRoomNoField().setText("");
         view.getRoomTypeCombo().setSelectedIndex(0);
         view.getPriceSpinner().setValue(10000);

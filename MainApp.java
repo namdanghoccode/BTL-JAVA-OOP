@@ -18,7 +18,7 @@ public class MainApp {
                 // Liên kết chúng lại bằng Controller
                 new LoginController(view, dao);
 
-                // Hiển thị giao diện
+                // Hiển thị giao diện / Chạy chương trình
                 view.setVisible(true);
             }
         });

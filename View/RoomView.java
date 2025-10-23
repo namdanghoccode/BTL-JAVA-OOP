@@ -56,11 +56,9 @@ public class RoomView extends JPanel {
         add(scrollPane, gbc);
     }
 
-    /**
-     * Phương thức riêng tư để gom tất cả các cài đặt làm đẹp JTable
-     */
+    // Làm đẹp cho Table
     private void styleTable() {
-        // --- 1. Làm đẹp Header (Tiêu đề cột) ---
+        // 1. Làm đẹp Header
         JTableHeader header = roomTable.getTableHeader();
         header.setFont(new Font("Segoe UI", Font.BOLD, 14));
         header.setOpaque(false);
@@ -68,7 +66,7 @@ public class RoomView extends JPanel {
         header.setForeground(Color.WHITE); // Chữ màu trắng
         header.setReorderingAllowed(false); // Không cho kéo thả cột (đã có)
 
-        // --- 2. Làm đẹp Nội dung Bảng ---
+        // 2. Làm đẹp Nội dung Bảng
         roomTable.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         roomTable.setRowHeight(28); // Tăng chiều cao hàng
         roomTable.setFillsViewportHeight(true); // Đảm bảo bảng lấp đầy JScrollPane
@@ -82,7 +80,7 @@ public class RoomView extends JPanel {
         roomTable.setShowGrid(true);
         roomTable.setGridColor(Color.LIGHT_GRAY);
 
-        // --- 3. Canh giữa nội dung một số cột ---
+        // 3. Canh giữa nội dung một số cột
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -91,19 +89,17 @@ public class RoomView extends JPanel {
         roomTable.getColumnModel().getColumn(3).setCellRenderer(centerRenderer); // TotalBeds
         roomTable.getColumnModel().getColumn(4).setCellRenderer(centerRenderer); // AvailableBeds
 
-        // --- 4. Thêm màu xen kẽ (Zebra Striping) ---
+        // 4. Thêm màu xen kẽ (Zebra Striping)
         // Sử dụng một custom renderer (xem class bên dưới)
         roomTable.setDefaultRenderer(Object.class, new EvenOddRenderer());
     }
 
-    // --- GETTERS ---
+    // Getters
     public JTable getRoomTable() {
         return roomTable;
     }
 
-    /**
-     * Một lớp nội (inner class) để render các hàng với màu xen kẽ (chẵn/lẻ)
-     */
+    // Render các hàng để có màu xem kẽ
     private static class EvenOddRenderer extends DefaultTableCellRenderer {
 
         private final Color ODD_ROW_COLOR = new Color(0xF2F2F2); // Màu xám rất nhạt

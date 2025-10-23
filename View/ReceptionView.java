@@ -31,6 +31,7 @@ public class ReceptionView extends JFrame {
         frame.setLocationRelativeTo(null);
     }
 
+    // Getters
     public JFrame getFrame() {
         return this.frame;
     }
@@ -43,10 +44,12 @@ public class ReceptionView extends JFrame {
         return contentPanel;
     }
 
+    // Hàm hiện reception
     public void setVisible(boolean visible){
         frame.setVisible(visible);
     }
 
+    // Hàm ẩn reception
     public void dispose() {
         frame.dispose();
     }

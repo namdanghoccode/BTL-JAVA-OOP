@@ -23,9 +23,12 @@ public class AddRoomController {
         view.getCancelButton().addActionListener(e -> clearForm());
     }
 
+    /**
+     * Lưu dữ liệu
+     */
     private void saveRoom() {
         try {
-            // --- 1. Get data from View (including RoomNo) ---
+            // 1. Get data from View (including RoomNo)
             String roomNo = view.getRoomNoField().getText(); // <-- Get new data
             String roomType = (String) view.getRoomTypeCombo().getSelectedItem();
             int price = (Integer) view.getPriceSpinner().getValue();
@@ -33,7 +36,7 @@ public class AddRoomController {
             int availableBeds = (Integer) view.getAvailableBedsSpinner().getValue();
             String status = (String) view.getStatusCombo().getSelectedItem();
 
-            // --- 2. Validate data ---
+            // 2. Validate data
             if (roomNo == null || roomNo.trim().isEmpty()) { // <-- Check RoomNo
                 JOptionPane.showMessageDialog(view, "Please enter the Room Number.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -68,10 +71,10 @@ public class AddRoomController {
     }
 
     /**
-     * Resets all fields in the form to their default values.
+     * Xóa tất cả dữ liệu các trường
      */
     private void clearForm() {
-        view.getRoomNoField().setText(""); // <-- Clear RoomNo
+        view.getRoomNoField().setText("");
         view.getRoomTypeCombo().setSelectedIndex(0);
         view.getPriceSpinner().setValue(10000);
         view.getTotalBedsSpinner().setValue(1);

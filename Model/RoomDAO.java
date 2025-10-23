@@ -1,6 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector; // Đảm bảo class này tồn tại và đúng tên
+import Java_project.Pattern.Room;
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
@@ -89,5 +90,36 @@ public class RoomDAO {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public Room getRoomByNumber(String roomNo) {
+        String query = "SELECT * FROM room WHERE RoomNo = ?";
+        Room room = null;
+
+        // Giả sử bạn có một lớp DBConnection để lấy kết nối
+        try (Connection conn = DatabaseConnector.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, roomNo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    // Lấy dữ liệu từ CSDL
+                    int id = rs.getInt("ID"); // Tên cột ID của bạn
+                    String type = rs.getString("RoomType");
+                    int price = rs.getInt("PricePerDay");
+                    int totalBeds = rs.getInt("TotalBeds");
+                    int availableBeds = rs.getInt("AvailableBeds");
+                    String status = rs.getString("Status");
+
+                    // Tạo đối tượng Room
+                    room = new Room(id, roomNo, type, price, totalBeds, availableBeds, status);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return room;
     }
 }

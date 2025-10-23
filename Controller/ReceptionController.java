@@ -5,7 +5,6 @@ import Java_project.View.*;
 import Java_project.Model.RoomDAO;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,15 +14,20 @@ public class ReceptionController {
     private RoomView roomView;
     private AddRoomView addRoomView;
     private UpdateRoomView updateRoomView;
+    private FindForUpdateView fIndForUpdateView;
     private ContentPanel mainContentPanel;
 
     private RoomController roomController;
     private AddRoomController addRoomController;
+    private ButtonController navigationButtonController;
+    private FindForUpdateController findForUpdateController;
+    //private UpdateRoomController updateRoomController;
 
     private RoomDAO roomDAO;
 
     private final Map<String, Runnable> actionMap = new HashMap<>();
-    private ButtonController navigationButtonController;
+
+
 
     public ReceptionController() {
         this.receptionView = new ReceptionView();
@@ -55,7 +59,11 @@ public class ReceptionController {
         this.addRoomView = new AddRoomView();
         this.addRoomController = new AddRoomController(this.addRoomView, this.roomDAO, this.roomController);
 
+        this.fIndForUpdateView = new FindForUpdateView();
+        this.findForUpdateController = new FindForUpdateController(this.fIndForUpdateView, this.roomDAO, this);
+
         this.updateRoomView = new UpdateRoomView();
+       // this.updateRoomController = new UpdateRoomController(this.updateRoomView, this.roomDAO, this.roomController);
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.
@@ -66,12 +74,15 @@ public class ReceptionController {
         });
 
         actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
-        actionMap.put("Update Room", () -> showPanelInContentArea(this.updateRoomView));
+        actionMap.put("Update Room", () -> showPanelInContentArea(this.fIndForUpdateView));
         actionMap.put("Logout", this::showLogoutDialog);
     }
 
-    // Xóa nội dung cũ trong ContentPanel và hiển thị một panel mới.
-    private void showPanelInContentArea(JPanel panel) {
+    public UpdateRoomView getUpdateRoomView() {
+            return this.updateRoomView;
+    }
+
+    public void showPanelInContentArea(JPanel panel) {
         mainContentPanel.showPanel(panel);
     }
 

@@ -122,4 +122,31 @@ public class RoomDAO {
 
         return room;
     }
+
+    public boolean updateRoom(String roomNO, String roomType, int price, int totalBeds, int availableBeds) {
+
+        // Cảnh báo: Sử dụng Statement thay vì PreparedStatement là không an toàn!
+        String sqlQuery = "UPDATE Room SET "
+                + "RoomType = '" + roomType + "', "
+                + "PricePerDay = " + price + ", "
+                + "TotalBeds = " + totalBeds + ", "
+                + "AvailableBeds = " + availableBeds + " "
+                + "WHERE RoomNO = '" + roomNO + "'";
+
+        // In ra để debug
+        System.out.println("Executing SQL: " + sqlQuery);
+
+        try (Connection conn = DatabaseConnector.getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            int rowsAffected = stmt.executeUpdate(sqlQuery);
+
+            // rowsAffected > 0 có nghĩa là đã tìm thấy và cập nhật 1 hàng
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

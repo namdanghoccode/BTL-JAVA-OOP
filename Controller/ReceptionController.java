@@ -15,15 +15,16 @@ public class ReceptionController {
     private AddRoomView addRoomView;
     private UpdateRoomView updateRoomView;
     private FindForUpdateView fIndForUpdateView;
-    private ContentPanel mainContentPanel;
 
     private RoomController roomController;
     private AddRoomController addRoomController;
     private ButtonController navigationButtonController;
     private FindForUpdateController findForUpdateController;
-    //private UpdateRoomController updateRoomController;
+    private UpdateRoomController updateRoomController;
 
     private RoomDAO roomDAO;
+
+    private ContentPanel mainContentPanel;
 
     private final Map<String, Runnable> actionMap = new HashMap<>();
 
@@ -63,7 +64,7 @@ public class ReceptionController {
         this.findForUpdateController = new FindForUpdateController(this.fIndForUpdateView, this.roomDAO, this);
 
         this.updateRoomView = new UpdateRoomView();
-       // this.updateRoomController = new UpdateRoomController(this.updateRoomView, this.roomDAO, this.roomController);
+        this.updateRoomController = new UpdateRoomController(this.updateRoomView, this.roomDAO, this.roomController);
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.

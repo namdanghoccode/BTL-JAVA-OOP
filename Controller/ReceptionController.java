@@ -14,6 +14,7 @@ public class ReceptionController {
     private LogoutView logoutView;
     private RoomView roomView;
     private AddRoomView addRoomView;
+    private UpdateRoomView updateRoomView;
     private ContentPanel mainContentPanel;
 
     private RoomController roomController;
@@ -53,6 +54,8 @@ public class ReceptionController {
 
         this.addRoomView = new AddRoomView();
         this.addRoomController = new AddRoomController(this.addRoomView, this.roomDAO, this.roomController);
+
+        this.updateRoomView = new UpdateRoomView();
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.
@@ -63,6 +66,7 @@ public class ReceptionController {
         });
 
         actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
+        actionMap.put("Update Room", () -> showPanelInContentArea(this.updateRoomView));
         actionMap.put("Logout", this::showLogoutDialog);
     }
 

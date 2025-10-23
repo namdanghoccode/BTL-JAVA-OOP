@@ -13,6 +13,7 @@ public class ReceptionController {
     private ReceptionView receptionView;
     private LogoutView logoutView;
     private RoomView roomView;
+    private AddRoomView addRoomView;
     private ContentPanel mainContentPanel;
 
     private RoomController roomController; // <-- LỖI 3: Thêm biến này
@@ -24,16 +25,12 @@ public class ReceptionController {
         this.receptionView = new ReceptionView();
         this.logoutView = new LogoutView(this.receptionView.getFrame());
 
-        // --- SỬA LỖI 2: Khởi tạo mainContentPanel ---
         this.mainContentPanel = this.receptionView.getContentPanel();
-        // Ghi đè layout (ContentPanel của bạn đang là null layout)
-        this.mainContentPanel.setLayout(new BorderLayout());
-        // ------------------------------------------
 
         initializeSubModules();
         defineActions();
 
-        // Gắn các hành động (code này OK)
+        // Gắn các hành động
         NavigationPanel navPanel = this.receptionView.getNavigationPanel();
         this.navigationButtonController = new ButtonController(
                 navPanel.getButtonMap(),
@@ -47,33 +44,25 @@ public class ReceptionController {
     // Khởi tạo tất cả các View/Panel con và Controller tương ứng của chúng.
     private void initializeSubModules() {
         this.roomView = new RoomView();
-
-        // --- SỬA LỖI 3: Khởi tạo RoomController ---
-        // (Giả sử bạn đã tạo file RoomController.java và RoomDAO.java)
         this.roomController = new RoomController(this.roomView, new RoomDAO());
+
+        this.addRoomView = new AddRoomView();
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.
     private void defineActions() {
-
-        // --- SỬA LỖI 1 (Key) & LỖI 3 (Logic) ---
-        actionMap.put("All Room Info", () -> { // Key phải khớp "All Room Info"
-            // Bước 1: Hiển thị panel
+        actionMap.put("All Room Info", () -> {
             showPanelInContentArea(this.roomView);
-            // Bước 2: Tải dữ liệu
             roomController.loadData();
         });
 
+        actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
         actionMap.put("Logout", this::showLogoutDialog);
     }
 
     // Xóa nội dung cũ trong ContentPanel và hiển thị một panel mới.
     private void showPanelInContentArea(JPanel panel) {
-        // (Phương thức này giờ sẽ chạy đúng vì mainContentPanel không còn null)
-        mainContentPanel.removeAll();
-        mainContentPanel.add(panel, BorderLayout.CENTER);
-        mainContentPanel.revalidate();
-        mainContentPanel.repaint();
+        mainContentPanel.showPanel(panel);
     }
 
     private void showLogoutDialog() {

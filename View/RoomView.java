@@ -28,7 +28,7 @@ public class RoomView extends JPanel {
         // Khởi tạo JTable
         roomTable = new JTable(new DefaultTableModel(
                 new Object[][] {},
-                new String[] {"ID", "RoomType", "PricePerDay", "TotalBeds", "AvailableBeds", "Status"}
+                new String[] {"ID", "RoomNo", "RoomType", "PricePerDay", "TotalBeds", "AvailableBeds", "Status"}
         ){
             @Override
             public boolean isCellEditable(int row, int column) {

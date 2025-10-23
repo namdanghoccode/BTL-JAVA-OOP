@@ -7,14 +7,14 @@ import javax.swing.*;
 public class AddRoomController {
     private final AddRoomView view;
     private final RoomDAO dao;
-    private final RoomController roomController; // Để làm mới bảng sau khi thêm
+    private final RoomController roomController; // To refresh the table after adding
 
     public AddRoomController(AddRoomView view, RoomDAO dao, RoomController roomController) {
         this.view = view;
         this.dao = dao;
         this.roomController = roomController;
 
-        // Gắn các trình lắng nghe sự kiện
+        // Attach event listeners
         attachListeners();
     }
 
@@ -25,53 +25,53 @@ public class AddRoomController {
 
     private void saveRoom() {
         try {
-            // --- 1. Lấy dữ liệu từ View (bao gồm cả RoomNo) ---
-            String roomNo = view.getRoomNoField().getText(); // <-- Lấy dữ liệu mới
+            // --- 1. Get data from View (including RoomNo) ---
+            String roomNo = view.getRoomNoField().getText(); // <-- Get new data
             String roomType = (String) view.getRoomTypeCombo().getSelectedItem();
             int price = (Integer) view.getPriceSpinner().getValue();
             int totalBeds = (Integer) view.getTotalBedsSpinner().getValue();
             int availableBeds = (Integer) view.getAvailableBedsSpinner().getValue();
             String status = (String) view.getStatusCombo().getSelectedItem();
 
-            // --- 2. Xác thực (Validate) dữ liệu ---
-            if (roomNo == null || roomNo.trim().isEmpty()) { // <-- Kiểm tra RoomNo
-                JOptionPane.showMessageDialog(view, "Vui lòng nhập Số phòng.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            // --- 2. Validate data ---
+            if (roomNo == null || roomNo.trim().isEmpty()) { // <-- Check RoomNo
+                JOptionPane.showMessageDialog(view, "Please enter the Room Number.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             if (price <= 0) {
-                JOptionPane.showMessageDialog(view, "Giá phòng phải là một số dương.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Room price must be a positive number.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             if (availableBeds > totalBeds) {
-                JOptionPane.showMessageDialog(view, "Số giường trống không thể lớn hơn tổng số giường.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Available beds cannot be greater than total beds.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
-            // --- 3. Gọi DAO để thêm vào CSDL ---
+            // --- 3. Call DAO to add to database ---
             boolean success = dao.addRoom(roomNo, roomType, price, totalBeds, availableBeds, status);
 
-            // --- 4. Phản hồi cho người dùng ---
+            // --- 4. Respond to user ---
             if (success) {
-                JOptionPane.showMessageDialog(view, "Thêm phòng mới thành công!", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
-                clearForm(); // Xóa form
+                JOptionPane.showMessageDialog(view, "New room added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                clearForm(); // Clear the form
 
-                // Tự động làm mới JTable bên RoomView
+                // Automatically refresh the JTable in RoomView
                 roomController.loadData();
             } else {
-                JOptionPane.showMessageDialog(view, "Thêm phòng thất bại. (Có thể Số phòng đã tồn tại)", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(view, "Failed to add room. (Room Number may already exist)", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(view, "Đã xảy ra lỗi: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
 
     /**
-     * Đặt lại tất cả các trường trong form về giá trị mặc định.
+     * Resets all fields in the form to their default values.
      */
     private void clearForm() {
-        view.getRoomNoField().setText(""); // <-- Xóa RoomNo
+        view.getRoomNoField().setText(""); // <-- Clear RoomNo
         view.getRoomTypeCombo().setSelectedIndex(0);
         view.getPriceSpinner().setValue(10000);
         view.getTotalBedsSpinner().setValue(1);

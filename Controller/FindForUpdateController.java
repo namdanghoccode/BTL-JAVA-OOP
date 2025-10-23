@@ -9,7 +9,7 @@ import javax.swing.*;
 public class FindForUpdateController {
     private final FindForUpdateView view;
     private final RoomDAO dao;
-    private final ReceptionController mainController; // <-- Cần Controller chính
+    private final ReceptionController mainController; // <-- Needs the main Controller
 
     public FindForUpdateController(FindForUpdateView view, RoomDAO dao, ReceptionController mainController) {
         this.view = view;
@@ -24,27 +24,27 @@ public class FindForUpdateController {
     }
 
     private void findRoomToUpdate() {
-        // 1. Lấy số phòng từ text field
+        // 1. Get the room number from the text field
         String roomNo = view.getRoomNoField().getText();
 
-        // 2. Kiểm tra dữ liệu đầu vào
+        // 2. Validate the input
         if (roomNo == null || roomNo.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(view, "Vui lòng nhập số phòng.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Please enter the Room Number.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 3. Gọi DAO để tìm phòng
+        // 3. Call the DAO to find the room
         Room room = dao.getRoomByNumber(roomNo.trim());
 
-        // 4. Xử lý kết quả
+        // 4. Process the result
         if (room != null) {
-            // 4a. TÌM THẤY PHÒNG
+            // 4a. ROOM FOUND
 
-            // Lấy UpdateRoomView từ main controller
+            // Get the UpdateRoomView from the main controller
             UpdateRoomView updateView = mainController.getUpdateRoomView();
 
-            // Đổ dữ liệu từ 'room' vào form 'updateView'
-            // (Hàm này bạn đã tạo trong UpdateRoomView.java)
+            // Populate the 'updateView' form with data from the 'room' object
+            // (You created this method in UpdateRoomView.java)
             updateView.setRoomData(
                     room.getId(),
                     room.getRoomNo(),
@@ -54,14 +54,15 @@ public class FindForUpdateController {
                     room.getAvailableBeds()
             );
 
-            // Yêu cầu main controller chuyển panel
+            // Ask the main controller to switch panels
             mainController.showPanelInContentArea(updateView);
 
-            // Xóa text trong form tìm kiếm (để lần sau tìm tiếp)
+            // Clear the text in the search form (for the next search)
             view.resetForm();
 
         } else {
-            JOptionPane.showMessageDialog(view, "Không tìm thấy phòng với số: " + roomNo, "Không tìm thấy", JOptionPane.WARNING_MESSAGE);
+            // 4b. ROOM NOT FOUND
+            JOptionPane.showMessageDialog(view, "Room not found with number: " + roomNo, "Not Found", JOptionPane.WARNING_MESSAGE);
         }
     }
 }

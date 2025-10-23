@@ -12,7 +12,7 @@ public class ReceptionView extends JFrame {
     public ReceptionView() {
 
         // 1. Khởi tạo Frame
-        frame = new JFrame("Test Window");
+        frame = new JFrame("Reception");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // 2. Thiết lập layout và nền cho content pane

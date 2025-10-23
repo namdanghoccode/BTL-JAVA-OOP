@@ -13,7 +13,7 @@ public class ButtonController {
      * @param buttonMap Map (Tên nút -> JButton) từ NavigationPanel
      * @param actionMap Map (Tên nút -> Runnable) từ ReceptionController
      */
-    public ButtonController(LinkedHashMap<String, JButton> buttonMap, Map<String, Runnable> actionMap) { // <-- THAY ĐỔI: Thêm tham số
+    public ButtonController(LinkedHashMap<String, JButton> buttonMap, Map<String, Runnable> actionMap) {
         this.buttonMap = buttonMap;
         this.actionMap = actionMap;
     }

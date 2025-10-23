@@ -74,7 +74,7 @@ public abstract class BaseRoomForm extends JPanel {
         setBorder(BorderFactory.createCompoundBorder(padding, title));
 
         // Styling chung (giữ nguyên)
-        idField.setText("(Tự động tạo)");
+        idField.setText("Auto create");
         idField.setEditable(false);
         idField.setFont(componentFont);
         idField.setBackground(new Color(0xEEEEEE));
@@ -111,33 +111,33 @@ public abstract class BaseRoomForm extends JPanel {
 
         // Hàng 1: RoomNo
         gbc.gridx = 0; gbc.gridy = 1; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Số phòng:", labelFont), gbc);
+        add(createLabel("Room number:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(roomNoField, gbc);
 
         // (Các hàng còn lại y hệt)
         gbc.gridx = 0; gbc.gridy = 2; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Loại phòng:", labelFont), gbc);
+        add(createLabel("Room type:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(roomTypeCombo, gbc);
 
         gbc.gridx = 0; gbc.gridy = 3; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Giá mỗi ngày:", labelFont), gbc);
+        add(createLabel("Price per day:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(priceSpinner, gbc);
 
         gbc.gridx = 0; gbc.gridy = 4; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Tổng số giường:", labelFont), gbc);
+        add(createLabel("Total beds:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(totalBedsSpinner, gbc);
 
         gbc.gridx = 0; gbc.gridy = 5; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Số giường trống:", labelFont), gbc);
+        add(createLabel("Available beds:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(availableBedsSpinner, gbc);
 
         gbc.gridx = 0; gbc.gridy = 6; gbc.anchor = GridBagConstraints.EAST;
-        add(createLabel("Trạng thái:", labelFont), gbc);
+        add(createLabel("Status:", labelFont), gbc);
         gbc.gridx = 1; gbc.anchor = GridBagConstraints.WEST;
         add(statusCombo, gbc);
 

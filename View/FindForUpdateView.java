@@ -20,7 +20,7 @@ public class FindForUpdateView extends JPanel {
         Border padding = BorderFactory.createEmptyBorder(10, 10, 10, 10);
         Border title = BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY),
-                " Tìm phòng để cập nhật ",
+                " Room need to update ",
                 javax.swing.border.TitledBorder.LEFT,
                 javax.swing.border.TitledBorder.TOP,
                 labelFont
@@ -37,7 +37,7 @@ public class FindForUpdateView extends JPanel {
         // Hàng 0: Label
         gbc.gridy = 0;
         gbc.gridx = 0; gbc.anchor = GridBagConstraints.EAST;
-        JLabel label = new JLabel("Nhập số phòng:");
+        JLabel label = new JLabel("Room number:");
         label.setFont(labelFont);
         findPanel.add(label, gbc);
 
@@ -48,7 +48,7 @@ public class FindForUpdateView extends JPanel {
         findPanel.add(roomNoField, gbc);
 
         // Hàng 1: Nút Tìm
-        findButton = new JButton("Tìm phòng");
+        findButton = new JButton("Find");
         findButton.setFont(labelFont);
         gbc.gridy = 1;
         gbc.gridx = 0; gbc.gridwidth = 2; gbc.anchor = GridBagConstraints.CENTER;

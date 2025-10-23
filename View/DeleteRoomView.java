@@ -34,9 +34,9 @@ public class DeleteRoomView extends JPanel {
      * Chỉ khởi tạo các đối tượng (dùng 'new')
      */
     private void initComponents() {
-        titleLabel = new JLabel("Nhập số phòng cần xóa:");
+        titleLabel = new JLabel("Room number:");
         roomNoField = new JTextField(15);
-        deleteButton = new JButton("Xóa phòng");
+        deleteButton = new JButton("Delete");
 
         // Panel con dùng để nhóm các component
         contentHolderPanel = new JPanel(new GridBagLayout());
@@ -53,7 +53,7 @@ public class DeleteRoomView extends JPanel {
         Border padding = BorderFactory.createEmptyBorder(10, 10, 10, 10);
         Border titleBorder = BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY),
-                " Xóa phòng ",
+                " Delete room ",
                 javax.swing.border.TitledBorder.LEFT,
                 javax.swing.border.TitledBorder.TOP,
                 labelFont

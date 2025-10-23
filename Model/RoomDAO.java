@@ -149,4 +149,28 @@ public class RoomDAO {
             return false;
         }
     }
+
+    public boolean deleteRoom(String roomNo) {
+        // Câu lệnh SQL với tham số (dấu '?')
+        String query = "DELETE FROM room WHERE RoomNo = ?";
+
+        try (Connection conn = DatabaseConnector.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            // Gán giá trị 'roomNo' vào dấu '?' đầu tiên một cách an toàn
+            ps.setString(1, roomNo);
+
+            // executeUpdate() trả về số hàng bị ảnh hưởng
+            int rowsAffected = ps.executeUpdate();
+
+            // Nếu có ít nhất 1 hàng bị ảnh hưởng (bị xóa) -> thành công
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            // In lỗi ra console để debug
+            System.err.println("Lỗi CSDL khi xóa phòng: " + e.getMessage());
+            return false;
+        }
+    }
 }

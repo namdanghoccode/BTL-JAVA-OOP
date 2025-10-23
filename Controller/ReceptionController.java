@@ -13,14 +13,16 @@ public class ReceptionController {
     private LogoutView logoutView;
     private RoomView roomView;
     private AddRoomView addRoomView;
-    private UpdateRoomView updateRoomView;
     private FindForUpdateView fIndForUpdateView;
+    private UpdateRoomView updateRoomView;
+    private DeleteRoomView deleteRoomView;
 
     private RoomController roomController;
     private AddRoomController addRoomController;
     private ButtonController navigationButtonController;
     private FindForUpdateController findForUpdateController;
     private UpdateRoomController updateRoomController;
+    private DeleteRoomController deleteRoomController;
 
     private RoomDAO roomDAO;
 
@@ -65,6 +67,9 @@ public class ReceptionController {
 
         this.updateRoomView = new UpdateRoomView();
         this.updateRoomController = new UpdateRoomController(this.updateRoomView, this.roomDAO, this.roomController);
+
+        this.deleteRoomView = new DeleteRoomView();
+        this.deleteRoomController = new DeleteRoomController(this.deleteRoomView, this.roomDAO, this.roomController);
     }
 
     // Định nghĩa TẤT CẢ các hành động và đưa vào actionMap.
@@ -76,6 +81,7 @@ public class ReceptionController {
 
         actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
         actionMap.put("Update Room", () -> showPanelInContentArea(this.fIndForUpdateView));
+        actionMap.put("Delete Room", () -> showPanelInContentArea(this.deleteRoomView));
         actionMap.put("Logout", this::showLogoutDialog);
     }
 

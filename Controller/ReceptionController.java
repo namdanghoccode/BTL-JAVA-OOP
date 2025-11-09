@@ -11,6 +11,8 @@ import java.util.Map;
 public class ReceptionController {
     private ReceptionView receptionView;
     private LogoutView logoutView;
+
+    // Room View
     private RoomView roomView;
     private AddRoomView addRoomView;
     private FindForUpdateView fIndForUpdateView;
@@ -18,6 +20,8 @@ public class ReceptionController {
     private DeleteRoomView deleteRoomView;
 
     private ButtonController navigationButtonController;
+
+    // Room Controller
     private RoomController roomController;
     private AddRoomController addRoomController;
     private FindForUpdateController findForUpdateController;
@@ -82,7 +86,6 @@ public class ReceptionController {
             showPanelInContentArea(this.roomView);
             roomController.loadData();
         });
-
         actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
         actionMap.put("Update Room", () -> showPanelInContentArea(this.fIndForUpdateView));
         actionMap.put("Delete Room", () -> showPanelInContentArea(this.deleteRoomView));

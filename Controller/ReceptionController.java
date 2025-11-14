@@ -28,8 +28,6 @@ public class ReceptionController {
     private DeleteDepartmentView deleteDepartmentView; // 1. VIEW: Xóa Department
 
     private ButtonController navigationButtonController;
-
-    // --- Room Controllers ---
     private RoomController roomController;
     private AddRoomController addRoomController;
     private FindForUpdateController findForUpdateController;
@@ -59,11 +57,14 @@ public class ReceptionController {
         initializeSubModules();
         defineActions();
 
+        // Gắn các hành động
         NavigationPanel navPanel = this.receptionView.getNavigationPanel();
         this.navigationButtonController = new ButtonController(navPanel.getButtonMap(), this.actionMap);
 
+        // Thực hiện các hành động
         this.navigationButtonController.attachListeners();
 
+        // Cho trang Reception hiện ra
         this.receptionView.setVisible(true);
     }
 

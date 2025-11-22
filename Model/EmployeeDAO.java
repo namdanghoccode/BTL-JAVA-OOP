@@ -9,13 +9,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.math.BigDecimal;
 import java.util.ArrayList; 
 import java.util.List;
-import java.util.HashMap; 
-import java.util.Map; 
 import javax.swing.table.TableModel;
-import net.proteanit.sql.DbUtils; 
+import net.proteanit.sql.DbUtils;
 
 public class EmployeeDAO {
 
@@ -27,7 +24,7 @@ public class EmployeeDAO {
      */
     public TableModel getAllEmployees() {
         TableModel model = null;
-        String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR";
+        String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM employee_info";
 
         try (Connection conn = DatabaseConnector.getConnection();
              Statement stmt = conn.createStatement();

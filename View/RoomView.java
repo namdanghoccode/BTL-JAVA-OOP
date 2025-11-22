@@ -1,4 +1,4 @@
-package Java_project.View;
+package hospital_management.View;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;

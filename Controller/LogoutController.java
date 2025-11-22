@@ -1,9 +1,9 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
-import Java_project.View.LoginView;
-import Java_project.View.LogoutView;
-import Java_project.View.ReceptionView;
-import Java_project.Model.UserDAO;
+import hospital_management.View.LoginView;
+import hospital_management.View.LogoutView;
+import hospital_management.View.ReceptionView;
+import hospital_management.Model.UserDAO;
 import javax.swing.*;
 
 public class LogoutController {

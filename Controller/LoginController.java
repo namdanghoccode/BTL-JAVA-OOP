@@ -1,9 +1,10 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
-import Java_project.View.*;
-import Java_project.Model.*;
+import hospital_management.View.*;
+import hospital_management.Model.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.SwingUtilities;
 
 public class LoginController {
     private LoginView loginView;
@@ -29,9 +30,18 @@ public class LoginController {
 
             // Dựa vào kết quả, yêu cầu View hiển thị thông báo
             if (isValid) {
-                loginView.showMessage("Login successful!");
-                ReceptionController receptionController = new ReceptionController();
-                loginView.dispose(); // Đóng cửa sổ login
+                // SỬA LỖI HIỂN THỊ: Đảm bảo mọi thao tác UI phức tạp chạy trên EDT
+                SwingUtilities.invokeLater(() -> {
+                    
+                    loginView.showMessage("Đăng nhập thành công!");
+                    
+                    // 1. Khởi tạo và hiển thị ReceptionView
+                    new ReceptionController();
+                    
+                    // 2. Đóng cửa sổ LoginView (Chỉ gọi một lần)
+                    loginView.dispose();
+                });
+
             } else {
                 loginView.showMessage("Wrong username or password!");
             }

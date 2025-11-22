@@ -1,7 +1,7 @@
-package Java_project.Model;
+package hospital_management.Model;
 
-import Java_project.DatabaseConnector; // Đảm bảo class này tồn tại và đúng tên
-import Java_project.Pattern.Room;
+import hospital_management.DatabaseConnector; // Đảm bảo class này tồn tại và đúng tên
+import hospital_management.Pattern.Room;
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;

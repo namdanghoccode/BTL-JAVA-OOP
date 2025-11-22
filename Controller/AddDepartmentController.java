@@ -1,21 +1,35 @@
-package Java_project.Controller;
+// TÊN FILE: AddDepartmentController.java
+package hospital_management.Controller;
 
-import Java_project.Model.DepartmentDAO;
-import Java_project.View.AddDepartmentView;
+import hospital_management.Model.DepartmentDAO;
+import hospital_management.View.AddDepartmentView;
+// THÊM MỚI (1): Import 2 controller
+import hospital_management.Controller.AddEmployeeController;
+import hospital_management.Controller.UpdateEmployeeController;
+
 import javax.swing.*;
 
 public class AddDepartmentController {
     private final AddDepartmentView view;
     private final DepartmentDAO dao;
-    // Controller của Department (để gọi loadData() sau khi thêm thành công)
     private final DepartmentController departmentController;
+    
+    // THÊM MỚI (2): Khai báo 2 controller
+    private final AddEmployeeController addEmployeeController;
+    private final UpdateEmployeeController updateEmployeeController;
 
-    public AddDepartmentController(AddDepartmentView view, DepartmentDAO dao, DepartmentController departmentController) {
+    // SỬA ĐỔI (3): Cập nhật Constructor
+    public AddDepartmentController(AddDepartmentView view, DepartmentDAO dao, 
+                                 DepartmentController departmentController,
+                                 AddEmployeeController addEmployeeController,
+                                 UpdateEmployeeController updateEmployeeController) {
         this.view = view;
         this.dao = dao;
         this.departmentController = departmentController;
+        // Gán 2 controller mới
+        this.addEmployeeController = addEmployeeController;
+        this.updateEmployeeController = updateEmployeeController;
 
-        // Attach event listeners
         attachListeners();
     }
 
@@ -25,17 +39,13 @@ public class AddDepartmentController {
     }
 
     /**
-     * Lưu dữ liệu Phòng ban
+     * Sửa đổi (4): Thêm logic refresh
      */
     private void saveDepartment() {
         try {
-            // 1. Get data from View (CHỈ LẤY TÊN PHÒNG BAN VÀ VỊ TRÍ)
             String deptName = view.getDeptNameField().getText();
             String location = view.getLocationField().getText();
 
-            // LƯU Ý: Không lấy dữ liệu HeadDoctorName và HeadDoctorID nữa
-
-            // 2. Validate data
             if (deptName == null || deptName.trim().isEmpty()) {
                 JOptionPane.showMessageDialog(view, "Please enter the Department Name.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -45,23 +55,32 @@ public class AddDepartmentController {
                 return;
             }
 
-            // Bỏ phần chuyển đổi và kiểm tra Head Doctor ID
-
-            // --- 3. Call DAO to add to database ---
-            // Gọi phương thức addDepartment() mới (CẦN CHỈNH SỬA DepartmentDAO để chấp nhận ít tham số hơn)
-            // Tạm thời truyền giá trị mặc định/null cho hai trường đã bỏ đi.
+            // (Phần code cũ của bạn)
             String defaultHeadDoctorName = "N/A";
             int defaultHeadDoctorID = 0;
 
             boolean success = dao.addDepartment(deptName, location);
 
-            // --- 4. Respond to user ---
             if (success) {
                 JOptionPane.showMessageDialog(view, "New department added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                clearForm(); // Clear the form
+                clearForm(); 
 
-                // Automatically refresh the JTable in DepartmentView
+                // Refresh bảng Department (Giữ nguyên)
                 departmentController.loadData();
+
+                // ===============================================
+                // (THÊM MỚI) Refresh các JComboBox
+                // ===============================================
+                if (addEmployeeController != null) {
+                    addEmployeeController.loadDepartmentNames();
+                    System.out.println("LOG: Đã làm mới JComboBox trong AddEmployeeView.");
+                }
+                if (updateEmployeeController != null) {
+                    updateEmployeeController.loadDepartmentNames();
+                    System.out.println("LOG: Đã làm mới JComboBox trong UpdateEmployeeView.");
+                }
+                // ===============================================
+                
             } else {
                 JOptionPane.showMessageDialog(view, "Failed to add department. (Department Name may already exist)", "Error", JOptionPane.ERROR_MESSAGE);
             }
@@ -72,13 +91,8 @@ public class AddDepartmentController {
         }
     }
 
-    /**
-     * Xóa tất cả dữ liệu các trường
-     */
     private void clearForm() {
         view.getDeptNameField().setText("");
-        // Đã bỏ clear HeadDoctorNameField
-        // Đã bỏ clear HeadDoctorIDField
         view.getLocationField().setText("");
     }
 }

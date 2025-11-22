@@ -1,7 +1,7 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
-import Java_project.Model.RoomDAO;
-import Java_project.View.DeleteRoomView;
+import hospital_management.Model.RoomDAO;
+import hospital_management.View.DeleteRoomView;
 
 import javax.swing.*;
 

@@ -1,7 +1,7 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
-import Java_project.Model.RoomDAO;
-import Java_project.View.RoomView;
+import hospital_management.Model.RoomDAO;
+import hospital_management.View.RoomView;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.sql.SQLException;

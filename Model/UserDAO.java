@@ -1,6 +1,7 @@
-package Java_project.Model;
+package hospital_management.Model;
 
-import Java_project.DatabaseConnector;
+// SỬA LỖI 1: Đổi import
+import hospital_management.DatabaseConnector;
 
 import java.sql.*;
 

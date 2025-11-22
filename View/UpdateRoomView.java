@@ -1,6 +1,4 @@
-package Java_project.View;
-
-import java.awt.*;
+package hospital_management.View;
 
 public class UpdateRoomView extends BaseRoomForm{
     public UpdateRoomView() {

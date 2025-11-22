@@ -1,7 +1,7 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
-import Java_project.Model.DepartmentDAO; // Import DAO mới
-import Java_project.View.DepartmentView; // Import View mới
+import hospital_management.Model.DepartmentDAO; // Import DAO mới
+import hospital_management.View.DepartmentView; // Import View mới
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.sql.SQLException;

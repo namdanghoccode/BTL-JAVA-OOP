@@ -1,4 +1,4 @@
-package Java_project.Controller;
+package hospital_management.Controller;
 
 import javax.swing.JButton;
 import java.util.LinkedHashMap;

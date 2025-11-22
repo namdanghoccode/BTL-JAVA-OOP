@@ -1,39 +1,50 @@
-package Java_project.Controller;
+// TÊN FILE: DeleteDepartmentController.java
+package hospital_management.Controller;
 
-import Java_project.Model.DepartmentDAO; // Import DAO của Department
-import Java_project.View.DeleteDepartmentView; // Import View xóa Department
+import hospital_management.Model.DepartmentDAO;
+import hospital_management.View.DeleteDepartmentView;
+// THÊM MỚI (1): Import các file cần thiết
+import hospital_management.Model.EmployeeDAO;
+import hospital_management.Pattern.Department;
+import hospital_management.Controller.EmployeeInforController; // Cần import
 
 import javax.swing.*;
 
 public class DeleteDepartmentController {
     private final DeleteDepartmentView view;
-    private final DepartmentDAO dao;
-    private final DepartmentController departmentController; // Cần để làm mới (refresh) JTable
+    private final DepartmentDAO departmentDAO; 
+    private final DepartmentController departmentController; 
+    
+    // THÊM MỚI (2): Thêm EmployeeDAO và Controller
+    private final EmployeeDAO employeeDAO;
+    private final EmployeeInforController employeeInforController; 
 
-    public DeleteDepartmentController(DeleteDepartmentView view, DepartmentDAO dao, DepartmentController departmentController) {
+    // SỬA ĐỔI (3): Cập nhật Constructor để nhận 5 tham số
+    public DeleteDepartmentController(DeleteDepartmentView view, DepartmentDAO departmentDAO, 
+                                    DepartmentController departmentController, 
+                                    EmployeeDAO employeeDAO, 
+                                    EmployeeInforController employeeInforController) {
         this.view = view;
-        this.dao = dao;
+        this.departmentDAO = departmentDAO; 
         this.departmentController = departmentController;
+        this.employeeDAO = employeeDAO; // Gán
+        this.employeeInforController = employeeInforController; // Gán
 
-        // Gắn trình lắng nghe sự kiện ngay khi khởi tạo
         attachListeners();
     }
 
-    /**
-     * Gắn trình lắng nghe cho nút "Xóa".
-     */
     private void attachListeners() {
         view.getDeleteButton().addActionListener(e -> processDelete());
     }
 
     /**
-     * Xử lý toàn bộ logic khi người dùng nhấn nút "Xóa" Phòng ban.
+     * SỬA ĐỔI (4): Xử lý logic xóa (thêm bước ngắt kết nối)
      */
     private void processDelete() {
-        // 1. Lấy ID phòng ban từ trường văn bản
+        // 1. Lấy ID (Giữ nguyên)
         String deptIDStr = view.getDeptIDField().getText();
 
-        // 2. Kiểm tra (validate) dữ liệu đầu vào
+        // 2. Validate (Giữ nguyên)
         if (deptIDStr == null || deptIDStr.trim().isEmpty()) {
             JOptionPane.showMessageDialog(view, "Vui lòng nhập Mã phòng ban (Department ID).", "Lỗi", JOptionPane.ERROR_MESSAGE);
             return;
@@ -41,40 +52,54 @@ public class DeleteDepartmentController {
 
         int deptID;
         try {
-            // Chuyển đổi ID từ String sang int
             deptID = Integer.parseInt(deptIDStr.trim());
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(view, "Mã phòng ban phải là một số hợp lệ.", "Lỗi", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 3. HỎI XÁC NHẬN (Bước quan trọng nhất khi xóa)
+        // 3. HỎI XÁC NHẬN (Giữ nguyên)
         int choice = JOptionPane.showConfirmDialog(
                 view,
-                "Bạn có chắc chắn muốn xóa phòng ban có Mã '" + deptID + "'?\nHành động này không thể hoàn tác.",
+                "Bạn có chắc chắn muốn xóa phòng ban có Mã '" + deptID + "'?\n(Các nhân viên thuộc khoa này sẽ bị ngắt kết nối)",
                 "Xác nhận Xóa",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
         );
 
-        // 4. Nếu người dùng không chọn "YES", thì dừng lại
         if (choice != JOptionPane.YES_OPTION) {
             return;
         }
 
-        // 5. Gọi DAO để thực hiện xóa
-        boolean success = dao.deleteDepartment(deptID);
+        // 4. (THÊM MỚI) Lấy tên Department TRƯỚC KHI XÓA
+        Department deptToDelete = departmentDAO.getDepartmentByID(deptID);
+        
+        if (deptToDelete == null) {
+            JOptionPane.showMessageDialog(view, "Lỗi: Không tìm thấy phòng ban với Mã: " + deptID, "Lỗi", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        String deptName = deptToDelete.getDeptName();
 
-        // 6. Thông báo kết quả cho người dùng
-        if (success) {
+        // 5. (THÊM MỚI) Thực hiện ngắt kết nối Employee
+        // (Chúng ta cần thêm phương thức này vào EmployeeDAO)
+        boolean unlinkSuccess = employeeDAO.unlinkEmployeesFromDepartment(deptName);
+
+        if (!unlinkSuccess) {
+            JOptionPane.showMessageDialog(view, "Đã xảy ra lỗi khi cập nhật nhân viên.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            return; // Dừng lại nếu không thể ngắt kết nối
+        }
+
+        // 6. (Giữ nguyên) Gọi DAO để thực hiện xóa Department
+        boolean deleteSuccess = departmentDAO.deleteDepartment(deptID);
+
+        // 7. Thông báo kết quả
+        if (deleteSuccess) {
             JOptionPane.showMessageDialog(view, "Phòng ban có Mã '" + deptID + "' đã được xóa thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
 
-            // Tự động làm mới JTable ở panel "All Department Info"
-            if (departmentController != null) {
-                departmentController.loadData();
-            }
+            // Tự động làm mới CẢ HAI bảng
+            departmentController.loadData();
+            employeeInforController.refreshEmployeeData();
 
-            // Xóa văn bản khỏi trường tìm kiếm
             view.resetForm();
         } else {
             JOptionPane.showMessageDialog(view, "Xóa thất bại. Phòng ban có Mã '" + deptID + "' không tìm thấy hoặc có lỗi CSDL xảy ra.", "Lỗi", JOptionPane.ERROR_MESSAGE);

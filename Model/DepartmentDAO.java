@@ -1,7 +1,8 @@
-package Java_project.Model;
+// TÊN FILE: DepartmentDAO.java
+package hospital_management.Model;
 
-import Java_project.DatabaseConnector;
-import Java_project.Pattern.Department; // Giả sử class Department nằm trong package này
+import hospital_management.DatabaseConnector;
+import hospital_management.Pattern.Department; // Giả sử class Department nằm trong package này
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
@@ -171,6 +172,48 @@ public class DepartmentDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             System.err.println("Lỗi CSDL khi xóa phòng ban: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // =======================================================
+    // == PHƯƠNG THỨC MỚI ĐỂ CẬP NHẬT TRƯỞNG KHOA ==
+    // =======================================================
+    /**
+     * Cập nhật Trưởng khoa (Head Doctor) cho một phòng ban cụ thể.
+     * @param deptName Tên phòng ban cần cập nhật (dùng làm khóa)
+     * @param doctorId ID của trưởng khoa mới
+     * @param doctorName Tên của trưởng khoa mới
+     * @return true nếu cập nhật thành công, false nếu thất bại
+     */
+    public boolean updateHeadDoctor(String deptName, String doctorId, String doctorName) {
+        String sqlQuery = "UPDATE Department SET HeadDoctorID = ?, HeadDoctorName = ? WHERE DeptName = ?";
+
+        try (Connection conn = DatabaseConnector.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sqlQuery)) {
+
+            // Chuyển đổi HeadDoctorID từ String sang int (hoặc kiểu dữ liệu tương ứng trong DB)
+            try {
+                // Giả sử HeadDoctorID trong DB là INT và Employee ID cũng là số
+                ps.setInt(1, Integer.parseInt(doctorId));
+            } catch (NumberFormatException e) {
+                // Nếu ID nhân viên là chuỗi (ví dụ: "EMP123") và cột HeadDoctorID là VARCHAR
+                // bạn nên dùng: ps.setString(1, doctorId);
+                
+                System.err.println("Cảnh báo: Không thể chuyển đổi ID " + doctorId + " sang số nguyên. " + e.getMessage());
+                // Tạm thời gán là 0 nếu không parse được
+                ps.setInt(1, 0); 
+            }
+            
+            ps.setString(2, doctorName);
+            ps.setString(3, deptName);
+
+            int rowsAffected = ps.executeUpdate();
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            System.err.println("Lỗi CSDL khi cập nhật Head Doctor: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }

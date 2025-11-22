@@ -1,7 +1,7 @@
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.Model.RoomDAO;
-import hospital_management.View.UpdateRoomView; // Giả sử bạn đã có file này
+import Java_project.Model.RoomDAO;
+import Java_project.View.UpdateRoomView; // Giả sử bạn đã có file này
 import javax.swing.*;
 
 public class UpdateRoomController {

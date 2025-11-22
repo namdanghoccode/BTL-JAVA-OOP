@@ -1,11 +1,11 @@
 // TÊN FILE: AddDepartmentController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.Model.DepartmentDAO;
-import hospital_management.View.AddDepartmentView;
+import Java_project.Model.DepartmentDAO;
+import Java_project.View.AddDepartmentView;
 // THÊM MỚI (1): Import 2 controller
-import hospital_management.Controller.AddEmployeeController;
-import hospital_management.Controller.UpdateEmployeeController;
+import Java_project.Controller.AddEmployeeController;
+import Java_project.Controller.UpdateEmployeeController;
 
 import javax.swing.*;
 

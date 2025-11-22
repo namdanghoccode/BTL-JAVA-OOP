@@ -1,8 +1,8 @@
 // TÊN FILE: EmployeeDAO.java
-package hospital_management.Model;
+package Java_project.Model;
 
-import hospital_management.DatabaseConnector;
-import hospital_management.Pattern.Employee; 
+import Java_project.DatabaseConnector;
+import Java_project.Pattern.Employee; 
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

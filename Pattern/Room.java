@@ -1,4 +1,4 @@
-package hospital_management.Pattern;
+package Java_project.Pattern;
 
 // Class để chứa dữ liệu phòng
 public class Room {

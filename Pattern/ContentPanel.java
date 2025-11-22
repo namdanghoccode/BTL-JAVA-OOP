@@ -1,4 +1,4 @@
-package hospital_management.Pattern;
+package Java_project.Pattern;
 
 import javax.swing.*;
 import java.awt.*;

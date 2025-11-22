@@ -1,8 +1,8 @@
-// Đặt file này trong: hospital_management/Controller/
-package hospital_management.Controller;
+// Đặt file này trong: Java_project/Controller/
+package Java_project.Controller;
 
-import hospital_management.View.EmployeeInforView;
-import hospital_management.Model.EmployeeDAO;
+import Java_project.View.EmployeeInforView;
+import Java_project.Model.EmployeeDAO;
 import javax.swing.table.TableModel;
 
 /**

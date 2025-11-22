@@ -1,6 +1,6 @@
-package hospital_management.View;
+package Java_project.View;
 
-import hospital_management.Pattern.*;
+import Java_project.Pattern.*;
 import javax.swing.*;
 import java.awt.*;
 

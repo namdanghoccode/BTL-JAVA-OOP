@@ -1,12 +1,12 @@
 // TÊN FILE: AddEmployeeController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.View.AddEmployeeView;
-import hospital_management.Model.EmployeeDAO;
+import Java_project.View.AddEmployeeView;
+import Java_project.Model.EmployeeDAO;
 // THÊM IMPORT (1): Import các file cần thiết cho logic mới
-import hospital_management.Model.DepartmentDAO; 
-import hospital_management.Controller.DepartmentController; 
-import hospital_management.Pattern.Employee; 
+import Java_project.Model.DepartmentDAO; 
+import Java_project.Controller.DepartmentController; 
+import Java_project.Pattern.Employee; 
 
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;

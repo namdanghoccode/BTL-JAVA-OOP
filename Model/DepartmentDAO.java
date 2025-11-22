@@ -1,8 +1,8 @@
 // TÊN FILE: DepartmentDAO.java
-package hospital_management.Model;
+package Java_project.Model;
 
-import hospital_management.DatabaseConnector;
-import hospital_management.Pattern.Department; // Giả sử class Department nằm trong package này
+import Java_project.DatabaseConnector;
+import Java_project.Pattern.Department; // Giả sử class Department nằm trong package này
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;

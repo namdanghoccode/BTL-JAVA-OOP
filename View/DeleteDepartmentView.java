@@ -1,4 +1,4 @@
-package hospital_management.View;
+package Java_project.View;
 
 import javax.swing.*;
 import javax.swing.border.Border;

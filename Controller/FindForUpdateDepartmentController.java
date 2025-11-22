@@ -1,9 +1,9 @@
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.Model.DepartmentDAO; // Import DAO của Department
-import hospital_management.View.FindForUpdateDepartmentView; // Import View tìm Department
-import hospital_management.View.UpdateDepartmentView; // Import View cập nhật Department
-import hospital_management.Pattern.Department; // Import đối tượng Department
+import Java_project.Model.DepartmentDAO; // Import DAO của Department
+import Java_project.View.FindForUpdateDepartmentView; // Import View tìm Department
+import Java_project.View.UpdateDepartmentView; // Import View cập nhật Department
+import Java_project.Pattern.Department; // Import đối tượng Department
 
 import javax.swing.*;
 

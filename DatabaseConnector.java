@@ -1,4 +1,4 @@
-package hospital_management;
+package Java_project;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

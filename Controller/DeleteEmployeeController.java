@@ -1,8 +1,8 @@
 // TẠO FILE MỚI: DeleteEmployeeController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.View.DeleteEmployeeView;
-import hospital_management.Model.EmployeeDAO;
+import Java_project.View.DeleteEmployeeView;
+import Java_project.Model.EmployeeDAO;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 

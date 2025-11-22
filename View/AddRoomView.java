@@ -1,4 +1,4 @@
-package hospital_management.View;
+package Java_project.View;
 
 public class AddRoomView extends BaseRoomForm {
     public AddRoomView() {

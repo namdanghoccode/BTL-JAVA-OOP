@@ -1,12 +1,12 @@
 // TÊN FILE: DeleteDepartmentController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.Model.DepartmentDAO;
-import hospital_management.View.DeleteDepartmentView;
+import Java_project.Model.DepartmentDAO;
+import Java_project.View.DeleteDepartmentView;
 // THÊM MỚI (1): Import các file cần thiết
-import hospital_management.Model.EmployeeDAO;
-import hospital_management.Pattern.Department;
-import hospital_management.Controller.EmployeeInforController; // Cần import
+import Java_project.Model.EmployeeDAO;
+import Java_project.Pattern.Department;
+import Java_project.Controller.EmployeeInforController; // Cần import
 
 import javax.swing.*;
 

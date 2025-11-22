@@ -1,4 +1,4 @@
-package hospital_management.View;
+package Java_project.View;
 
 import java.awt.*;
 import javax.swing.JTextField; // Cần thiết nếu dùng các phương thức của JTextField

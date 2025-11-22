@@ -1,5 +1,5 @@
 // Đặt file này trong package pattern của bạn
-package hospital_management.Pattern;
+package Java_project.Pattern;
 
 import java.math.BigDecimal;
 import java.sql.Date;

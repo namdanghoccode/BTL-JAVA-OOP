@@ -1,9 +1,9 @@
-package hospital_management;
+package Java_project;
 
 import javax.swing.SwingUtilities;
-import hospital_management.View.LoginView;
-import hospital_management.Model.UserDAO;
-import hospital_management.Controller.LoginController;
+import Java_project.View.LoginView;
+import Java_project.Model.UserDAO;
+import Java_project.Controller.LoginController;
 
 public class MainApp {
     public static void main(String[] args) {

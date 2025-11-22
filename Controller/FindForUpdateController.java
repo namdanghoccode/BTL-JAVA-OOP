@@ -1,8 +1,8 @@
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.Model.RoomDAO;
-import hospital_management.View.*;
-import hospital_management.Pattern.Room;
+import Java_project.Model.RoomDAO;
+import Java_project.View.*;
+import Java_project.Pattern.Room;
 
 import javax.swing.*;
 

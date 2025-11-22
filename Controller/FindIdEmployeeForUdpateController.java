@@ -1,10 +1,10 @@
 // TÊN FILE: FindIdEmployeeForUdpateController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.View.FindIdEmployeeForUdpateView;
-import hospital_management.View.UpdateEmployeeView; // Vẫn cần import
-import hospital_management.Model.EmployeeDAO;
-import hospital_management.Pattern.Employee; 
+import Java_project.View.FindIdEmployeeForUdpateView;
+import Java_project.View.UpdateEmployeeView; // Vẫn cần import
+import Java_project.Model.EmployeeDAO;
+import Java_project.Pattern.Employee; 
 
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;

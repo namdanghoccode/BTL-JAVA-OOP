@@ -1,9 +1,9 @@
 // TÊN FILE: ReceptionController.java
-package hospital_management.Controller;
+package Java_project.Controller;
 
-import hospital_management.View.*;
-import hospital_management.Model.*;
-import hospital_management.Controller.*; 
+import Java_project.View.*;
+import Java_project.Model.*;
+import Java_project.Controller.*; 
 
 import java.util.Map;
 import java.util.HashMap;

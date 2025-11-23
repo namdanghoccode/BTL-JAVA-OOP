@@ -7,14 +7,13 @@ import java.awt.*;
 public class ReceptionView extends JFrame {
     private JFrame frame;
     private NavigationPanel navigationPanel;
-    private ContentPanel contentPanel; // Giữ lại ContentPanel
+    private ContentPanel contentPanel;
 
     public ReceptionView() {
+
         // 1. Khởi tạo Frame
-        // Đã chọn tiêu đề "Hospital Management System" hoặc "Reception"
-        frame = new JFrame("Hospital Management System - Reception"); 
+        frame = new JFrame("Reception");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setMinimumSize(new Dimension(1000, 700)); 
 
         // 2. Thiết lập layout và nền cho content pane
         frame.getContentPane().setBackground(Color.WHITE);
@@ -32,8 +31,7 @@ public class ReceptionView extends JFrame {
         frame.setLocationRelativeTo(null);
     }
 
-    // --- Getters ---
-
+    // Getters
     public JFrame getFrame() {
         return this.frame;
     }
@@ -42,9 +40,8 @@ public class ReceptionView extends JFrame {
         return this.navigationPanel;
     }
 
-    // Bắt buộc để Controller truy cập và gọi ContentPanel.showPanel()
     public ContentPanel getContentPanel() {
-        return this.contentPanel;
+        return contentPanel;
     }
 
     // Hàm hiện reception

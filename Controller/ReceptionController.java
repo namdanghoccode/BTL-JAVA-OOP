@@ -15,42 +15,53 @@ public class ReceptionController {
     private final Map<String, Runnable> actionMap;
     private ButtonController buttonController;
 
-    // Employee View
+    // --- Module Patient (Views) ---
+    private PatientView patientView;
+    private AddPatientView addPatientView;
+    private FindForUpdatePatientView findForUpdatePatientView;
+    private UpdatePatientView updatePatientView;
+    private PatientDischargeView patientDischargeView;
+
+    // --- Module Patient (Controllers) ---
+    private PatientController patientController;
+    private AddPatientController addPatientController;
+    private FindForUpdatePatientController findForUpdatePatientController;
+    private UpdatePatientController updatePatientController;
+    private PatientDischargeController patientDischargeController;
+
+    // --- Employee Modules ---
     private EmployeeInforView employeeInforView;
     private AddEmployeeView addEmployeeView;
     private FindIdEmployeeForUdpateView findEmployeeView;
     private UpdateEmployeeView updateEmployeeView;
     private DeleteEmployeeView deleteEmployeeView;
 
-    // Employee Controller
     private EmployeeInforController employeeInforController;
     private AddEmployeeController addEmployeeController;
     private DeleteEmployeeController deleteEmployeeController;
     private FindForUdpateEmployeeController findEmployeeController;
     private UpdateEmployeeController updateEmployeeController;
 
-    // Department View
+    // --- Department Modules ---
     private DepartmentView departmentView;
     private AddDepartmentView addDepartmentView;
     private FindForUpdateDepartmentView findDepartmentView;
     private DeleteDepartmentView deleteDepartmentView;
     private UpdateDepartmentView updateDepartmentView;
 
-    // Department Controller
     private DepartmentController departmentController;
     private AddDepartmentController addDepartmentController;
     private DeleteDepartmentController deleteDepartmentController;
     private FindForUpdateDepartmentController findDepartmentController;
     private UpdateDepartmentController updateDepartmentController;
 
-    // Room View
+    // --- Room Modules ---
     private RoomView roomView;
     private AddRoomView addRoomView;
     private FindForUpdateView fIndForUpdateView;
     private UpdateRoomView updateRoomView;
     private DeleteRoomView deleteRoomView;
 
-    // Room Controller
     private RoomController roomController;
     private AddRoomController addRoomController;
     private FindForUpdateRoomController findForUpdateController;
@@ -61,18 +72,19 @@ public class ReceptionController {
     private final RoomDAO roomDAO;
     private final EmployeeDAO employeeDAO;
     private final DepartmentDAO departmentDAO;
+    private final PatientDAO patientDAO; // Thêm PatientDAO
 
     public ReceptionController() {
         this.receptionView = new ReceptionView();
 
-        // 1. Khởi tạo DAOs (Nên dùng Singleton nếu có thể)
+        // 1. Khởi tạo DAOs
         this.employeeDAO = new EmployeeDAO();
         this.departmentDAO = new DepartmentDAO();
         this.roomDAO = new RoomDAO();
+        this.patientDAO = new PatientDAO(); // Khởi tạo PatientDAO
 
         // 2. GỌI FACTORY ĐỂ KHỞI TẠO CÁC MODULES
-        // Code khởi tạo phức tạp đã được chuyển sang class ReceptionModuleFactory
-        ReceptionModuleFactory.configureModules(this, employeeDAO, departmentDAO, roomDAO);
+        ReceptionModuleFactory.configureModules(this, employeeDAO, departmentDAO, roomDAO, patientDAO);
 
         // 3. Setup Logic điều hướng
         this.actionMap = new HashMap<>();
@@ -85,11 +97,12 @@ public class ReceptionController {
         this.receptionView.setVisible(true);
     }
 
-    // --- Helper Methods cho Constructor ---
+    // --- Helper Methods ---
     private void populateActionMaps() {
         populateEmployeeActionMap();
         populateDepartmentActionMap();
         populateRoomActionMap();
+        populatePatientActionMap(); // Thêm hàm này
     }
 
     private void setupNavigation() {
@@ -98,7 +111,7 @@ public class ReceptionController {
         this.buttonController.attachListeners();
     }
 
-    // --- Các Setters để Factory gọi (Dependency Injection) ---
+    // --- Setters (Dependency Injection) ---
     public void setDepartmentModule(DepartmentController dc, DepartmentView dv) {
         this.departmentController = dc;
         this.departmentView = dv;
@@ -111,13 +124,13 @@ public class ReceptionController {
                                    UpdateEmployeeController uc, UpdateEmployeeView uv) {
         this.employeeInforController = ic;
         this.employeeInforView = iv;
-        this.addEmployeeController = ac; // Cần thêm field này nếu chưa có
+        this.addEmployeeController = ac;
         this.addEmployeeView = av;
-        this.deleteEmployeeController = dc; // Cần thêm field này nếu chưa có
+        this.deleteEmployeeController = dc;
         this.deleteEmployeeView = dv;
-        this.findEmployeeController = fc; // Cần thêm field này nếu chưa có
+        this.findEmployeeController = fc;
         this.findEmployeeView = fv;
-        this.updateEmployeeController = uc; // Cần thêm field này nếu chưa có
+        this.updateEmployeeController = uc;
         this.updateEmployeeView = uv;
     }
 
@@ -152,7 +165,25 @@ public class ReceptionController {
         this.deleteRoomView = dv;
     }
 
-    // --- Logic Action Map (Giữ nguyên logic nghiệp vụ) ---
+    // [MỚI] Setter cho Patient Modules
+    public void setPatientModules(PatientController pc, PatientView pv,
+                                  AddPatientController ac, AddPatientView av,
+                                  FindForUpdatePatientController fc, FindForUpdatePatientView fv,
+                                  UpdatePatientController uc, UpdatePatientView uv,
+                                  PatientDischargeController dc, PatientDischargeView dv) {
+        this.patientController = pc;
+        this.patientView = pv;
+        this.addPatientController = ac;
+        this.addPatientView = av;
+        this.findForUpdatePatientController = fc;
+        this.findForUpdatePatientView = fv;
+        this.updatePatientController = uc;
+        this.updatePatientView = uv;
+        this.patientDischargeController = dc;
+        this.patientDischargeView = dv;
+    }
+
+    // --- Logic Action Map ---
     private void populateEmployeeActionMap() {
         actionMap.put("All Employee Info", () -> {
             this.employeeInforController.refreshEmployeeData();
@@ -197,7 +228,26 @@ public class ReceptionController {
         actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
         actionMap.put("Update Room", () -> showPanelInContentArea(this.fIndForUpdateView));
         actionMap.put("Delete Room", () -> showPanelInContentArea(this.deleteRoomView));
-        actionMap.put("Logout", this::showLogoutDialog);
+    }
+
+    // [MỚI] Action Map cho Patient
+    private void populatePatientActionMap() {
+        actionMap.put("All Patient Info", () -> {
+            patientController.loadData();
+            showPanelInContentArea(this.patientView);
+        });
+        actionMap.put("Add Patient", () -> {
+            // Reset form nếu cần (giả sử AddPatientView có hàm reset)
+            showPanelInContentArea(this.addPatientView);
+        });
+        actionMap.put("Update Patient Info", () -> {
+            findForUpdatePatientView.resetForm();
+            showPanelInContentArea(this.findForUpdatePatientView);
+        });
+        actionMap.put("Patient Discharge", () -> {
+            patientDischargeView.resetForm();
+            showPanelInContentArea(this.patientDischargeView);
+        });
     }
 
     public void showPanelInContentArea(JPanel newPanel) {
@@ -214,4 +264,7 @@ public class ReceptionController {
     public UpdateEmployeeView getUpdateEmployeeView() { return this.updateEmployeeView; }
     public UpdateDepartmentView getUpdateDepartmentView() { return this.updateDepartmentView; }
     public UpdateRoomView getUpdateRoomView() { return this.updateRoomView; }
+
+    // [MỚI] Getter cho Patient Update View (FindForUpdatePatientController cần cái này)
+    public UpdatePatientView getUpdatePatientView() { return this.updatePatientView; }
 }

@@ -30,13 +30,13 @@ public abstract class BaseRoomForm extends JPanel {
      * Constructor
      */
     public BaseRoomForm(String titleText, String saveButtonText) {
-        initComponents(saveButtonText); //
-        styleComponents(titleText);     //
+        initComponents(saveButtonText);
+        styleComponents(titleText);
         layoutComponents();
     }
 
     /**
-     * Chỉ khởi tạo các đối tượng (ĐỔI TÊN HÀM)
+     * Chỉ khởi tạo các đối tượng
      */
     private void initComponents(String saveButtonText) {
         idField = new JTextField(15);
@@ -57,7 +57,7 @@ public abstract class BaseRoomForm extends JPanel {
     }
 
     /**
-     * Tập trung code styling (ĐỔI TÊN HÀM)
+     * SỬA LỖI: Xóa code "Auto create" để cho phép nhập ID
      */
     private void styleComponents(String titleText) {
         // 1. Panel chính
@@ -74,10 +74,11 @@ public abstract class BaseRoomForm extends JPanel {
         setBorder(BorderFactory.createCompoundBorder(padding, title));
 
         // 2. Components
-        idField.setText("Auto create");
-        idField.setEditable(false);
-        idField.setFont(componentFont);
-        idField.setBackground(disabledBgColor);
+        // SỬA: Xóa 3 dòng sau để ô ID có thể nhập liệu
+        // idField.setText("Auto create");
+        // idField.setEditable(false);
+        // idField.setBackground(disabledBgColor);
+        idField.setFont(componentFont); // Giữ lại dòng này
 
         roomNoField.setFont(componentFont);
         roomTypeCombo.setFont(componentFont);
@@ -99,7 +100,7 @@ public abstract class BaseRoomForm extends JPanel {
      * Tập trung code layout (Giữ nguyên)
      */
     private void layoutComponents() {
-        setLayout(new GridBagLayout()); // Chuyển layout setup lên đầu
+        setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 8, 8, 8);
         gbc.fill = GridBagConstraints.HORIZONTAL;

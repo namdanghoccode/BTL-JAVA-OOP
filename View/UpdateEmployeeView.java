@@ -1,5 +1,6 @@
 package Java_project.View;
 
+import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
@@ -22,10 +23,14 @@ public class UpdateEmployeeView extends BaseEmployeeForm {
         return super.getActionButton();
     }
 
-    // Nút Hủy (Nếu Base chưa có, bạn có thể thêm hoặc dùng nút có sẵn)
-    // Ở đây giả sử BaseEmployeeView chỉ có 1 nút action,
-    // nếu muốn giống Room có nút Cancel, bạn cần thêm vào Base hoặc thêm riêng ở đây.
-    // Tạm thời tôi sẽ tập trung vào phương thức set dữ liệu.
+    public void setDepartmentList(List<String> departments) {
+        // 'deptNameComboBox' được kế thừa từ BaseEmployeeForm (protected)
+        deptNameComboBox.removeAllItems();
+
+        for (String dept : departments) {
+            deptNameComboBox.addItem(dept);
+        }
+    }
 
     /**
      * PHƯƠNG THỨC MỚI: Đổ dữ liệu với tham số cụ thể (Giống UpdateRoomView)

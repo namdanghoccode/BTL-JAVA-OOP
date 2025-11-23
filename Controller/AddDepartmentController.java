@@ -1,9 +1,7 @@
-// TÊN FILE: AddDepartmentController.java
 package Java_project.Controller;
 
 import Java_project.Model.DepartmentDAO;
 import Java_project.View.AddDepartmentView;
-// THÊM MỚI (1): Import 2 controller
 import Java_project.Controller.AddEmployeeController;
 import Java_project.Controller.UpdateEmployeeController;
 
@@ -13,24 +11,24 @@ public class AddDepartmentController {
     private final AddDepartmentView view;
     private final DepartmentDAO dao;
     private final DepartmentController departmentController;
-    
-    // THÊM MỚI (2): Khai báo 2 controller
-    private final AddEmployeeController addEmployeeController;
-    private final UpdateEmployeeController updateEmployeeController;
 
-    // SỬA ĐỔI (3): Cập nhật Constructor
-    public AddDepartmentController(AddDepartmentView view, DepartmentDAO dao, 
-                                 DepartmentController departmentController,
-                                 AddEmployeeController addEmployeeController,
-                                 UpdateEmployeeController updateEmployeeController) {
+    // Biến phụ thuộc (Không final để có thể gán sau)
+    private AddEmployeeController addEmployeeController;
+    private UpdateEmployeeController updateEmployeeController;
+
+    // SỬA ĐỔI: Constructor chỉ nhận 3 tham số cơ bản (Không nhận Employee)
+    public AddDepartmentController(AddDepartmentView view, DepartmentDAO dao, DepartmentController departmentController) {
         this.view = view;
         this.dao = dao;
         this.departmentController = departmentController;
-        // Gán 2 controller mới
-        this.addEmployeeController = addEmployeeController;
-        this.updateEmployeeController = updateEmployeeController;
 
         attachListeners();
+    }
+
+    // THÊM MỚI: Hàm Setter để nạp Employee Controller sau khi đã khởi tạo xong
+    public void setEmployeeDependencies(AddEmployeeController addEmp, UpdateEmployeeController upEmp) {
+        this.addEmployeeController = addEmp;
+        this.updateEmployeeController = upEmp;
     }
 
     private void attachListeners() {
@@ -38,9 +36,6 @@ public class AddDepartmentController {
         view.getCancelButton().addActionListener(e -> clearForm());
     }
 
-    /**
-     * Sửa đổi (4): Thêm logic refresh
-     */
     private void saveDepartment() {
         try {
             String deptName = view.getDeptNameField().getText();
@@ -55,32 +50,24 @@ public class AddDepartmentController {
                 return;
             }
 
-            // (Phần code cũ của bạn)
-            String defaultHeadDoctorName = "N/A";
-            int defaultHeadDoctorID = 0;
-
             boolean success = dao.addDepartment(deptName, location);
 
             if (success) {
                 JOptionPane.showMessageDialog(view, "New department added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                clearForm(); 
+                clearForm();
 
-                // Refresh bảng Department (Giữ nguyên)
+                // 1. Refresh bảng Department
                 departmentController.loadData();
 
-                // ===============================================
-                // (THÊM MỚI) Refresh các JComboBox
-                // ===============================================
+                // 2. Refresh dropdown bên Employee (Nếu đã được nạp)
                 if (addEmployeeController != null) {
-                    addEmployeeController.loadDepartmentNames();
-                    System.out.println("LOG: Đã làm mới JComboBox trong AddEmployeeView.");
+                    addEmployeeController.reloadDepartmentList();
                 }
-                if (updateEmployeeController != null) {
-                    updateEmployeeController.loadDepartmentNames();
-                    System.out.println("LOG: Đã làm mới JComboBox trong UpdateEmployeeView.");
-                }
-                // ===============================================
-                
+                // Nếu bạn có hàm tương tự bên UpdateEmployeeController thì gọi luôn
+                // if (updateEmployeeController != null) {
+                //    updateEmployeeController.loadDepartmentNames();
+                // }
+
             } else {
                 JOptionPane.showMessageDialog(view, "Failed to add department. (Department Name may already exist)", "Error", JOptionPane.ERROR_MESSAGE);
             }

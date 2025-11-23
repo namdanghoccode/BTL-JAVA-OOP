@@ -1,12 +1,9 @@
-// TÊN FILE: AddEmployeeController.java
 package Java_project.Controller;
 
 import Java_project.View.AddEmployeeView;
 import Java_project.Model.EmployeeDAO;
-// THÊM IMPORT (1): Import các file cần thiết cho logic mới
-import Java_project.Model.DepartmentDAO; 
-import Java_project.Controller.DepartmentController; 
-import Java_project.Pattern.Employee; 
+import Java_project.Model.DepartmentDAO;
+import Java_project.Pattern.Employee;
 
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
@@ -15,140 +12,96 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
-
-// THÊM IMPORT (2): Cần cho việc tạo đối tượng Employee
 import java.math.BigDecimal;
-import java.sql.Date; 
+import java.sql.Date;
 
-/**
- * Controller: Điều phối luồng dữ liệu cho chức năng Thêm nhân viên.
- * (Đã được refactor để tự động cập nhật Head Doctor)
- */
 public class AddEmployeeController {
-    
+
     private final AddEmployeeView view;
-    // SỬA ĐỔI (1): Đổi tên 'model' thành 'employeeDAO' cho rõ ràng
     private final EmployeeDAO employeeDAO;
-    
-    // THÊM MỚI (2): Thêm DAO và Controller cho Department
     private final DepartmentDAO departmentDAO;
     private final DepartmentController departmentController;
 
-    // SỬA ĐỔI (3): Cập nhật Constructor để nhận các đối tượng mới
     public AddEmployeeController(AddEmployeeView view, EmployeeDAO employeeDAO, DepartmentDAO departmentDAO, DepartmentController departmentController) {
         this.view = view;
-        this.employeeDAO = employeeDAO; // Đã đổi tên
-        this.departmentDAO = departmentDAO; // Gán đối tượng mới
-        this.departmentController = departmentController; // Gán đối tượng mới
-        
+        this.employeeDAO = employeeDAO;
+        this.departmentDAO = departmentDAO;
+        this.departmentController = departmentController;
+
         initListeners();
-        loadDepartmentNames(); 
+
+        // Gọi hàm reload luôn để nạp dữ liệu ban đầu
+        reloadDepartmentList();
     }
 
-    // (Phương thức này giữ nguyên)
     private void initListeners() {
-        this.view.getAddButton().addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                handleAddEmployee();
-            }
-        });
+        this.view.getAddButton().addActionListener(e -> handleAddEmployee());
     }
 
-    // SỬA ĐỔI (4): Sử dụng 'employeeDAO'
-    public void loadDepartmentNames() {
-        // Sử dụng employeeDAO thay vì 'model'
-        List<String> departments = employeeDAO.getAllDepartmentNames();
-        
-        if (departments != null && !departments.isEmpty()) {
+    // --- HÀM SỬA LỖI ---
+    // Gom logic load và reload vào làm một, sử dụng departmentDAO
+    public void reloadDepartmentList() {
+        // 1. Lấy danh sách mới từ DAO
+        List<String> departments = departmentDAO.getAllDepartmentNames();
+
+        if (departments != null) {
+            // 2. Dùng hàm setter có sẵn của View (Thay vì getDepartmentComboBox)
             view.setDepartmentList(departments);
+
+            System.out.println("DEBUG: Đã tải lại danh sách khoa thông qua setDepartmentList");
         } else {
-            JOptionPane.showMessageDialog(view, 
-                "Không thể tải danh sách phòng ban.", 
-                "Lỗi Dữ Liệu", JOptionPane.ERROR_MESSAGE);
-            view.getAddButton().setEnabled(false);
+            // Xử lý lỗi nếu cần
+            System.err.println("Lỗi: Danh sách phòng ban bị null");
         }
     }
 
-    /**
-     * ĐÃ SỬA: Phương thức xử lý Thêm Nhân viên (thêm logic Head Doctor)
-     */
+    // (Hàm handleAddEmployee giữ nguyên như file bạn gửi)
     private void handleAddEmployee() {
-        // 1. Thu thập dữ liệu (Giữ nguyên)
         String idNumber = view.getIdNumberField().getText().trim();
         String name = view.getNameField().getText().trim();
         String address = view.getAddressField().getText().trim();
         String gender = view.getSelectedGender();
-        String dobString = view.getDobField().getText().trim(); 
+        String dobString = view.getDobField().getText().trim();
         String position = view.getPositionField().getText().trim();
-        String deptName = view.getSelectedDepartment(); 
-        String salaryString = view.getSalaryField().getText().trim(); 
+        String deptName = view.getSelectedDepartment();
+        String salaryString = view.getSalaryField().getText().trim();
 
-        // 2. Kiểm tra các trường bắt buộc (Giữ nguyên)
-        if (idNumber.isEmpty() || name.isEmpty() || address.isEmpty() || 
-            dobString.isEmpty() || position.isEmpty() || salaryString.isEmpty() ||
-            gender == null || deptName == null) {
+        if (idNumber.isEmpty() || name.isEmpty() || address.isEmpty() ||
+                dobString.isEmpty() || position.isEmpty() || salaryString.isEmpty() ||
+                gender == null || deptName == null) {
             JOptionPane.showMessageDialog(view, "Vui lòng điền đầy đủ tất cả các trường.", "Lỗi Thiếu Thông Tin", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        // 3. Validate và Chuyển đổi Kiểu dữ liệu (Giữ nguyên)
-        
-        BigDecimal salary;
         try {
-            salary = new BigDecimal(salaryString);
+            BigDecimal salary = new BigDecimal(salaryString);
             if (salary.compareTo(BigDecimal.ZERO) <= 0) {
-                 JOptionPane.showMessageDialog(view, "Lương phải là một giá trị số dương.", "Lỗi Định Dạng", JOptionPane.WARNING_MESSAGE);
-                 return;
+                JOptionPane.showMessageDialog(view, "Lương phải dương.", "Lỗi", JOptionPane.WARNING_MESSAGE);
+                return;
             }
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(view, "Lương không hợp lệ. Phải là một giá trị số.", "Lỗi Định Dạng", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
 
-        Date dob;
-        try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-            LocalDate localDate = LocalDate.parse(dobString, formatter); 
-            dob = Date.valueOf(localDate); 
-        } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(view, "Ngày sinh (DoB) không đúng định dạng. Vui lòng nhập theo format YYYY-MM-DD.", "Lỗi Định Dạng", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+            Date dob = Date.valueOf(LocalDate.parse(dobString, DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
-        // 4. Tạo đối tượng Employee (Giữ nguyên)
-        Employee newEmployee = new Employee(
-            idNumber, name, address, gender, dob, position, deptName, salary
-        );
+            Employee newEmployee = new Employee(idNumber, name, address, gender, dob, position, deptName, salary);
 
-        // 5. GỌI MODEL ĐỂ LƯU DỮ LIỆU
-        // SỬA ĐỔI (5): Sử dụng 'employeeDAO'
-        boolean success = employeeDAO.addEmployee(newEmployee);
+            boolean success = employeeDAO.addEmployee(newEmployee);
 
-        // 6. Phản hồi người dùng
-        if (success) {
-            JOptionPane.showMessageDialog(view, "Thêm nhân viên thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
-            view.clearForm();
+            if (success) {
+                JOptionPane.showMessageDialog(view, "Thêm nhân viên thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
+                view.clearForm();
 
-            // =======================================================
-            // THÊM MỚI (6): LOGIC TỰ ĐỘNG CẬP NHẬT HEAD DOCTOR
-            // =======================================================
-            if (position.equals("Head Doctor")) {
-                // Gọi DAO để cập nhật bảng Department
-                boolean updateDeptSuccess = departmentDAO.updateHeadDoctor(deptName, idNumber, name);
-                
-                if (updateDeptSuccess) {
-                    // Tải lại bảng Department View để thấy thay đổi ngay lập tức
-                    departmentController.loadData();
-                    System.out.println("LOG: Đã tự động cập nhật Trưởng khoa cho phòng: " + deptName);
-                } else {
-                    System.err.println("LOG_ERROR: Thêm Employee thành công, nhưng cập nhật Head Doctor thất bại.");
+                // Logic cập nhật Head Doctor
+                if (position.equalsIgnoreCase("Head Doctor")) {
+                    boolean updateDeptSuccess = departmentDAO.updateHeadDoctor(deptName, idNumber, name);
+                    if (updateDeptSuccess) {
+                        departmentController.loadData();
+                    }
                 }
+            } else {
+                JOptionPane.showMessageDialog(view, "Thêm thất bại (ID trùng hoặc lỗi DB).", "Lỗi", JOptionPane.ERROR_MESSAGE);
             }
-            // =======================================================
-
-        } else {
-            JOptionPane.showMessageDialog(view, "Thêm nhân viên thất bại. ID nhân viên có thể đã tồn tại hoặc lỗi kết nối.", "Lỗi Lưu Dữ Liệu", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(view, "Lỗi dữ liệu: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

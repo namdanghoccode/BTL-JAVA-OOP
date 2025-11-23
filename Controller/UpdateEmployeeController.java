@@ -47,6 +47,21 @@ public class UpdateEmployeeController {
         }
     }
 
+    public void reloadDepartmentList() {
+        // 1. Lấy danh sách mới từ DAO
+        List<String> departments = departmentDAO.getAllDepartmentNames();
+
+        if (departments != null) {
+            // 2. Dùng hàm setter có sẵn của View (Thay vì getDepartmentComboBox)
+            view.setDepartmentList(departments);
+
+            System.out.println("DEBUG: Đã tải lại danh sách khoa thông qua setDepartmentList");
+        } else {
+            // Xử lý lỗi nếu cần
+            System.err.println("Lỗi: Danh sách phòng ban bị null");
+        }
+    }
+
     /**
      * Xử lý lưu cập nhật (Tương đương saveUpdatedRoom bên Room)
      */

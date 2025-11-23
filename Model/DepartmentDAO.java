@@ -7,6 +7,7 @@ import Java_project.Pattern.Department; // Giả sử class Department nằm tro
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DepartmentDAO {
 
@@ -216,5 +217,23 @@ public class DepartmentDAO {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public List<String> getAllDepartmentNames() {
+        List<String> deptNames = new ArrayList<>();
+        String query = "SELECT DeptName FROM Department ORDER BY DeptName";
+
+        try (Connection conn = DatabaseConnector.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                deptNames.add(rs.getString("DeptName"));
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Lỗi SQL khi tải danh sách phòng ban: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return deptNames;
     }
 }

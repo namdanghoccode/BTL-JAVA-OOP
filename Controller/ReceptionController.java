@@ -3,7 +3,6 @@ package Java_project.Controller;
 
 import Java_project.View.*;
 import Java_project.Model.*;
-import Java_project.Controller.*; 
 
 import java.util.Map;
 import java.util.HashMap;
@@ -12,37 +11,57 @@ import javax.swing.JButton;
 import javax.swing.JPanel; 
 
 public class ReceptionController {
-    
-    // (Các khai báo biến giữ nguyên)
     private final ReceptionView receptionView; 
     private final Map<String, Runnable> actionMap;
     private final ButtonController buttonController;
-    private EmployeeDAO employeeDAO;
-    private DepartmentDAO departmentDAO;
+
+    // Employee View
     private EmployeeInforView employeeInforView;
-    private EmployeeInforController employeeInforController; 
     private AddEmployeeView addEmployeeView;
-    private AddEmployeeController addEmployeeController;
     private DeleteEmployeeView deleteEmployeeView;
-    private DeleteEmployeeController deleteEmployeeController;
     private FindIdEmployeeForUdpateView findEmployeeView;
-    private FindIdEmployeeForUdpateController findEmployeeController;
     private UpdateEmployeeView updateEmployeeView;
+
+    // Employee Controller
+    private EmployeeInforController employeeInforController;
+    private AddEmployeeController addEmployeeController;
+    private DeleteEmployeeController deleteEmployeeController;
+    private FindForUdpateEmployeeController findEmployeeController;
     private UpdateEmployeeController updateEmployeeController;
+
+    // Department View
     private DepartmentView departmentView;
-    private DepartmentController departmentController;
     private AddDepartmentView addDepartmentView;
-    private AddDepartmentController addDepartmentController;
-    private DeleteDepartmentView deleteDepartmentView;
-    private DeleteDepartmentController deleteDepartmentController;
     private FindForUpdateDepartmentView findDepartmentView;
-    private FindForUpdateDepartmentController findDepartmentController;
     private UpdateDepartmentView updateDepartmentView;
+    private DeleteDepartmentView deleteDepartmentView;
+
+    // Department Controller
+    private DepartmentController departmentController;
+    private AddDepartmentController addDepartmentController;
+    private DeleteDepartmentController deleteDepartmentController;
+    private FindForUpdateDepartmentController findDepartmentController;
     private UpdateDepartmentController updateDepartmentController;
 
-    /**
-     * HÀM KHỞI TẠO CHÍNH (CONSTRUCTOR)
-     */
+    // Room View
+    private RoomView roomView;
+    private AddRoomView addRoomView;
+    private FindForUpdateView fIndForUpdateView;
+    private UpdateRoomView updateRoomView;
+    private DeleteRoomView deleteRoomView;
+
+    // Room Controller
+    private RoomController roomController;
+    private AddRoomController addRoomController;
+    private FindForUpdateRoomController findForUpdateController;
+    private UpdateRoomController updateRoomController;
+    private DeleteRoomController deleteRoomController;
+
+    // DAO
+    private RoomDAO roomDAO;
+    private EmployeeDAO employeeDAO;
+    private DepartmentDAO departmentDAO;
+
     public ReceptionController() {
         this.receptionView = new ReceptionView();
         
@@ -50,15 +69,13 @@ public class ReceptionController {
         initializeDAOs();
         
         // 2. (SỬA ĐỔI) Đảo thứ tự
-        // Phải khởi tạo Employee Modules TRƯỚC
-        // vì Department Modules cần (Add/Update)EmployeeController
-        initializeEmployeeModules();   // <-- CHẠY TRƯỚC
-        initializeDepartmentModules(); // <-- CHẠY SAU
+        initializeModulesOrdered();
         
         // 3. Khởi tạo Action Map
         this.actionMap = new HashMap<>();
         populateEmployeeActionMap();
-        populateDepartmentActionMap(); 
+        populateDepartmentActionMap();
+        populateRoomActionMap();
         
         // 4. Lấy Button Map từ View
         LinkedHashMap<String, JButton> buttonMap = 
@@ -72,99 +89,85 @@ public class ReceptionController {
         this.receptionView.setVisible(true);
     }
 
-    /**
-     * Khởi tạo DAOs (Giữ nguyên)
-     */
     private void initializeDAOs() {
         this.employeeDAO = new EmployeeDAO();
         this.departmentDAO = new DepartmentDAO();
+        this.roomDAO = new RoomDAO();
     }
 
-    /**
-     * Khởi tạo Employee Modules (Giữ nguyên)
-     */
-    private void initializeEmployeeModules() {
+    private void initializeModulesOrdered() {
+        // BƯỚC 1: Khởi tạo Department Cơ bản trước (Để lấy departmentController)
+        this.departmentView = new DepartmentView();
+        this.departmentController = new DepartmentController(this.departmentView, this.departmentDAO);
+
+        // BƯỚC 2: Khởi tạo Employee Modules (Lúc này đã có departmentController để truyền vào)
         this.employeeInforView = new EmployeeInforView();
         this.employeeInforController = new EmployeeInforController(this.employeeInforView, this.employeeDAO);
 
         this.addEmployeeView = new AddEmployeeView();
         this.addEmployeeController = new AddEmployeeController(
-            this.addEmployeeView, 
-            this.employeeDAO, 
-            this.departmentDAO, 
-            this.departmentController // departmentController có thể là null ở đây, xem ghi chú*
+                this.addEmployeeView,
+                this.employeeDAO,
+                this.departmentDAO,
+                this.departmentController // Đã có giá trị, không sợ null
         );
 
         this.deleteEmployeeView = new DeleteEmployeeView();
         this.deleteEmployeeController = new DeleteEmployeeController(this.deleteEmployeeView, this.employeeDAO);
-        
+
         this.findEmployeeView = new FindIdEmployeeForUdpateView();
-        this.updateEmployeeView = new UpdateEmployeeView(); 
+        this.findEmployeeController = new FindForUdpateEmployeeController(this.findEmployeeView, this.employeeDAO, this);
+
+        this.updateEmployeeView = new UpdateEmployeeView();
+        // QUAN TRỌNG: Chỉ khởi tạo 1 lần duy nhất ở đây
         this.updateEmployeeController = new UpdateEmployeeController(
-            this.updateEmployeeView, 
-            this.employeeDAO,
-            this.departmentDAO,
-            this.departmentController // departmentController có thể là null ở đây, xem ghi chú*
+                this.updateEmployeeView,
+                this.employeeDAO,
+                this.departmentDAO,
+                this.departmentController // Đã có giá trị
         );
-        
-        this.findEmployeeController = new FindIdEmployeeForUdpateController(this.findEmployeeView, this.employeeDAO, this);
-    }
-    
-    /**
-     * Khởi tạo Department Modules (SỬA ĐỔI)
-     */
-    private void initializeDepartmentModules() {
-        // --- Module "All Department Info" ---
-        this.departmentView = new DepartmentView();
-        this.departmentController = new DepartmentController(this.departmentView, this.departmentDAO);
 
-        // --- Module "Add Department" ---
+        // BƯỚC 3: Khởi tạo các Department Modules phức tạp (Cần Employee Controller)
         this.addDepartmentView = new AddDepartmentView();
-        // (SỬA ĐỔI) Truyền thêm 2 controller
         this.addDepartmentController = new AddDepartmentController(
-            this.addDepartmentView, 
-            this.departmentDAO, 
-            this.departmentController,
-            this.addEmployeeController,    // <-- Tiêm AddEmployeeController
-            this.updateEmployeeController  // <-- Tiêm UpdateEmployeeController
+                this.addDepartmentView,
+                this.departmentDAO,
+                this.departmentController,
+                this.addEmployeeController,    // Đã có giá trị
+                this.updateEmployeeController  // Đã có giá trị
         );
 
-        // --- Module "Delete Department" ---
         this.deleteDepartmentView = new DeleteDepartmentView();
-        // (SỬA LẠI TỪ BƯỚC TRƯỚC)
         this.deleteDepartmentController = new DeleteDepartmentController(
-            this.deleteDepartmentView, 
-            this.departmentDAO, 
-            this.departmentController,
-            this.employeeDAO,
-            this.employeeInforController
+                this.deleteDepartmentView,
+                this.departmentDAO,
+                this.departmentController,
+                this.employeeDAO,
+                this.employeeInforController // Đã có giá trị
         );
-        
-        // --- Module "Update" (Luồng 2 bước) ---
+
         this.findDepartmentView = new FindForUpdateDepartmentView();
+        this.findDepartmentController = new FindForUpdateDepartmentController(this.findDepartmentView, this.departmentDAO, this);
+
         this.updateDepartmentView = new UpdateDepartmentView();
         this.updateDepartmentController = new UpdateDepartmentController(this.updateDepartmentView, this.departmentDAO, this.departmentController);
-        
-        this.findDepartmentController = new FindForUpdateDepartmentController(this.findDepartmentView, this.departmentDAO, this);
-    
-        // *Ghi chú: Giờ departmentController đã được tạo (ở trên),
-        // chúng ta cần cập nhật lại nó cho các Employee Controller
-        // (Đây là cách giải quyết vấn đề phụ thuộc vòng)
-        this.addEmployeeController = new AddEmployeeController(
-            this.addEmployeeView, 
-            this.employeeDAO, 
-            this.departmentDAO, 
-            this.departmentController // Giờ đã có giá trị
-        );
-        this.updateEmployeeController = new UpdateEmployeeController(
-            this.updateEmployeeView, 
-            this.employeeDAO,
-            this.departmentDAO,
-            this.departmentController // Giờ đã có giá trị
-        );
+
+        // BƯỚC 4: Khởi tạo Room Modules (Độc lập hoặc phụ thuộc ít)
+        this.roomView = new RoomView();
+        this.roomController = new RoomController(this.roomView, this.roomDAO);
+
+        this.addRoomView = new AddRoomView();
+        this.addRoomController = new AddRoomController(this.addRoomView, this.roomDAO, this.roomController);
+
+        this.fIndForUpdateView = new FindForUpdateView();
+        this.findForUpdateController = new FindForUpdateRoomController(this.fIndForUpdateView, this.roomDAO, this);
+
+        this.updateRoomView = new UpdateRoomView();
+        this.updateRoomController = new UpdateRoomController(this.updateRoomView, this.roomDAO, this.roomController);
+
+        this.deleteRoomView = new DeleteRoomView();
+        this.deleteRoomController = new DeleteRoomController(this.deleteRoomView, this.roomDAO, this.roomController);
     }
-    
-    // (Các hàm populate, showPanel, v.v. giữ nguyên như cũ)
 
     private void populateEmployeeActionMap() {
         actionMap.put("All Employee Info", () -> {
@@ -204,6 +207,18 @@ public class ReceptionController {
         });
     }
 
+    private void populateRoomActionMap() {
+        actionMap.put("All Room Info", () -> {
+            showPanelInContentArea(this.roomView);
+            roomController.loadData();
+        });
+        actionMap.put("Add Room", () -> showPanelInContentArea(this.addRoomView));
+        actionMap.put("Update Room", () -> showPanelInContentArea(this.fIndForUpdateView));
+        actionMap.put("Delete Room", () -> showPanelInContentArea(this.deleteRoomView));
+        actionMap.put("Logout", this::showLogoutDialog);
+
+    }
+
     public void showPanelInContentArea(JPanel newPanel) {
         this.receptionView.getContentPanel().showPanel(newPanel);
     }
@@ -216,7 +231,11 @@ public class ReceptionController {
     public UpdateDepartmentView getUpdateDepartmentView() {
         return this.updateDepartmentView;
     }
-    
+
+    public UpdateRoomView getUpdateRoomView() {
+        return this.updateRoomView;
+    }
+
     private void showLogoutDialog() {
         LogoutView lv = new LogoutView(receptionView.getFrame());
         new LogoutController(lv, this.receptionView);

@@ -2,20 +2,18 @@
 package Java_project.Controller;
 
 import Java_project.View.FindIdEmployeeForUdpateView;
-import Java_project.View.UpdateEmployeeView; // Vẫn cần import
 import Java_project.Model.EmployeeDAO;
 import Java_project.Pattern.Employee; 
 
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 
-public class FindIdEmployeeForUdpateController {
+public class FindForUdpateEmployeeController {
     
     private final FindIdEmployeeForUdpateView findView;
     private final EmployeeDAO employeeDAO;
     private final ReceptionController mainController; // Đây là ReceptionController
 
-    public FindIdEmployeeForUdpateController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionController mainController) {
+    public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionController mainController) {
         this.findView = findView;
         this.employeeDAO = employeeDAO;
         this.mainController = mainController;

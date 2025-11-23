@@ -24,7 +24,7 @@ public class EmployeeDAO {
      */
     public TableModel getAllEmployees() {
         TableModel model = null;
-        String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM employee_info";
+        String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR";
 
         try (Connection conn = DatabaseConnector.getConnection();
              Statement stmt = conn.createStatement();

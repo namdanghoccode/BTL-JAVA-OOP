@@ -6,12 +6,12 @@ import Java_project.Pattern.Room;
 
 import javax.swing.*;
 
-public class FindForUpdateController {
+public class FindForUpdateRoomController {
     private final FindForUpdateView view;
     private final RoomDAO dao;
     private final ReceptionController mainController; // <-- Cần Controller chính
 
-    public FindForUpdateController(FindForUpdateView view, RoomDAO dao, ReceptionController mainController) {
+    public FindForUpdateRoomController(FindForUpdateView view, RoomDAO dao, ReceptionController mainController) {
         this.view = view;
         this.dao = dao;
         this.mainController = mainController;

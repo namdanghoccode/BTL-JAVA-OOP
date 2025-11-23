@@ -222,11 +222,8 @@ public class ReceptionController {
     public void showPanelInContentArea(JPanel newPanel) {
         this.receptionView.getContentPanel().showPanel(newPanel);
     }
-    
-    public void showUpdateFormForEmployee(String employeeId) {
-        this.updateEmployeeController.loadEmployeeData(employeeId);
-        showPanelInContentArea(this.updateEmployeeView);
-    }
+
+    public UpdateEmployeeView getUpdateEmployeeView() {return this.updateEmployeeView;}
     
     public UpdateDepartmentView getUpdateDepartmentView() {
         return this.updateDepartmentView;

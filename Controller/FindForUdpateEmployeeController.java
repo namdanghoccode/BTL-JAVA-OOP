@@ -1,23 +1,23 @@
-// TÊN FILE: FindIdEmployeeForUdpateController.java
 package Java_project.Controller;
 
 import Java_project.View.FindIdEmployeeForUdpateView;
+import Java_project.View.UpdateEmployeeView; // Import View cập nhật
 import Java_project.Model.EmployeeDAO;
-import Java_project.Pattern.Employee; 
+import Java_project.Pattern.Employee;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
 
 public class FindForUdpateEmployeeController {
-    
+
     private final FindIdEmployeeForUdpateView findView;
     private final EmployeeDAO employeeDAO;
-    private final ReceptionController mainController; // Đây là ReceptionController
+    private final ReceptionController mainController;
 
     public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionController mainController) {
         this.findView = findView;
         this.employeeDAO = employeeDAO;
         this.mainController = mainController;
-        
+
         attachListeners();
     }
 
@@ -26,34 +26,48 @@ public class FindForUdpateEmployeeController {
     }
 
     /**
-     * ĐÃ SỬA: Tìm nhân viên và gọi ReceptionController để hiển thị form
+     * LOGIC CHUẨN MẪU ROOM: Tìm -> Lấy View -> Đổ dữ liệu -> Hiển thị
      */
     private void findEmployeeAndNavigate() {
+        // 1. Lấy ID từ view
         String idNumber = findView.getIdNumberField().getText().trim();
 
+        // 2. Validate
         if (idNumber.isEmpty()) {
             JOptionPane.showMessageDialog(findView, "Vui lòng nhập ID nhân viên cần cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 1. Gọi DAO để kiểm tra xem Employee có tồn tại không
-        Employee employeeData = employeeDAO.getEmployeeById(idNumber);
+        // 3. Tìm kiếm trong CSDL
+        Employee employee = employeeDAO.getEmployeeById(idNumber);
 
-        if (employeeData != null) {
-            // 2. TÌM THẤY:
-            // Không tạo UpdateView hay UpdateController mới ở đây.
-            // Chỉ cần gọi phương thức helper của ReceptionController (mainController).
-            // Phương thức này sẽ tự động:
-            //    a. Lấy UpdateController đã được khởi tạo
-            //    b. Gọi loadEmployeeData(idNumber)
-            //    c. Hiển thị (swap) UpdateView panel
-            mainController.showUpdateFormForEmployee(idNumber);
+        // 4. Xử lý kết quả
+        if (employee != null) {
+            // 4a. TÌM THẤY
 
-            // 3. Xóa trường ID cho lần tìm kiếm sau
+            // --- BƯỚC A: Lấy UpdateEmployeeView từ MainController ---
+            UpdateEmployeeView updateView = mainController.getUpdateEmployeeView();
+
+            // --- BƯỚC B: Đổ dữ liệu trực tiếp vào View (Dùng hàm mới tạo ở trên) ---
+            updateView.setEmployeeData(
+                    employee.getIdNumber(),
+                    employee.getName(),
+                    employee.getDob().toString(), // Chuyển Date sang String
+                    employee.getGender(),
+                    employee.getAddress(),
+                    employee.getPosition(),
+                    employee.getDeptName(),
+                    employee.getSalary()
+            );
+
+            // --- BƯỚC C: Yêu cầu MainController hiển thị View ---
+            mainController.showPanelInContentArea(updateView);
+
+            // Xóa form tìm kiếm
             findView.clearForm();
 
         } else {
-            // 4. KHÔNG TÌM THẤY
+            // 4b. KHÔNG TÌM THẤY
             JOptionPane.showMessageDialog(findView, "Không tìm thấy nhân viên với ID: " + idNumber, "Không tìm thấy", JOptionPane.WARNING_MESSAGE);
         }
     }

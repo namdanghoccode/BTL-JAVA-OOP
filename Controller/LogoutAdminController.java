@@ -2,18 +2,18 @@ package Java_project.Controller;
 
 import Java_project.View.LoginAdminView;
 import Java_project.View.LogoutAdminView;
-import Java_project.View.ReceptionView;
+import Java_project.View.ReceptionAdminView;
 import Java_project.Model.UserDAO;
 import javax.swing.*;
 
 public class LogoutAdminController {
     private LogoutAdminView logoutView;
     private LoginAdminView loginView;
-    private ReceptionView receptionView;
+    private ReceptionAdminView receptionAdminView;
 
-    public LogoutAdminController(LogoutAdminView logoutView, ReceptionView receptionView) {
+    public LogoutAdminController(LogoutAdminView logoutView, ReceptionAdminView receptionAdminView) {
         this.logoutView = logoutView;
-        this.receptionView = receptionView;
+        this.receptionAdminView = receptionAdminView;
         initListeners();
     }
 
@@ -34,7 +34,7 @@ public class LogoutAdminController {
     // Thực hiện hành động Log out
     public void performLogout() {
         this.logoutView.dispose();
-        this.receptionView.dispose();
+        this.receptionAdminView.dispose();
 
         LoginAdminView loginView = new LoginAdminView();
         UserDAO dao = new UserDAO();

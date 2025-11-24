@@ -4,15 +4,20 @@ import Java_project.Pattern.*;
 import javax.swing.*;
 import java.awt.*;
 
-public class ReceptionView extends JFrame {
-    private JFrame frame;
-    private NavigationPanel navigationPanel;
-    private ContentPanel contentPanel;
+public class ReceptionBaseView { // Không cần extends JFrame vì bạn đang dùng biến frame riêng bên trong
+    protected JFrame frame;
+    protected NavigationPanel navigationPanel;
+    protected ContentPanel contentPanel;
 
-    public ReceptionView() {
-
+    /**
+     * Constructor tổng quát
+     * @param title Tiêu đề của cửa sổ
+     * @param buttonLabels Danh sách tên các nút
+     * @param navColumns Số cột hiển thị trên thanh điều hướng
+     */
+    public ReceptionBaseView(String title, String[] buttonLabels, int navColumns) {
         // 1. Khởi tạo Frame
-        frame = new JFrame("Reception");
+        frame = new JFrame(title);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // 2. Thiết lập layout và nền cho content pane
@@ -20,7 +25,8 @@ public class ReceptionView extends JFrame {
         frame.setLayout(new BorderLayout(0, 5));
 
         // 3. Tạo các panel và thêm vào
-        navigationPanel = new NavigationPanel();
+        // Truyền mảng nút và số cột vào NavigationPanel
+        navigationPanel = new NavigationPanel(buttonLabels, navColumns);
         contentPanel = new ContentPanel();
 
         frame.add(navigationPanel, BorderLayout.NORTH);
@@ -31,7 +37,8 @@ public class ReceptionView extends JFrame {
         frame.setLocationRelativeTo(null);
     }
 
-    // Getters
+    // --- Các hàm Getters & Helper chung ---
+
     public JFrame getFrame() {
         return this.frame;
     }
@@ -44,12 +51,10 @@ public class ReceptionView extends JFrame {
         return contentPanel;
     }
 
-    // Hàm hiện reception
     public void setVisible(boolean visible){
         frame.setVisible(visible);
     }
 
-    // Hàm ẩn reception
     public void dispose() {
         frame.dispose();
     }

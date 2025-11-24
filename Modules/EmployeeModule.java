@@ -7,7 +7,7 @@ import Java_project.View.*;
 import java.util.Map;
 
 public class EmployeeModule implements IModule {
-    private final ReceptionController mainController;
+    private final ReceptionAdminController mainController;
     private final EmployeeDAO empDao;
     private final DepartmentDAO deptDao;
     private final DepartmentController deptController; // Dependency từ Department
@@ -24,7 +24,7 @@ public class EmployeeModule implements IModule {
     private FindIdEmployeeForUdpateView findView;
     private DeleteEmployeeView deleteView;
 
-    public EmployeeModule(ReceptionController mainController, EmployeeDAO empDao, DepartmentDAO deptDao, DepartmentController deptController) {
+    public EmployeeModule(ReceptionAdminController mainController, EmployeeDAO empDao, DepartmentDAO deptDao, DepartmentController deptController) {
         this.mainController = mainController;
         this.empDao = empDao;
         this.deptDao = deptDao;
@@ -50,7 +50,7 @@ public class EmployeeModule implements IModule {
     }
 
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
         actionMap.put("All Employee Info", () -> {
             infoController.refreshEmployeeData();
             mainController.showPanelInContentArea(infoView);

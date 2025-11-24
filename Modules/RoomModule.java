@@ -6,7 +6,7 @@ import Java_project.View.*;
 import java.util.Map;
 
 public class RoomModule implements IModule {
-    private final ReceptionController mainController;
+    private final ReceptionAdminController mainController;
     private final RoomDAO roomDao;
 
     // Public Getters
@@ -19,7 +19,7 @@ public class RoomModule implements IModule {
     private FindForUpdateView findRoomView; // Lưu ý tên class view của bạn là FindForUpdateView (không có Room)
     private DeleteRoomView deleteRoomView;
 
-    public RoomModule(ReceptionController mainController, RoomDAO roomDao) {
+    public RoomModule(ReceptionAdminController mainController, RoomDAO roomDao) {
         this.mainController = mainController;
         this.roomDao = roomDao;
     }
@@ -43,7 +43,7 @@ public class RoomModule implements IModule {
     }
 
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
         actionMap.put("All Room Info", () -> {
             roomController.loadData();
             mainController.showPanelInContentArea(roomView);

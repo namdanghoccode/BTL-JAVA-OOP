@@ -7,7 +7,7 @@ import Java_project.View.*;
 import java.util.Map;
 
 public class PatientModule implements IModule {
-    private final ReceptionController mainController;
+    private final ReceptionAdminController mainController;
     private final PatientDAO patientDAO;
     private final RoomDAO roomDAO;
     private final RoomController roomController;
@@ -22,7 +22,7 @@ public class PatientModule implements IModule {
     private FindForUpdatePatientView findForUpdatePatientView;
     private PatientDischargeView patientDischargeView;
 
-    public PatientModule(ReceptionController mainController, PatientDAO pDAO, RoomDAO rDAO, RoomController rCtrl) {
+    public PatientModule(ReceptionAdminController mainController, PatientDAO pDAO, RoomDAO rDAO, RoomController rCtrl) {
         this.mainController = mainController;
         this.patientDAO = pDAO;
         this.roomDAO = rDAO;
@@ -48,7 +48,7 @@ public class PatientModule implements IModule {
     }
 
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
         actionMap.put("All Patient Info", () -> {
             patientController.loadData();
             mainController.showPanelInContentArea(patientView);

@@ -9,9 +9,9 @@ import javax.swing.*;
 public class FindForUpdateRoomController {
     private final FindForUpdateView view;
     private final RoomDAO dao;
-    private final ReceptionController mainController; // <-- Cần Controller chính
+    private final ReceptionAdminController mainController; // <-- Cần Controller chính
 
-    public FindForUpdateRoomController(FindForUpdateView view, RoomDAO dao, ReceptionController mainController) {
+    public FindForUpdateRoomController(FindForUpdateView view, RoomDAO dao, ReceptionAdminController mainController) {
         this.view = view;
         this.dao = dao;
         this.mainController = mainController;

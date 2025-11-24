@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JPanel;
 
-public class ReceptionController {
-    private final ReceptionView receptionView;
+public class ReceptionAdminController {
+    private final ReceptionAdminView receptionAdminView;
     private final Map<String, Runnable> actionMap;
 
     private DepartmentModule departmentModule;
@@ -17,8 +17,8 @@ public class ReceptionController {
     private RoomModule roomModule;
     private PatientModule patientModule;
 
-    public ReceptionController() {
-        this.receptionView = new ReceptionView();
+    public ReceptionAdminController() {
+        this.receptionAdminView = new ReceptionAdminView();
         this.actionMap = new HashMap<>();
 
         // 1. Khởi tạo DAOs
@@ -61,18 +61,18 @@ public class ReceptionController {
 
         // 4. Logout & Navigation
         actionMap.put("Logout", this::showLogoutDialog);
-        new ButtonController(receptionView.getNavigationPanel().getButtonMap(), actionMap).attachListeners();
+        new ButtonController(receptionAdminView.getNavigationPanel().getButtonMap(), actionMap).attachListeners();
 
-        this.receptionView.setVisible(true);
+        this.receptionAdminView.setVisible(true);
     }
 
     public void showPanelInContentArea(JPanel newPanel) {
-        this.receptionView.getContentPanel().showPanel(newPanel);
+        this.receptionAdminView.getContentPanel().showPanel(newPanel);
     }
 
     private void showLogoutDialog() {
-        LogoutAdminView lv = new LogoutAdminView(receptionView.getFrame());
-        new LogoutAdminController(lv, this.receptionView);
+        LogoutAdminView lv = new LogoutAdminView(receptionAdminView.getFrame());
+        new LogoutAdminController(lv, this.receptionAdminView);
         lv.setVisible(true);
     }
 

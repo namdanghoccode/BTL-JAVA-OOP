@@ -9,7 +9,7 @@ import Java_project.Controller.LoginPatientController;
 import Java_project.Controller.RegisterPatientController;
 import Java_project.Model.PatientUserDAO;
 import Java_project.View.LoginAdminView;
-import Java_project.View.LoginPatientView; // Import thêm View của Patient
+import Java_project.View.LoginPatientView;
 import Java_project.Controller.LoginAdminController;
 import Java_project.Model.UserDAO;
 import Java_project.View.RegisterPatientView;

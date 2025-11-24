@@ -6,7 +6,7 @@ import Java_project.View.*;
 import java.util.Map;
 
 public class DepartmentModule implements IModule {
-    private final ReceptionController mainController;
+    private final ReceptionAdminController mainController;
     private final DepartmentDAO dao;
 
     // Cần giữ biến này để lát nữa inject Employee vào
@@ -22,7 +22,7 @@ public class DepartmentModule implements IModule {
     private FindForUpdateDepartmentView findDepartmentView;
     private DeleteDepartmentView deleteDepartmentView;
 
-    public DepartmentModule(ReceptionController mainController, DepartmentDAO dao) {
+    public DepartmentModule(ReceptionAdminController mainController, DepartmentDAO dao) {
         this.mainController = mainController;
         this.dao = dao;
     }
@@ -64,7 +64,7 @@ public class DepartmentModule implements IModule {
     }
 
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
         actionMap.put("All Department Info", () -> {
             departmentController.loadData();
             mainController.showPanelInContentArea(departmentView);

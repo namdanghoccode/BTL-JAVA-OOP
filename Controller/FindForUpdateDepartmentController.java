@@ -10,12 +10,12 @@ import javax.swing.*;
 public class FindForUpdateDepartmentController {
     private final FindForUpdateDepartmentView view;
     private final DepartmentDAO dao;
-    private final ReceptionController mainController; // Cần Controller chính
+    private final ReceptionAdminController mainController; // Cần Controller chính
 
     /**
      * Constructor
      */
-    public FindForUpdateDepartmentController(FindForUpdateDepartmentView view, DepartmentDAO dao, ReceptionController mainController) {
+    public FindForUpdateDepartmentController(FindForUpdateDepartmentView view, DepartmentDAO dao, ReceptionAdminController mainController) {
         this.view = view;
         this.dao = dao;
         this.mainController = mainController;

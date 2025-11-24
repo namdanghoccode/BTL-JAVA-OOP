@@ -2,7 +2,6 @@ package Java_project.Controller;
 
 import Java_project.View.LoginAdminView;
 import Java_project.Model.UserDAO;
-import Java_project.Controller.ReceptionController; // Giả sử bạn đã có file này
 
 public class LoginAdminController extends LoginBaseController {
     private UserDAO userDAO;
@@ -21,6 +20,6 @@ public class LoginAdminController extends LoginBaseController {
     @Override
     protected void onLoginSuccess() {
         // Mở màn hình Reception
-        new ReceptionController();
+        new ReceptionAdminController();
     }
 }

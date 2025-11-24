@@ -11,9 +11,9 @@ public class FindForUdpateEmployeeController {
 
     private final FindIdEmployeeForUdpateView findView;
     private final EmployeeDAO employeeDAO;
-    private final ReceptionController mainController;
+    private final ReceptionAdminController mainController;
 
-    public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionController mainController) {
+    public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionAdminController mainController) {
         this.findView = findView;
         this.employeeDAO = employeeDAO;
         this.mainController = mainController;

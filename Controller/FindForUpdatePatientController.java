@@ -13,10 +13,10 @@ public class FindForUpdatePatientController {
     // THAY ĐỔI: Các thuộc tính
     private final FindForUpdatePatientView view;
     private final PatientDAO dao;
-    private final ReceptionController mainController; // <-- Vẫn cần Controller chính
+    private final ReceptionAdminController mainController; // <-- Vẫn cần Controller chính
 
     // THAY ĐỔI: Constructor
-    public FindForUpdatePatientController(FindForUpdatePatientView view, PatientDAO dao, ReceptionController mainController) {
+    public FindForUpdatePatientController(FindForUpdatePatientView view, PatientDAO dao, ReceptionAdminController mainController) {
         this.view = view;
         this.dao = dao;
         this.mainController = mainController;

@@ -71,8 +71,8 @@ public class ReceptionController {
     }
 
     private void showLogoutDialog() {
-        LogoutView lv = new LogoutView(receptionView.getFrame());
-        new LogoutController(lv, this.receptionView);
+        LogoutAdminView lv = new LogoutAdminView(receptionView.getFrame());
+        new LogoutAdminController(lv, this.receptionView);
         lv.setVisible(true);
     }
 

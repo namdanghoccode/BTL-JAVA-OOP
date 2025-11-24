@@ -1,17 +1,17 @@
 package Java_project.Controller;
 
-import Java_project.View.LoginView;
-import Java_project.View.LogoutView;
+import Java_project.View.LoginAdminView;
+import Java_project.View.LogoutAdminView;
 import Java_project.View.ReceptionView;
 import Java_project.Model.UserDAO;
 import javax.swing.*;
 
-public class LogoutController {
-    private LogoutView logoutView;
-    private LoginView loginView;
+public class LogoutAdminController {
+    private LogoutAdminView logoutView;
+    private LoginAdminView loginView;
     private ReceptionView receptionView;
 
-    public LogoutController(LogoutView logoutView, ReceptionView receptionView) {
+    public LogoutAdminController(LogoutAdminView logoutView, ReceptionView receptionView) {
         this.logoutView = logoutView;
         this.receptionView = receptionView;
         initListeners();
@@ -36,9 +36,9 @@ public class LogoutController {
         this.logoutView.dispose();
         this.receptionView.dispose();
 
-        LoginView loginView = new LoginView();
+        LoginAdminView loginView = new LoginAdminView();
         UserDAO dao = new UserDAO();
-        new LoginController(loginView, dao);
+        new LoginAdminController(loginView, dao);
 
         loginView.setVisible(true);
     }

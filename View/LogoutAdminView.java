@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class LogoutView extends JDialog {
+public class LogoutAdminView extends JDialog {
 
     // 1. Components
     private JLabel label;
@@ -22,7 +22,7 @@ public class LogoutView extends JDialog {
     private final Font FONT_LABEL = new Font("Arial", Font.BOLD, 18);
     private final Font FONT_BUTTON = new Font("Arial", Font.BOLD, 14);
 
-    public LogoutView(JFrame parent) {
+    public LogoutAdminView(JFrame parent) {
         // 'true' (modal) nghĩa là người dùng phải bấm nút trước khi quay lại
         super(parent, "Log Out", true);
 

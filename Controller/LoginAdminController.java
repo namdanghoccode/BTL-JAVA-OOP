@@ -1,59 +1,26 @@
 package Java_project.Controller;
 
-import Java_project.View.*;
-import Java_project.Model.*;
-import Java_project.MainApp; // Import MainApp để gọi lại nó
+import Java_project.View.LoginAdminView;
+import Java_project.Model.UserDAO;
+import Java_project.Controller.ReceptionController; // Giả sử bạn đã có file này
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.swing.SwingUtilities;
-
-public class LoginAdminController {
-    private LoginAdminView loginView;
+public class LoginAdminController extends LoginBaseController {
     private UserDAO userDAO;
 
     public LoginAdminController(LoginAdminView view, UserDAO dao) {
-        this.loginView = view;
+        super(view); // Gọi constructor của class cha để thiết lập giao diện
         this.userDAO = dao;
-
-        // Listener cho nút Login
-        this.loginView.addLoginListener(new LoginListener());
-
-        // Listener cho nút Back (Mới)
-        this.loginView.addBackListener(e -> {
-            // 1. Đóng cửa sổ Login
-            loginView.dispose();
-
-            // 2. Mở lại màn hình MainApp (Chọn vai trò)
-            SwingUtilities.invokeLater(() -> {
-                new MainApp().setVisible(true);
-            });
-        });
     }
 
-    class LoginListener implements ActionListener {
-        private boolean isProcessing = false;
+    @Override
+    protected boolean performValidation(String username, String password) {
+        // Sử dụng UserDAO của Admin
+        return userDAO.validateUser(username, password);
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (isProcessing) return;
-            isProcessing = true;
-
-            String username = loginView.getUsername();
-            String password = loginView.getUserPassword();
-
-            boolean isValid = userDAO.validateUser(username, password);
-
-            if (isValid) {
-                SwingUtilities.invokeLater(() -> {
-                    loginView.showMessage("Đăng nhập thành công!");
-                    new ReceptionController();
-                    loginView.dispose();
-                });
-            } else {
-                loginView.showMessage("Sai tên đăng nhập hoặc mật khẩu!");
-                isProcessing = false;
-            }
-        }
+    @Override
+    protected void onLoginSuccess() {
+        // Mở màn hình Reception
+        new ReceptionController();
     }
 }

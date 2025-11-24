@@ -4,19 +4,22 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
-// Import các thành phần cần thiết để mở màn hình Login
+// Import các thành phần cần thiết
+import Java_project.Controller.LoginPatientController;
+import Java_project.Controller.RegisterPatientController;
+import Java_project.Model.PatientUserDAO;
 import Java_project.View.LoginAdminView;
+import Java_project.View.LoginPatientView; // Import thêm View của Patient
 import Java_project.Controller.LoginAdminController;
 import Java_project.Model.UserDAO;
+import Java_project.View.RegisterPatientView;
 
 public class MainApp extends JFrame {
 
-    // Định nghĩa màu sắc chủ đạo
-    private final Color PRIMARY_COLOR = new Color(52, 152, 219); // Xanh dương
-    private final Color BACKGROUND_COLOR = new Color(236, 240, 241); // Xám rất nhạt
+    private final Color PRIMARY_COLOR = new Color(52, 152, 219);
+    private final Color BACKGROUND_COLOR = new Color(236, 240, 241);
 
     public MainApp() {
-        // 1. Cài đặt JFrame
         setTitle("Hệ Thống Quản Lý Bệnh Viện");
         setSize(400, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -24,53 +27,85 @@ public class MainApp extends JFrame {
         setLayout(new BorderLayout());
         getContentPane().setBackground(BACKGROUND_COLOR);
 
-        // 2. Header
-        JPanel headerPanel = new JPanel();
+        // Header
+        JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(PRIMARY_COLOR);
         headerPanel.setPreferredSize(new Dimension(400, 80));
-        headerPanel.setLayout(new BorderLayout());
 
         JLabel lblTitle = new JLabel("CHỌN VAI TRÒ", SwingConstants.CENTER);
         lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 24));
         lblTitle.setForeground(Color.WHITE);
         headerPanel.add(lblTitle, BorderLayout.CENTER);
-
         add(headerPanel, BorderLayout.NORTH);
 
-        // 3. Panel chứa các nút
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new GridLayout(3, 1, 20, 20));
+        // Panel chứa nút
+        JPanel buttonPanel = new JPanel(new GridLayout(3, 1, 20, 20));
         buttonPanel.setBackground(BACKGROUND_COLOR);
         buttonPanel.setBorder(new EmptyBorder(40, 50, 40, 50));
 
-        // 4. Tạo nút
         JButton btnAdmin = createStyledButton("ADMINISTRATOR");
         JButton btnDoctor = createStyledButton("DOCTOR");
         JButton btnPatient = createStyledButton("PATIENT");
 
-        // --- PHẦN QUAN TRỌNG ĐÃ SỬA ĐỔI ---
-        // 5. Thêm hành động cho nút Admin
+        // 1. Sự kiện cho Admin
         btnAdmin.addActionListener(e -> {
-            // B1: Đóng cửa sổ chọn vai trò hiện tại
             this.dispose();
-
-            // B2: Khởi tạo màn hình Login theo mô hình MVC
             try {
                 LoginAdminView view = new LoginAdminView();
-                UserDAO dao = new UserDAO(); // Đảm bảo bạn đã có class UserDAO trong package Model
+                UserDAO dao = new UserDAO();
                 new LoginAdminController(view, dao);
-
-                // B3: Hiển thị màn hình Login
                 view.setVisible(true);
             } catch (Exception ex) {
                 ex.printStackTrace();
-                JOptionPane.showMessageDialog(this, "Lỗi khi mở màn hình đăng nhập: " + ex.getMessage());
             }
         });
-        // ----------------------------------
 
+        // 2. Sự kiện cho Doctor
         btnDoctor.addActionListener(e -> JOptionPane.showMessageDialog(this, "Đăng nhập: Doctor (Chưa phát triển)"));
-        btnPatient.addActionListener(e -> JOptionPane.showMessageDialog(this, "Đăng nhập: Patient (Chưa phát triển)"));
+
+        // 3. Sự kiện cho Patient
+        btnPatient.addActionListener(e -> {
+            // Tạo mảng các lựa chọn cho nút bấm
+            Object[] options = {"Chưa", "Rồi"};
+
+            // Hiển thị hộp thoại
+            int choice = JOptionPane.showOptionDialog(
+                    this,
+                    "Bạn đã có tài khoản chưa?",
+                    "Xác nhận tài khoản",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[1]
+            );
+
+            // Xử lý kết quả trả về
+            if (choice == 1) {
+                this.dispose();
+                try {
+                    LoginPatientView view = new LoginPatientView();
+                    PatientUserDAO pudao = new PatientUserDAO();
+                    new LoginPatientController(view, pudao);
+                    view.setVisible(true);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+
+            } else if (choice == 0) {
+                this.dispose();
+
+                try {
+                    RegisterPatientView registerView = new RegisterPatientView();
+                    PatientUserDAO dao = new PatientUserDAO();
+                    new RegisterPatientController(registerView, dao);
+                    registerView.setVisible(true);
+
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
+        });
 
         buttonPanel.add(btnAdmin);
         buttonPanel.add(btnDoctor);
@@ -78,31 +113,23 @@ public class MainApp extends JFrame {
 
         add(buttonPanel, BorderLayout.CENTER);
 
-        // Footer
         JLabel footer = new JLabel("© 2023 Hospital System", SwingConstants.CENTER);
         footer.setBorder(new EmptyBorder(10, 0, 10, 0));
         footer.setForeground(Color.GRAY);
         add(footer, BorderLayout.SOUTH);
     }
 
-    // === Hàm tạo nút tĩnh ===
     private JButton createStyledButton(String text) {
         JButton btn = new JButton(text);
-
-        // Style tĩnh cơ bản
         btn.setFont(new Font("Segoe UI", Font.BOLD, 16));
         btn.setBackground(Color.WHITE);
         btn.setForeground(PRIMARY_COLOR);
         btn.setFocusPainted(false);
-
         btn.setBorder(BorderFactory.createLineBorder(PRIMARY_COLOR, 2));
-
         return btn;
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            new MainApp().setVisible(true);
-        });
+        SwingUtilities.invokeLater(() -> new MainApp().setVisible(true));
     }
 }

@@ -119,6 +119,11 @@ public class LoginAdminView extends JFrame {
         return new String(userPassword.getPassword());
     }
 
+    // Setter
+    public void setLoginButtonText(String text) {
+        loginButton.setText(text);
+    }
+
     public void addLoginListener(ActionListener actionListener) {
         loginButton.addActionListener(actionListener);
     }

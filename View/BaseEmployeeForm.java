@@ -9,8 +9,12 @@ import java.util.List;
 
 public abstract class BaseEmployeeForm extends JPanel {
 
-    // --- Các trường nhập liệu (Protected để lớp con truy cập được) ---
+    // --- Các trường nhập liệu ---
     protected JTextField idNumberField;
+    // [MỚI] Thêm 2 trường cho tài khoản
+    protected JTextField usernameField;
+    protected JPasswordField passwordField; // Dùng JPasswordField để ẩn ký tự
+
     protected JTextField nameField;
     protected JTextField dobField;
     protected JTextField addressField;
@@ -23,7 +27,7 @@ public abstract class BaseEmployeeForm extends JPanel {
     protected JRadioButton maleRadio;
     protected JRadioButton femaleRadio;
 
-    // --- Nút hành động chung (Add hoặc Update) ---
+    // --- Nút hành động ---
     protected JButton actionButton;
 
     // --- Style Constants ---
@@ -39,11 +43,10 @@ public abstract class BaseEmployeeForm extends JPanel {
     private String formTitle;
     private String buttonText;
 
-    public  BaseEmployeeForm(String formTitle, String buttonText) {
+    public BaseEmployeeForm(String formTitle, String buttonText) {
         this.formTitle = formTitle;
         this.buttonText = buttonText;
 
-        // Cấu hình panel chính
         setLayout(new GridBagLayout());
         setBackground(PANEL_BACKGROUND);
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -52,13 +55,18 @@ public abstract class BaseEmployeeForm extends JPanel {
 
         GridBagConstraints gbcMain = new GridBagConstraints();
         gbcMain.anchor = GridBagConstraints.CENTER;
-        gbcMain.weightx = 1.0; // Quan trọng để panel con giãn ra
-        gbcMain.fill = GridBagConstraints.HORIZONTAL; // Giãn theo chiều ngang
+        gbcMain.weightx = 1.0;
+        gbcMain.fill = GridBagConstraints.HORIZONTAL;
         add(createFormPanel(), gbcMain);
     }
 
     protected void initComponents() {
         idNumberField = new JTextField(30);
+
+        // [MỚI] Khởi tạo Username và Password
+        usernameField = new JTextField(30);
+        passwordField = new JPasswordField(30);
+
         nameField = new JTextField(30);
         dobField = new JTextField(30);
         addressField = new JTextField(30);
@@ -73,18 +81,22 @@ public abstract class BaseEmployeeForm extends JPanel {
         genderGroup.add(femaleRadio);
         maleRadio.setSelected(true);
 
-        // Khởi tạo nút với text được truyền vào từ constructor
         actionButton = new JButton(buttonText);
 
         applyStyles();
     }
 
     protected void applyStyles() {
-        JTextField[] fields = {idNumberField, nameField, dobField, addressField, positionField, salaryField};
+        // [MỚI] Thêm usernameField vào mảng để style
+        JTextField[] fields = {idNumberField, usernameField, nameField, dobField, addressField, positionField, salaryField};
         for (JTextField field : fields) {
             field.setFont(INPUT_FONT);
             field.setBorder(FINAL_INPUT_BORDER);
         }
+
+        // [MỚI] Style riêng cho PasswordField
+        passwordField.setFont(INPUT_FONT);
+        passwordField.setBorder(FINAL_INPUT_BORDER);
 
         deptNameComboBox.setFont(INPUT_FONT);
         deptNameComboBox.setBorder(FINAL_INPUT_BORDER);
@@ -108,7 +120,7 @@ public abstract class BaseEmployeeForm extends JPanel {
 
         panel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.BLACK, 2),
-                formTitle, // Sử dụng tiêu đề động
+                formTitle,
                 TitledBorder.CENTER,
                 TitledBorder.TOP,
                 new Font("Arial", Font.BOLD, 18),
@@ -121,6 +133,11 @@ public abstract class BaseEmployeeForm extends JPanel {
 
         int row = 0;
         row = addInputRow(panel, gbc, row, "ID Number:", idNumberField);
+
+        // [MỚI] Thêm 2 hàng nhập liệu vào giao diện
+        row = addInputRow(panel, gbc, row, "Username:", usernameField);
+        row = addInputRow(panel, gbc, row, "Password:", passwordField);
+
         row = addInputRow(panel, gbc, row, "Name:", nameField);
         row = addInputRow(panel, gbc, row, "Date of Birth (YYYY-MM-DD):", dobField);
         row = addGenderRow(panel, gbc, row, "Gender:");
@@ -218,6 +235,10 @@ public abstract class BaseEmployeeForm extends JPanel {
 
     public void clearForm() {
         idNumberField.setText("");
+        // [MỚI] Clear cả 2 ô tài khoản
+        usernameField.setText("");
+        passwordField.setText("");
+
         nameField.setText("");
         dobField.setText("");
         addressField.setText("");
@@ -240,6 +261,11 @@ public abstract class BaseEmployeeForm extends JPanel {
 
     // --- Getters ---
     public JTextField getIdNumberField() { return idNumberField; }
+
+    // [MỚI] Getter cho 2 ô tài khoản để Controller lấy dữ liệu
+    public JTextField getUsernameField() { return usernameField; }
+    public JPasswordField getPasswordField() { return passwordField; }
+
     public JTextField getNameField() { return nameField; }
     public JTextField getDobField() { return dobField; }
     public JTextField getAddressField() { return addressField; }
@@ -249,6 +275,5 @@ public abstract class BaseEmployeeForm extends JPanel {
     public JRadioButton getMaleRadio() { return maleRadio; }
     public JRadioButton getFemaleRadio() { return femaleRadio; }
 
-    // Getter gốc cho nút, lớp con sẽ alias lại cho đúng tên cũ
     public JButton getActionButton() { return actionButton; }
 }

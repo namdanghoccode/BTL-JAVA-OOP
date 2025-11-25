@@ -1,74 +1,80 @@
 package Java_project.Controller;
 
+// [QUAN TRỌNG] Sửa dòng import này: Dùng Model.Employee thay vì Pattern.Employee
+import Java_project.Model.Employee;
+
 import Java_project.View.FindIdEmployeeForUdpateView;
-import Java_project.View.UpdateEmployeeView; // Import View cập nhật
+import Java_project.View.UpdateEmployeeView;
 import Java_project.Model.EmployeeDAO;
-import Java_project.Pattern.Employee;
 
 import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.Container;
 
 public class FindForUdpateEmployeeController {
 
     private final FindIdEmployeeForUdpateView findView;
+    private final UpdateEmployeeView updateView;
     private final EmployeeDAO employeeDAO;
-    private final ReceptionAdminController mainController;
 
-    public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView, EmployeeDAO employeeDAO, ReceptionAdminController mainController) {
+    public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView,
+                                           UpdateEmployeeView updateView,
+                                           EmployeeDAO employeeDAO) {
         this.findView = findView;
+        this.updateView = updateView;
         this.employeeDAO = employeeDAO;
-        this.mainController = mainController;
 
-        attachListeners();
+        initListeners();
     }
 
-    private void attachListeners() {
-        this.findView.getFindButton().addActionListener(e -> findEmployeeAndNavigate());
+    private void initListeners() {
+        // Lắng nghe sự kiện nút "Find Employee ID"
+        this.findView.getFindButton().addActionListener(e -> handleFindEmployee());
     }
 
-    /**
-     * LOGIC CHUẨN MẪU ROOM: Tìm -> Lấy View -> Đổ dữ liệu -> Hiển thị
-     */
-    private void findEmployeeAndNavigate() {
-        // 1. Lấy ID từ view
+    private void handleFindEmployee() {
         String idNumber = findView.getIdNumberField().getText().trim();
 
-        // 2. Validate
         if (idNumber.isEmpty()) {
-            JOptionPane.showMessageDialog(findView, "Vui lòng nhập ID nhân viên cần cập nhật.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(findView, "Vui lòng nhập ID nhân viên!", "Thông báo", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        // 3. Tìm kiếm trong CSDL
-        Employee employee = employeeDAO.getEmployeeById(idNumber);
+        // Gọi DAO lấy nhân viên (Lúc này nó trả về Model.Employee)
+        Employee foundEmployee = employeeDAO.getEmployeeById(idNumber);
 
-        // 4. Xử lý kết quả
-        if (employee != null) {
-            // 4a. TÌM THẤY
+        if (foundEmployee != null) {
+            // Chuyển dữ liệu từ Entity sang View để hiển thị
+            // Lưu ý: convert java.sql.Date sang String
+            String dobStr = (foundEmployee.getDob() != null) ? foundEmployee.getDob().toString() : "";
 
-            // --- BƯỚC A: Lấy UpdateEmployeeView từ MainController ---
-            UpdateEmployeeView updateView = mainController.getUpdateEmployeeView();
-
-            // --- BƯỚC B: Đổ dữ liệu trực tiếp vào View (Dùng hàm mới tạo ở trên) ---
             updateView.setEmployeeData(
-                    employee.getIdNumber(),
-                    employee.getName(),
-                    employee.getDob().toString(), // Chuyển Date sang String
-                    employee.getGender(),
-                    employee.getAddress(),
-                    employee.getPosition(),
-                    employee.getDeptName(),
-                    employee.getSalary()
+                    foundEmployee.getId(),
+                    foundEmployee.getName(),
+                    dobStr,
+                    foundEmployee.getGender(),
+                    foundEmployee.getAddress(),
+                    foundEmployee.getPosition(),
+                    foundEmployee.getDeptName(),
+                    foundEmployee.getSalary()
             );
 
-            // --- BƯỚC C: Yêu cầu MainController hiển thị View ---
-            mainController.showPanelInContentArea(updateView);
-
-            // Xóa form tìm kiếm
-            findView.clearForm();
+            // Chuyển màn hình từ FindView sang UpdateView
+            switchPanel(findView, updateView);
 
         } else {
-            // 4b. KHÔNG TÌM THẤY
-            JOptionPane.showMessageDialog(findView, "Không tìm thấy nhân viên với ID: " + idNumber, "Không tìm thấy", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(findView, "Không tìm thấy nhân viên có ID: " + idNumber, "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Hàm tiện ích để chuyển đổi Panel
+    private void switchPanel(JPanel currentPanel, JPanel nextPanel) {
+        Container parent = currentPanel.getParent();
+        if (parent != null) {
+            parent.removeAll();
+            parent.add(nextPanel);
+            parent.revalidate();
+            parent.repaint();
         }
     }
 }

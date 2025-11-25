@@ -6,35 +6,46 @@ import java.awt.*;
 import java.math.BigDecimal;
 import java.sql.Date;
 
-// Kế thừa từ BaseEmployeeView (hoặc BaseEmployeeForm tùy tên bạn đặt ở bài trước)
+// Kế thừa từ BaseEmployeeForm
 public class UpdateEmployeeView extends BaseEmployeeForm {
 
     public UpdateEmployeeView() {
-        // Truyền Tiêu đề và Tên nút vào constructor lớp cha
+        // 1. Truyền Tiêu đề và Tên nút vào constructor lớp cha
         super("UPDATE EMPLOYEE INFORMATION", "Update Employee");
 
-        // Cấu hình riêng: ID không được sửa (Giống Room ID)
+        // 2. Cấu hình riêng: ID không được sửa (Giống Room ID)
         idNumberField.setEditable(false);
-        idNumberField.setBackground(new Color(0xE0E0E0));
+        idNumberField.setBackground(new Color(0xE0E0E0)); // Màu xám
+
+        // 3. [QUAN TRỌNG] Vô hiệu hóa Username và Password
+        // Lý do: Khi update hồ sơ, không nên cho sửa tài khoản tại đây để bảo mật.
+
+        usernameField.setEditable(false);
+        usernameField.setBackground(new Color(0xE0E0E0));
+        usernameField.setText("(Cannot change)"); // Dòng chữ nhắc nhở
+
+        passwordField.setEditable(false);
+        passwordField.setBackground(new Color(0xE0E0E0));
+        passwordField.setText("********"); // Ẩn mật khẩu bằng ký tự sao
     }
 
-    // Tương thích với Controller cũ nếu cần
+    // Tương thích với Controller cũ
     public JButton getUpdateButton() {
         return super.getActionButton();
     }
 
     public void setDepartmentList(List<String> departments) {
-        // 'deptNameComboBox' được kế thừa từ BaseEmployeeForm (protected)
         deptNameComboBox.removeAllItems();
-
-        for (String dept : departments) {
-            deptNameComboBox.addItem(dept);
+        if (departments != null) {
+            for (String dept : departments) {
+                deptNameComboBox.addItem(dept);
+            }
         }
     }
 
     /**
-     * PHƯƠNG THỨC MỚI: Đổ dữ liệu với tham số cụ thể (Giống UpdateRoomView)
-     * Không dùng Map nữa để đảm bảo an toàn kiểu dữ liệu.
+     * Đổ dữ liệu nhân viên vào form
+     * Lưu ý: Không cần set Username/Password vì chúng ta đã ẩn/khóa ở trên.
      */
     public void setEmployeeData(String id, String name, String dob, String gender,
                                 String address, String position, String deptName, BigDecimal salary) {

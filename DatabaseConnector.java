@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DatabaseConnector {
     private static final String DB_URL = "jdbc:mysql://localhost:3306/java_project?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false";
     private static final String USER = "root"; // Ví dụ: "root"
-    private static final String PASS = "Ktobii@055"; // Mật khẩu của bạn
+    private static final String PASS = "namdeptraivcl1@."; // Mật khẩu của bạn
 
     private DatabaseConnector() {
     }

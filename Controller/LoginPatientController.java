@@ -20,11 +20,6 @@ public class LoginPatientController extends LoginBaseController {
 
     @Override
     protected void onLoginSuccess() {
-        // 1. Khởi tạo màn hình Reception dành cho Patient
-        ReceptionPatientView receptionPage = new ReceptionPatientView();
-        // 2. QUAN TRỌNG: Phải setVisible(true) thì cửa sổ mới hiện ra
-        receptionPage.setVisible(true);
-        // 3. Đóng màn hình Login hiện tại
-        this.view.dispose();
+        new ReceptionPatientController();
     }
 }

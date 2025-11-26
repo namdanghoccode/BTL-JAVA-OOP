@@ -65,7 +65,7 @@ public class MainApp extends JFrame {
             }
         });
 
-        // 2. Sự kiện cho Doctor (ĐÃ CẬP NHẬT)
+        // 2. Sự kiện cho Doctor
         btnDoctor.addActionListener(e -> {
             this.dispose(); // Đóng cửa sổ chọn vai trò
             try {

@@ -25,8 +25,6 @@ public class LoginDoctorController extends LoginBaseController {
 
     @Override
     protected void onLoginSuccess() {
-        ReceptionDoctorView receptionDoctorView = new ReceptionDoctorView();
-        receptionDoctorView.setVisible(true);
-        this.view.dispose();
+        new ReceptionDoctorController();
     }
 }

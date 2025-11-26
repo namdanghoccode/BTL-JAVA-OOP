@@ -1,0 +1,111 @@
+package Java_project.Controller;
+
+import Java_project.View.UpdateEmployeeView;
+import Java_project.Model.EmployeeDAO;
+import Java_project.Model.DepartmentDAO;
+import Java_project.Model.Employee;
+
+import javax.swing.JOptionPane;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.LocalDate;
+import java.math.BigDecimal;
+import java.sql.Date;
+import java.util.List;
+
+public class UpdateEmployeeController {
+
+    private final UpdateEmployeeView view;
+    private final EmployeeDAO employeeDAO;
+    private final DepartmentDAO departmentDAO;
+    private final DepartmentController departmentController;
+
+    public UpdateEmployeeController(UpdateEmployeeView view, EmployeeDAO employeeDAO, DepartmentDAO departmentDAO, DepartmentController departmentController) {
+        this.view = view;
+        this.employeeDAO = employeeDAO;
+        this.departmentDAO = departmentDAO;
+        this.departmentController = departmentController;
+
+        loadDepartmentNames();
+        initListeners();
+    }
+
+    private void initListeners() {
+        this.view.getUpdateButton().addActionListener(e -> handleUpdateEmployee());
+    }
+
+    public void loadDepartmentNames() {
+        List<String> departments = employeeDAO.getAllDepartmentNames();
+        if (departments != null) {
+            view.setDepartmentList(departments);
+        }
+    }
+
+    public void reloadDepartmentList() {
+        List<String> departments = departmentDAO.getAllDepartmentNames();
+        if (departments != null) {
+            view.setDepartmentList(departments);
+            System.out.println("DEBUG: Đã tải lại danh sách khoa thông qua setDepartmentList");
+        } else {
+            System.err.println("Lỗi: Danh sách phòng ban bị null");
+        }
+    }
+
+    private void handleUpdateEmployee() {
+        try {
+            // 1. Thu thập dữ liệu từ View
+            String idNumber = view.getIdNumberField().getText().trim();
+            String name = view.getNameField().getText().trim();
+            String address = view.getAddressField().getText().trim();
+            String gender = view.getSelectedGender();
+            String dobString = view.getDobField().getText().trim();
+            String position = view.getPositionField().getText().trim();
+            String deptName = view.getSelectedDepartment();
+            String salaryString = view.getSalaryField().getText().trim();
+
+            // 2. Validate cơ bản
+            if (idNumber.isEmpty() || name.isEmpty()) {
+                JOptionPane.showMessageDialog(view, "ID và Tên không được để trống.", "Lỗi", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            // 3. Convert dữ liệu
+            BigDecimal salary = new BigDecimal(salaryString);
+            LocalDate localDate = LocalDate.parse(dobString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            Date dob = Date.valueOf(localDate);
+
+            // 4. [ĐÃ SỬA] Tạo đối tượng Employee với 10 tham số
+            // Thêm null, null vào cuối vì Update không thay đổi Username/Password
+            Employee updatedEmployee = new Employee(
+                    idNumber, name, address, gender, dob, position, deptName, salary, null, null
+            );
+
+            // 5. Gọi DAO cập nhật
+            boolean success = employeeDAO.updateEmployee(updatedEmployee);
+
+            // 6. Phản hồi
+            if (success) {
+                JOptionPane.showMessageDialog(view, "Cập nhật thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
+
+                if ("Head Doctor".equalsIgnoreCase(position)) {
+                    departmentDAO.updateHeadDoctor(deptName, idNumber, name);
+                    departmentController.loadData();
+                }
+            } else {
+                JOptionPane.showMessageDialog(view, "Cập nhật thất bại.", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(view, "Lương phải là số.", "Lỗi Định Dạng", JOptionPane.WARNING_MESSAGE);
+        } catch (DateTimeParseException ex) {
+            JOptionPane.showMessageDialog(view, "Ngày sinh sai định dạng (YYYY-MM-DD).", "Lỗi Định Dạng", JOptionPane.WARNING_MESSAGE);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(view, "Lỗi hệ thống: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void resetForm() {
+        view.clearForm();
+    }
+}

@@ -1,42 +1,38 @@
 package Java_project.Controller;
 
-import Java_project.View.LoginView;
-import Java_project.View.LogoutView;
-import Java_project.View.ReceptionView;
-import Java_project.Model.UserDAO;
+import Java_project.View.LogoutView; // Import view chung mới
 import javax.swing.*;
 
 public class LogoutController {
-    private LogoutView logoutView;
-    private LoginView loginView;
-    private ReceptionView receptionView;
+    private LogoutView logoutView; // Đổi kiểu dữ liệu
+    private JFrame parentFrame;
+    private Runnable onLogoutSuccess;
 
-    public LogoutController(LogoutView logoutView, ReceptionView receptionView) {
+    public LogoutController(LogoutView logoutView, JFrame parentFrame, Runnable onLogoutSuccess) {
         this.logoutView = logoutView;
-        this.receptionView = receptionView;
+        this.parentFrame = parentFrame;
+        this.onLogoutSuccess = onLogoutSuccess;
+
         initListeners();
     }
 
-    public void initListeners() {
-       JButton quitButton = this.logoutView.getQuitButton();
-       quitButton.addActionListener(e -> performLogout());
+    private void initListeners() {
+        // Nút Hủy
+        logoutView.getBackButton().addActionListener(e -> logoutView.dispose());
 
-       JButton backButton = this.logoutView.getBackButton();
-       backButton.addActionListener(e -> hideLogoutDialog());
+        // Nút Logout
+        logoutView.getQuitButton().addActionListener(e -> performLogout());
     }
 
-    public void hideLogoutDialog() {
-        this.logoutView.dispose();
-    }
+    private void performLogout() {
+        logoutView.dispose();
 
-    public void performLogout() {
-        this.logoutView.dispose();
-        this.receptionView.dispose();
+        if (parentFrame != null) {
+            parentFrame.dispose();
+        }
 
-        LoginView loginView = new LoginView();
-        UserDAO dao = new UserDAO();
-        new LoginController(loginView, dao);
-
-        loginView.setVisible(true);
+        if (onLogoutSuccess != null) {
+            onLogoutSuccess.run();
+        }
     }
 }

@@ -8,30 +8,26 @@ public class NavigationPanel extends JPanel {
     private static final Color PANEL_BACKGROUND = new Color(0x5A9B9B);
     private static final Color BUTTON_COLOR = new Color(0xF0D9A0);
     private static final Font BUTTON_FONT = new Font("Arial", Font.BOLD, 16);
-    private static final String[] BUTTON_LABELS = {
-           "All Patient Info", "Add Patient", "Update Patient Info", "Patient Discharge",
-            "All Employee Info", "Add Employee", "Update Employee", "Delete Employee",
-            "All Room Info", "Add Room", "Update Room", "Delete Room",
-            "All Department Info", "Add Department", "Update Department", "Delete Department",
-            "Logout"
-    };
-    private final LinkedHashMap<String, JButton> buttonMap;
+    private final LinkedHashMap<String, JButton> buttonMap; // Dùng để liên mapping tên nút với nút bấm
 
-    public NavigationPanel() {
+    // Hàm khởi tạo
+    public NavigationPanel(String[] buttonLabels, int columns) {
         this.buttonMap = new LinkedHashMap<>();
-        configurePanel();
-        createAndAddButtons();
+        configurePanel(columns);
+        createAndAddButtons(buttonLabels);
     }
 
-    private void configurePanel() {
+    // Panel setting
+    private void configurePanel(int columns) {
         GridLayout gridLayout = new GridLayout(0, 4, 10, 10);
         setLayout(gridLayout);
         setBackground(PANEL_BACKGROUND);
         setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0)); // Padding
     }
 
-    private void createAndAddButtons() {
-        for (String label : BUTTON_LABELS) {
+    // Hàm tạo và thêm nút vào giao diện (Navigation Panel)
+    private void createAndAddButtons(String[] buttonLabels) {
+        for (String label : buttonLabels) {
             JButton btn = new JButton(label);
             btn.setFont(BUTTON_FONT);
             btn.setBackground(BUTTON_COLOR);
@@ -42,11 +38,8 @@ public class NavigationPanel extends JPanel {
         }
     }
 
-    public JButton getLogoutButton() {
-        return this.buttonMap.get("Logout");
-    }
-
-    public JButton getButton(String label) {
-        return this.buttonMap.get(label);
+    // Gettters
+    public LinkedHashMap<String, JButton> getButtonMap() {
+        return this.buttonMap;
     }
 }

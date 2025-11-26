@@ -4,64 +4,60 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-// 1. Dùng JDialog (hộp thoại) thay vì JFrame (cửa sổ chính)
 public class LogoutView extends JDialog {
 
+    // 1. Components
     private JLabel label;
     private JButton quitButton, backButton;
+    private JPanel buttonPanel; // Panel để chứa các nút
 
-    // --- Bảng màu (giống LoginView) ---
+    // 2. Bảng màu (Constants)
     private final Color COLOR_BACKGROUND = new Color(0x2C3E50);
     private final Color COLOR_TEXT = new Color(0xECF0F1);
     private final Color COLOR_BTN_QUIT = new Color(0xE74C3C);
     private final Color COLOR_BTN_BACK = new Color(0x3498DB);
     private final Color COLOR_BTN_TEXT = Color.WHITE;
+
+    // 3. Font chữ (Constants)
     private final Font FONT_LABEL = new Font("Arial", Font.BOLD, 18);
     private final Font FONT_BUTTON = new Font("Arial", Font.BOLD, 14);
 
-    public LogoutView(JFrame parent) { // Nhận cửa sổ cha để khóa
-        // super(parent, title, isModal)
+    public LogoutView(JFrame parent) {
         // 'true' (modal) nghĩa là người dùng phải bấm nút trước khi quay lại
         super(parent, "Log Out", true);
 
-        // 2. Dùng Layout Manager
-        setLayout(new BorderLayout(10, 10)); // Layout chính (10px gap)
-        getContentPane().setBackground(COLOR_BACKGROUND);
+        initComponents();
+        styleComponents();
+        layoutComponents();
+        setupDialog(parent); // 'parent' được dùng để căn giữa
+    }
 
-        // Label (Phần giữa)
-        label = new JLabel("Are you sure you want to log out?"); // Sửa ngữ pháp
+    // khởi tạo các đối tượng
+    private void initComponents() {
+        label = new JLabel("Are you sure you want to log out?");
+        quitButton = new JButton("Log Out");
+        backButton = new JButton("Cancel");
+        buttonPanel = new JPanel();
+    }
+
+    // All Components styling
+    private void styleComponents() {
+        // Label
         label.setFont(FONT_LABEL);
         label.setForeground(COLOR_TEXT);
         label.setHorizontalAlignment(SwingConstants.CENTER); // Căn giữa chữ
         // Thêm padding (viền trống) xung quanh label
         label.setBorder(BorderFactory.createEmptyBorder(30, 40, 10, 40));
-        add(label, BorderLayout.CENTER);
 
-        // --- Panel cho các nút (Phần dưới) ---
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10)); // Căn giữa nút
-        buttonPanel.setBackground(COLOR_BACKGROUND); // Nền panel trong suốt
+        // Panel cho các nút
+        buttonPanel.setBackground(COLOR_BACKGROUND); // Nền panel giống nền chính
 
-        // Nút Quit/Logout
-        quitButton = new JButton("Log Out");
+        // Nút (sử dụng hàm trợ giúp)
         styleButton(quitButton, COLOR_BTN_QUIT);
-
-        // Nút Back/Cancel
-        backButton = new JButton("Cancel");
         styleButton(backButton, COLOR_BTN_BACK);
-
-        buttonPanel.add(quitButton);
-        buttonPanel.add(backButton);
-        add(buttonPanel, BorderLayout.SOUTH);
-
-        // Cài đặt Dialog
-        // 3. Sửa lỗi nghiêm trọng: Dùng DISPOSE_ON_CLOSE
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        setSize(450, 250);
-        setLocationRelativeTo(parent);
     }
 
-    // Phương thức trợ giúp để style nút cho đẹp
+    // Button styling
     private void styleButton(JButton button, Color background) {
         button.setFont(FONT_BUTTON);
         button.setBackground(background);
@@ -72,11 +68,46 @@ public class LogoutView extends JDialog {
         button.setPreferredSize(new Dimension(120, 40));
     }
 
+    // Layout
+    private void layoutComponents() {
+        // Layout chính (10px gap)
+        setLayout(new BorderLayout(10, 10));
+
+        // Thêm Label (Phần giữa)
+        add(label, BorderLayout.CENTER);
+
+        // Thiết lập layout cho panel nút
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10)); // Căn giữa nút
+        buttonPanel.add(quitButton);
+        buttonPanel.add(backButton);
+
+        // Thêm panel nút (Phần dưới)
+        add(buttonPanel, BorderLayout.SOUTH);
+    }
+
+    // Cấu hình các thuộc tính của JDialog.
+    private void setupDialog(Frame parent) {
+        getContentPane().setBackground(COLOR_BACKGROUND);
+        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE); // Tắt dialog khi ấn 'X'
+        setSize(450, 250);
+        setLocationRelativeTo(parent); // Căn giữa so với cửa sổ cha
+    }
+
+    // Getters
     public JButton getQuitButton() {
         return quitButton;
     }
 
     public JButton getBackButton() {
         return backButton;
+    }
+
+    // Các hàm add listener
+    public void addQuitListener(ActionListener listener) {
+        quitButton.addActionListener(listener);
+    }
+
+    public void addBackListener(ActionListener listener) {
+        backButton.addActionListener(listener);
     }
 }

@@ -1,14 +1,12 @@
 package Java_project.Controller;
 
 // [QUAN TRỌNG] Sửa dòng import này: Dùng Model.Employee thay vì Pattern.Employee
-import Java_project.Model.Employee;
-
+import Java_project.Pattern.Employee;
 import Java_project.View.FindIdEmployeeForUdpateView;
 import Java_project.View.UpdateEmployeeView;
 import Java_project.Model.EmployeeDAO;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
 import java.awt.Container;
 
 public class FindForUdpateEmployeeController {

@@ -20,6 +20,8 @@ public class LoginPatientController extends LoginBaseController {
 
     @Override
     protected void onLoginSuccess() {
-        new ReceptionPatientController();
+        String currentUsername = view.getUsername();
+        new ReceptionPatientController(currentUsername);
+        view.dispose();
     }
 }

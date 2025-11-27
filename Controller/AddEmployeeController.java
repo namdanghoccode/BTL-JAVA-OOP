@@ -4,7 +4,7 @@ import Java_project.View.AddEmployeeView;
 import Java_project.Model.EmployeeDAO;
 import Java_project.Model.DepartmentDAO;
 // [QUAN TRỌNG] Phải dùng Entity mới trong Model, không dùng Pattern nữa
-import Java_project.Model.Employee;
+import Java_project.Pattern.Employee;
 
 import javax.swing.JOptionPane;
 import java.time.LocalDate;

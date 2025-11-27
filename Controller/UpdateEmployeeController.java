@@ -3,7 +3,7 @@ package Java_project.Controller;
 import Java_project.View.UpdateEmployeeView;
 import Java_project.Model.EmployeeDAO;
 import Java_project.Model.DepartmentDAO;
-import Java_project.Model.Employee;
+import Java_project.Pattern.Employee;
 
 import javax.swing.JOptionPane;
 import java.time.format.DateTimeFormatter;

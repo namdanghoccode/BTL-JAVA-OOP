@@ -17,7 +17,6 @@ public class DoctorUserDAO {
 
             ResultSet rs = ps.executeQuery();
 
-            // Nếu tìm thấy kết quả, tức là đăng nhập thành công
             if (rs.next()) {
                 conn.close();
                 return true;

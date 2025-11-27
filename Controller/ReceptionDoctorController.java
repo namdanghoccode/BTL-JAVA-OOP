@@ -7,7 +7,7 @@ import Java_project.View.LoginDoctorView;
 import Java_project.View.ReceptionDoctorView;
 
 public class ReceptionDoctorController extends ReceptionBaseController {
-    public ReceptionDoctorController() {
+    public ReceptionDoctorController(String username) {
         super(new ReceptionDoctorView());
 
         // 1. Khởi tạo DAO

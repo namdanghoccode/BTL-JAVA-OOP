@@ -6,7 +6,8 @@ import Java_project.Model.RoomDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-public class PatientModule implements IModule {
+// SỬA: Thêm Generic <ReceptionAdminController>
+public class PatientModule implements IModule<ReceptionAdminController> {
     private final ReceptionAdminController mainController;
     private final PatientDAO patientDAO;
     private final RoomDAO roomDAO;
@@ -55,7 +56,7 @@ public class PatientModule implements IModule {
         });
 
         actionMap.put("Add Patient", () -> {
-            // addPatientView.resetForm(); // Gọi hàm reset nếu có
+            // addPatientView.resetForm();
             mainController.showPanelInContentArea(addPatientView);
         });
 

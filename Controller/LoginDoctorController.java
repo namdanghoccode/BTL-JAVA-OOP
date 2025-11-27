@@ -2,7 +2,6 @@ package Java_project.Controller;
 
 import Java_project.Model.DoctorUserDAO;
 import Java_project.View.LoginDoctorView;
-import Java_project.View.ReceptionDoctorView;
 
 public class LoginDoctorController extends LoginBaseController {
     private DoctorUserDAO dao;
@@ -25,6 +24,8 @@ public class LoginDoctorController extends LoginBaseController {
 
     @Override
     protected void onLoginSuccess() {
-        new ReceptionDoctorController();
+        String username = view.getUsername();
+        new ReceptionDoctorController(username);
+        view.dispose();
     }
 }

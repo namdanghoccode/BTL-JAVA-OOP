@@ -1,8 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-// [QUAN TRỌNG] Sử dụng Entity mới tạo
-import Java_project.Model.Employee;
+import Java_project.Pattern.Employee;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,12 +18,8 @@ public class EmployeeDAO {
     public EmployeeDAO() {
     }
 
-    /**
-     * Tải toàn bộ dữ liệu nhân viên cho JTable.
-     */
     public TableModel getAllEmployees() {
         TableModel model = null;
-        // Lấy thông tin cơ bản để hiển thị lên bảng
         String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR";
 
         try (Connection conn = DatabaseConnector.getConnection();
@@ -40,9 +35,6 @@ public class EmployeeDAO {
         return model;
     }
 
-    /**
-     * Tải danh sách phòng ban cho JComboBox.
-     */
     public List<String> getAllDepartmentNames() {
         List<String> deptNames = new ArrayList<>();
         String query = "SELECT DeptName FROM Department ORDER BY DeptName";
@@ -61,14 +53,8 @@ public class EmployeeDAO {
         return deptNames;
     }
 
-    /**
-     * [ĐÃ SỬA LẠI] Thêm nhân viên KÈM TÀI KHOẢN (Sử dụng Transaction)
-     */
     public boolean addEmployee(Employee emp) {
-        // 1. Câu lệnh thêm thông tin cá nhân
         String sqlInfo = "INSERT INTO EMPLOYEE_INFOR (ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-        // 2. Câu lệnh thêm tài khoản (Mặc định Role là Doctor)
         String sqlAccount = "INSERT INTO Employee_Account (Username, Password, Emp_ID, Role) VALUES (?, ?, ?, 'Doctor')";
 
         Connection conn = null;
@@ -77,13 +63,9 @@ public class EmployeeDAO {
 
         try {
             conn = DatabaseConnector.getConnection();
-
-            // --- BẮT ĐẦU TRANSACTION ---
             conn.setAutoCommit(false);
 
-            // Bước 1: Insert vào bảng EMPLOYEE_INFOR
             psInfo = conn.prepareStatement(sqlInfo);
-            // Lưu ý: Sử dụng getter của Entity mới (getId, getName...)
             psInfo.setString(1, emp.getId());
             psInfo.setString(2, emp.getName());
             psInfo.setString(3, emp.getAddress());
@@ -92,29 +74,22 @@ public class EmployeeDAO {
             psInfo.setString(6, emp.getPosition());
             psInfo.setString(7, emp.getDeptName());
             psInfo.setBigDecimal(8, emp.getSalary());
-
             psInfo.executeUpdate();
 
-            // Bước 2: Insert vào bảng Employee_Account
             psAccount = conn.prepareStatement(sqlAccount);
             psAccount.setString(1, emp.getUsername());
             psAccount.setString(2, emp.getPassword());
-            psAccount.setString(3, emp.getId()); // Liên kết với ID nhân viên
-
+            psAccount.setString(3, emp.getId());
             psAccount.executeUpdate();
 
-            // --- THÀNH CÔNG: LƯU DỮ LIỆU ---
             conn.commit();
             return true;
 
         } catch (SQLException e) {
             System.err.println("❌ Lỗi SQL khi thêm nhân viên: " + e.getMessage());
             e.printStackTrace();
-
-            // --- CÓ LỖI: HOÀN TÁC (ROLLBACK) ---
             if (conn != null) {
                 try {
-                    System.out.println("⚠️ Đang rollback giao dịch...");
                     conn.rollback();
                 } catch (SQLException ex) {
                     ex.printStackTrace();
@@ -122,12 +97,11 @@ public class EmployeeDAO {
             }
             return false;
         } finally {
-            // Đóng kết nối thủ công vì không dùng try-with-resources cho Connection ở đây
             try {
                 if (psInfo != null) psInfo.close();
                 if (psAccount != null) psAccount.close();
                 if (conn != null) {
-                    conn.setAutoCommit(true); // Trả lại trạng thái mặc định
+                    conn.setAutoCommit(true);
                     conn.close();
                 }
             } catch (SQLException e) {
@@ -136,9 +110,6 @@ public class EmployeeDAO {
         }
     }
 
-    /**
-     * [ĐÃ CẬP NHẬT] Truy vấn nhân viên theo ID.
-     */
     public Employee getEmployeeById(String idNumber) {
         String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR WHERE ID_Number = ?";
 
@@ -148,8 +119,6 @@ public class EmployeeDAO {
             pstmt.setString(1, idNumber);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    // Cập nhật Constructor khớp với file Employee.java mới (10 tham số)
-                    // Vì query này chưa lấy username/password, ta tạm truyền null cho 2 tham số cuối
                     return new Employee(
                             rs.getString("ID_Number"),
                             rs.getString("Name"),
@@ -159,8 +128,8 @@ public class EmployeeDAO {
                             rs.getString("Position"),
                             rs.getString("DeptName"),
                             rs.getBigDecimal("Salary"),
-                            null, // Username (chưa cần lấy ở đây)
-                            null  // Password (chưa cần lấy ở đây)
+                            null,
+                            null
                     );
                 }
             }
@@ -171,11 +140,39 @@ public class EmployeeDAO {
         return null;
     }
 
-    /**
-     * [ĐÃ CẬP NHẬT] Cập nhật thông tin nhân viên.
-     */
+    public Employee getEmployeeByUsername(String username) {
+        String query = "SELECT i.* FROM EMPLOYEE_INFOR i " +
+                "JOIN Employee_Account a ON i.ID_Number = a.Emp_ID " +
+                "WHERE a.Username = ?";
+
+        try (Connection conn = DatabaseConnector.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setString(1, username);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return new Employee(
+                            rs.getString("ID_Number"),
+                            rs.getString("Name"),
+                            rs.getString("Address"),
+                            rs.getString("Gender"),
+                            rs.getDate("DoB"),
+                            rs.getString("Position"),
+                            rs.getString("DeptName"),
+                            rs.getBigDecimal("Salary"),
+                            username,
+                            null
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Lỗi SQL khi tìm nhân viên theo Username: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean updateEmployee(Employee employee) {
-        // Chỉ cập nhật thông tin cá nhân, không cập nhật tài khoản ở đây
         String updateSQL = "UPDATE EMPLOYEE_INFOR SET Name=?, Address=?, Gender=?, DoB=?, Position=?, DeptName=?, Salary=? WHERE ID_Number=?";
 
         try (Connection conn = DatabaseConnector.getConnection();
@@ -188,7 +185,7 @@ public class EmployeeDAO {
             pstmt.setString(5, employee.getPosition());
             pstmt.setString(6, employee.getDeptName());
             pstmt.setBigDecimal(7, employee.getSalary());
-            pstmt.setString(8, employee.getId()); // Sửa getIdNumber() thành getId()
+            pstmt.setString(8, employee.getId());
 
             int affectedRows = pstmt.executeUpdate();
             return affectedRows > 0;
@@ -200,11 +197,6 @@ public class EmployeeDAO {
         }
     }
 
-    /**
-     * Xóa nhân viên theo ID.
-     * (Lưu ý: Do đã thiết lập ON DELETE CASCADE trong SQL,
-     * tài khoản bên bảng Employee_Account sẽ tự động bị xóa theo)
-     */
     public boolean deleteEmployeeById(String idNumber) {
         String query = "DELETE FROM EMPLOYEE_INFOR WHERE ID_Number = ?";
 
@@ -222,9 +214,6 @@ public class EmployeeDAO {
         }
     }
 
-    /**
-     * Ngắt kết nối tất cả nhân viên khỏi một phòng ban.
-     */
     public boolean unlinkEmployeesFromDepartment(String deptName) {
         String query = "UPDATE EMPLOYEE_INFOR SET DeptName = NULL WHERE DeptName = ?";
 
@@ -238,6 +227,57 @@ public class EmployeeDAO {
         } catch (SQLException e) {
             System.err.println("❌ Lỗi SQL khi ngắt kết nối nhân viên: " + e.getMessage());
             return false;
+        }
+    }
+
+    public boolean updateEmployeeWithPassword(Employee emp) {
+        // 1. SQL cập nhật thông tin cá nhân (Không cho sửa Lương, Chức vụ, Phòng ban)
+        String sqlInfo = "UPDATE EMPLOYEE_INFOR SET Name=?, Address=?, Gender=?, DoB=? WHERE ID_Number=?";
+
+        // 2. SQL cập nhật mật khẩu trong bảng tài khoản
+        String sqlAccount = "UPDATE Employee_Account SET Password=? WHERE Emp_ID=?";
+
+        Connection conn = null;
+        PreparedStatement psInfo = null;
+        PreparedStatement psAccount = null;
+
+        try {
+            conn = DatabaseConnector.getConnection();
+            // Bắt đầu Transaction
+            conn.setAutoCommit(false);
+
+            // --- Cập nhật bảng EMPLOYEE_INFOR ---
+            psInfo = conn.prepareStatement(sqlInfo);
+            psInfo.setString(1, emp.getName());
+            psInfo.setString(2, emp.getAddress());
+            psInfo.setString(3, emp.getGender());
+            psInfo.setDate(4, emp.getDob());
+            psInfo.setString(5, emp.getId()); // Điều kiện WHERE
+            psInfo.executeUpdate();
+
+            // --- Cập nhật bảng Employee_Account ---
+            psAccount = conn.prepareStatement(sqlAccount);
+            psAccount.setString(1, emp.getPassword()); // Mật khẩu mới
+            psAccount.setString(2, emp.getId());       // Điều kiện WHERE (theo ID nhân viên)
+            psAccount.executeUpdate();
+
+            // Lưu thành công
+            conn.commit();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Lỗi SQL khi cập nhật thông tin cá nhân: " + e.getMessage());
+            e.printStackTrace();
+            if (conn != null) {
+                try { conn.rollback(); } catch (SQLException ex) { ex.printStackTrace(); }
+            }
+            return false;
+        } finally {
+            try {
+                if (psInfo != null) psInfo.close();
+                if (psAccount != null) psAccount.close();
+                if (conn != null) { conn.setAutoCommit(true); conn.close(); }
+            } catch (SQLException e) { e.printStackTrace(); }
         }
     }
 }

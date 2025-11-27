@@ -5,7 +5,8 @@ import Java_project.Model.RoomDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-public class RoomModule implements IModule {
+// SỬA: Thêm Generic <ReceptionAdminController>
+public class RoomModule implements IModule<ReceptionAdminController> {
     private final ReceptionAdminController mainController;
     private final RoomDAO roomDao;
 
@@ -16,7 +17,7 @@ public class RoomModule implements IModule {
     // Internal Views
     private RoomView roomView;
     private AddRoomView addRoomView;
-    private FindForUpdateView findRoomView; // Lưu ý tên class view của bạn là FindForUpdateView (không có Room)
+    private FindForUpdateView findRoomView;
     private DeleteRoomView deleteRoomView;
 
     public RoomModule(ReceptionAdminController mainController, RoomDAO roomDao) {

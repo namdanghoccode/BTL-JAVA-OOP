@@ -6,7 +6,8 @@ import Java_project.Model.DepartmentDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-public class EmployeeModule implements IModule {
+// SỬA: Thêm Generic <ReceptionAdminController>
+public class EmployeeModule implements IModule<ReceptionAdminController> {
     private final ReceptionAdminController mainController;
     private final EmployeeDAO empDao;
     private final DepartmentDAO deptDao;
@@ -41,13 +42,11 @@ public class EmployeeModule implements IModule {
         this.addView = new AddEmployeeView();
         this.addController = new AddEmployeeController(addView, empDao, deptDao, deptController);
 
-        // 3. Cập nhật nhân viên (Update) - PHẦN NÀY ĐÃ SỬA
+        // 3. Cập nhật nhân viên (Update)
         this.findView = new FindIdEmployeeForUdpateView();
 
-        // [QUAN TRỌNG] Phải khởi tạo updateEmployeeView TRƯỚC khi tạo FindController
         this.updateEmployeeView = new UpdateEmployeeView();
 
-        // [SỬA LỖI] Truyền đúng thứ tự: (FindView, UpdateView, DAO)
         // Không truyền mainController vào đây nữa vì Controller này tự xử lý chuyển panel
         new FindForUdpateEmployeeController(findView, updateEmployeeView, empDao);
 

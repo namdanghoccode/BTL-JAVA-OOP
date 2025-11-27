@@ -38,6 +38,13 @@ public class NavigationPanel extends JPanel {
         }
     }
 
+    // --- [MỚI] Hàm quan trọng để sửa lỗi "Cannot resolve method getButton" ---
+    public JButton getButton(String buttonName) {
+        // Lấy nút trực tiếp từ Map, rất nhanh và chính xác
+        return buttonMap.get(buttonName);
+    }
+
+
     // Gettters
     public LinkedHashMap<String, JButton> getButtonMap() {
         return this.buttonMap;

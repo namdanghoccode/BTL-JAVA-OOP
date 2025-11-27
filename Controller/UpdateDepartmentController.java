@@ -61,11 +61,6 @@ public class UpdateDepartmentController {
             }
 
             // --- 3. Gọi DAO để cập nhật ---
-
-            // Vẫn dùng phương thức 5 tham số của DAO, truyền giá trị mặc định cho Head Doctor
-            String defaultHeadDoctorName = "N/A";
-            int defaultHeadDoctorID = 0;
-
             boolean success = dao.updateDepartment(
                     deptID,
                     deptName,

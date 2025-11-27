@@ -22,8 +22,6 @@ public abstract class LoginBaseController {
         });
     }
 
-    // --- CÁC HÀM TRỪU TƯỢNG (Con bắt buộc phải viết lại) ---
-
     // 1. Logic kiểm tra tài khoản (Admin check kiểu khác, Patient check kiểu khác)
     protected abstract boolean performValidation(String username, String password);
 

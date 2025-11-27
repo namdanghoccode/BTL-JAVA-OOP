@@ -6,25 +6,25 @@ import java.awt.Color;
 import java.awt.Font;
 
 public class LoginAdminView extends JFrame {
-    // 1. Components
-    private JTextField userText;
-    private JPasswordField userPassword;
-    private JButton loginButton;
-    private JButton backButton;
-    private JLabel usernameLabel;
-    private JLabel passwordLabel;
+    // 1. Components (Đổi thành protected để lớp con truy cập được)
+    protected JTextField userText;
+    protected JPasswordField userPassword;
+    protected JButton loginButton;
+    protected JButton backButton;
+    protected JLabel usernameLabel;
+    protected JLabel passwordLabel;
 
-    // 2. Định nghĩa bảng màu (Constants)
-    private final Color COLOR_BACKGROUND = new Color(0x2C3E50);
-    private final Color COLOR_LABEL = new Color(0xECF0F1);
-    private final Color COLOR_FIELD_BG = new Color(0x34495E);
-    private final Color COLOR_BUTTON_LOGIN = new Color(0x3498DB);
-    private final Color COLOR_BUTTON_BACK = new Color(0xE74C3C);
-    private final Color COLOR_BUTTON_TEXT = Color.WHITE;
+    // 2. Định nghĩa bảng màu (Đổi thành protected)
+    protected final Color COLOR_BACKGROUND = new Color(0x2C3E50);
+    protected final Color COLOR_LABEL = new Color(0xECF0F1);
+    protected final Color COLOR_FIELD_BG = new Color(0x34495E);
+    protected final Color COLOR_BUTTON_LOGIN = new Color(0x3498DB);
+    protected final Color COLOR_BUTTON_BACK = new Color(0xE74C3C);
+    protected final Color COLOR_BUTTON_TEXT = Color.WHITE;
 
-    // 3. Định nghĩa Font chữ (Constants)
-    private final Font FONT_LABEL = new Font("Arial", Font.BOLD, 14);
-    private final Font FONT_FIELD = new Font("Arial", Font.PLAIN, 14);
+    // 3. Định nghĩa Font chữ (Đổi thành protected)
+    protected final Font FONT_LABEL = new Font("Arial", Font.BOLD, 14);
+    protected final Font FONT_FIELD = new Font("Arial", Font.PLAIN, 14);
 
     public LoginAdminView() {
         initComponents();
@@ -34,7 +34,7 @@ public class LoginAdminView extends JFrame {
     }
 
     // Khởi tạo các đối tượng
-    private void initComponents() {
+    protected void initComponents() {
         usernameLabel = new JLabel("Username : ");
         passwordLabel = new JLabel("Password : ");
         userText = new JTextField();
@@ -44,7 +44,7 @@ public class LoginAdminView extends JFrame {
     }
 
     // Styling cho các components
-    private void styleComponents() {
+    protected void styleComponents() {
         // Style cho Labels
         usernameLabel.setFont(FONT_LABEL);
         usernameLabel.setForeground(COLOR_LABEL);
@@ -52,17 +52,8 @@ public class LoginAdminView extends JFrame {
         passwordLabel.setForeground(COLOR_LABEL);
 
         // Style cho TextFields
-        userText.setFont(FONT_FIELD);
-        userText.setBackground(COLOR_FIELD_BG);
-        userText.setForeground(COLOR_LABEL); // Màu chữ khi gõ
-        userText.setCaretColor(COLOR_LABEL); // Màu con trỏ nhấp nháy
-        userText.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10)); // Thêm padding
-
-        userPassword.setFont(FONT_FIELD);
-        userPassword.setBackground(COLOR_FIELD_BG);
-        userPassword.setForeground(COLOR_LABEL);
-        userPassword.setCaretColor(COLOR_LABEL);
-        userPassword.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10)); // Thêm padding
+        styleTextField(userText);
+        styleTextField(userPassword);
 
         // Style cho nút Login
         loginButton.setFont(FONT_LABEL);
@@ -80,59 +71,50 @@ public class LoginAdminView extends JFrame {
         backButton.setFocusPainted(false);
     }
 
-    // Căn chỉnh vị trí cho các components
-    private void layoutComponents() {
-        // Vị trí Label và Textfield
-        usernameLabel.setBounds(50, 70, 100, 30);
-        passwordLabel.setBounds(50, 120, 100, 30);
-        userText.setBounds(160, 70, 250, 30);
-        userPassword.setBounds(160, 120, 250, 30);
+    // Hàm hỗ trợ style text field (để tái sử dụng ở lớp con)
+    protected void styleTextField(JTextField field) {
+        field.setFont(FONT_FIELD);
+        field.setBackground(COLOR_FIELD_BG);
+        field.setForeground(COLOR_LABEL);
+        field.setCaretColor(COLOR_LABEL);
+        field.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+    }
 
-        // Cập nhật vị trí nút: Chia đôi không gian để chứa 2 nút
-        loginButton.setBounds(160, 190, 110, 40); // Nút Login nhỏ lại chút và dịch sang trái
-        backButton.setBounds(300, 190, 110, 40);  // Nút Back nằm bên phải
+    // Căn chỉnh vị trí cho các components
+    protected void layoutComponents() {
+        // Vị trí Label và Textfield
+        usernameLabel.setBounds(50, 50, 100, 30);
+        passwordLabel.setBounds(50, 100, 100, 30);
+        userText.setBounds(160, 50, 250, 30);
+        userPassword.setBounds(160, 100, 250, 30);
+
+        // Nút mặc định
+        loginButton.setBounds(160, 160, 110, 40);
+        backButton.setBounds(300, 160, 110, 40);
 
         add(usernameLabel);
         add(passwordLabel);
         add(userText);
         add(userPassword);
         add(loginButton);
-        add(backButton); // <--- Thêm vào Frame
+        add(backButton);
     }
 
     // Cấu hình các thuộc tính của JFrame.
-    private void setupFrame() {
-        super.setTitle("Login"); // Đặt tiêu đề
+    protected void setupFrame() {
+        super.setTitle("Login");
         setSize(500, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(null);
-        getContentPane().setBackground(COLOR_BACKGROUND); // Đặt màu nền chính
+        getContentPane().setBackground(COLOR_BACKGROUND);
     }
 
-    // Getter
-    public String getUsername() {
-        return userText.getText();
-    }
-
-    public String getUserPassword() {
-        return new String(userPassword.getPassword());
-    }
-
-    // Setter
-    public void setLoginButtonText(String text) {
-        loginButton.setText(text);
-    }
-
-    public void addLoginListener(ActionListener actionListener) {
-        loginButton.addActionListener(actionListener);
-    }
-
-    public void addBackListener(ActionListener actionListener) {
-        backButton.addActionListener(actionListener);
-    }
-
-    public void showMessage(String message) {
-        JOptionPane.showMessageDialog(this, message);
-    }
+    // Getter / Setter giữ nguyên
+    public String getUsername() { return userText.getText(); }
+    public String getUserPassword() { return new String(userPassword.getPassword()); }
+    public void setLoginButtonText(String text) { loginButton.setText(text); }
+    public void addLoginListener(ActionListener actionListener) { loginButton.addActionListener(actionListener); }
+    public void addBackListener(ActionListener actionListener) { backButton.addActionListener(actionListener); }
+    public void showMessage(String message) { JOptionPane.showMessageDialog(this, message); }
 }

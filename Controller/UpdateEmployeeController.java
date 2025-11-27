@@ -18,7 +18,7 @@ public class UpdateEmployeeController {
     private final UpdateEmployeeView view;
     private final EmployeeDAO employeeDAO;
     private final DepartmentDAO departmentDAO;
-    private final DepartmentController departmentController; // Để refresh list nếu cần
+    private final DepartmentController departmentController;
 
     public UpdateEmployeeController(UpdateEmployeeView view, EmployeeDAO employeeDAO, DepartmentDAO departmentDAO, DepartmentController departmentController) {
         this.view = view;
@@ -26,18 +26,12 @@ public class UpdateEmployeeController {
         this.departmentDAO = departmentDAO;
         this.departmentController = departmentController;
 
-        // Load danh sách phòng ban ngay khi khởi tạo (để ComboBox có dữ liệu)
         loadDepartmentNames();
-
         initListeners();
     }
 
     private void initListeners() {
-        // Nút Update (Save)
         this.view.getUpdateButton().addActionListener(e -> handleUpdateEmployee());
-
-        // Nếu bạn có nút Cancel giống Room, thêm listener ở đây:
-        // this.view.getCancelButton().addActionListener(e -> resetForm());
     }
 
     public void loadDepartmentNames() {
@@ -48,23 +42,15 @@ public class UpdateEmployeeController {
     }
 
     public void reloadDepartmentList() {
-        // 1. Lấy danh sách mới từ DAO
         List<String> departments = departmentDAO.getAllDepartmentNames();
-
         if (departments != null) {
-            // 2. Dùng hàm setter có sẵn của View (Thay vì getDepartmentComboBox)
             view.setDepartmentList(departments);
-
             System.out.println("DEBUG: Đã tải lại danh sách khoa thông qua setDepartmentList");
         } else {
-            // Xử lý lỗi nếu cần
             System.err.println("Lỗi: Danh sách phòng ban bị null");
         }
     }
 
-    /**
-     * Xử lý lưu cập nhật (Tương đương saveUpdatedRoom bên Room)
-     */
     private void handleUpdateEmployee() {
         try {
             // 1. Thu thập dữ liệu từ View
@@ -88,9 +74,10 @@ public class UpdateEmployeeController {
             LocalDate localDate = LocalDate.parse(dobString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             Date dob = Date.valueOf(localDate);
 
-            // 4. Tạo đối tượng Employee
+            // 4. [ĐÃ SỬA] Tạo đối tượng Employee với 10 tham số
+            // Thêm null, null vào cuối vì Update không thay đổi Username/Password
             Employee updatedEmployee = new Employee(
-                    idNumber, name, address, gender, dob, position, deptName, salary
+                    idNumber, name, address, gender, dob, position, deptName, salary, null, null
             );
 
             // 5. Gọi DAO cập nhật
@@ -100,13 +87,10 @@ public class UpdateEmployeeController {
             if (success) {
                 JOptionPane.showMessageDialog(view, "Cập nhật thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
 
-                // Logic phụ: Cập nhật Head Doctor nếu cần
                 if ("Head Doctor".equalsIgnoreCase(position)) {
                     departmentDAO.updateHeadDoctor(deptName, idNumber, name);
-                    departmentController.loadData(); // Refresh bảng Department
+                    departmentController.loadData();
                 }
-
-                // Có thể gọi employeeController.loadData() nếu muốn refresh bảng nhân viên chính
             } else {
                 JOptionPane.showMessageDialog(view, "Cập nhật thất bại.", "Lỗi", JOptionPane.ERROR_MESSAGE);
             }
@@ -121,7 +105,6 @@ public class UpdateEmployeeController {
         }
     }
 
-    // Hàm reset form nếu cần (giống Room)
     private void resetForm() {
         view.clearForm();
     }

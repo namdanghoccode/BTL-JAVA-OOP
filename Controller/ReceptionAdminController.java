@@ -4,22 +4,14 @@ import Java_project.View.*;
 import Java_project.Model.*;
 import Java_project.Modules.*;
 
-import java.util.HashMap;
-import java.util.Map;
-import javax.swing.JPanel;
-
-public class ReceptionAdminController {
-    private final ReceptionAdminView receptionAdminView;
-    private final Map<String, Runnable> actionMap;
-
+public class ReceptionAdminController extends ReceptionBaseController {
     private DepartmentModule departmentModule;
     private EmployeeModule employeeModule;
     private RoomModule roomModule;
     private PatientModule patientModule;
 
     public ReceptionAdminController() {
-        this.receptionAdminView = new ReceptionAdminView();
-        this.actionMap = new HashMap<>();
+        super(new ReceptionAdminView());
 
         // 1. Khởi tạo DAOs
         EmployeeDAO employeeDAO = new EmployeeDAO();
@@ -38,8 +30,6 @@ public class ReceptionAdminController {
         this.employeeModule.initialize();
 
         // --- BƯỚC QUAN TRỌNG: "NỐI DÂY" ---
-        // Lấy controller từ Employee bơm ngược vào Department để chức năng refresh hoạt động
-        // (Yêu cầu EmployeeModule phải có hàm getAddController và getUpdateController)
         this.departmentModule.injectEmployeeDependencies(
                 this.employeeModule.getAddController(),
                 this.employeeModule.getUpdateController()
@@ -59,21 +49,24 @@ public class ReceptionAdminController {
         roomModule.registerActions(actionMap, this);
         patientModule.registerActions(actionMap, this);
 
-        // 4. Logout & Navigation
-        actionMap.put("Logout", this::showLogoutDialog);
-        new ButtonController(receptionAdminView.getNavigationPanel().getButtonMap(), actionMap).attachListeners();
-
-        this.receptionAdminView.setVisible(true);
+        // 4. Khởi chạy Controller (Tự động gắn nút Logout và hiển thị)
+        initController();
     }
 
-    public void showPanelInContentArea(JPanel newPanel) {
-        this.receptionAdminView.getContentPanel().showPanel(newPanel);
-    }
-
-    private void showLogoutDialog() {
-        LogoutAdminView lv = new LogoutAdminView(receptionAdminView.getFrame());
-        new LogoutAdminController(lv, this.receptionAdminView);
-        lv.setVisible(true);
+    // Thay vì showLogoutDialog, chúng ta override getOnLogoutAction
+    @Override
+    protected Runnable getOnLogoutAction() {
+        // Trả về hành động: Mở màn hình đăng nhập Admin sau khi logout thành công
+        return () -> {
+            try {
+                LoginAdminView loginView = new LoginAdminView();
+                UserDAO dao = new UserDAO();
+                new LoginAdminController(loginView, dao);
+                loginView.setVisible(true);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        };
     }
 
     // Delegation Methods

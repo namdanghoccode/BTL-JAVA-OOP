@@ -6,11 +6,12 @@ import Java_project.Model.DepartmentDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-public class EmployeeModule implements IModule {
+// SỬA: Thêm Generic <ReceptionAdminController>
+public class EmployeeModule implements IModule<ReceptionAdminController> {
     private final ReceptionAdminController mainController;
     private final EmployeeDAO empDao;
     private final DepartmentDAO deptDao;
-    private final DepartmentController deptController; // Dependency từ Department
+    private final DepartmentController deptController;
 
     // Public Getters
     private UpdateEmployeeView updateEmployeeView;
@@ -33,18 +34,26 @@ public class EmployeeModule implements IModule {
 
     @Override
     public void initialize() {
+        // 1. Quản lý thông tin (List)
         this.infoView = new EmployeeInforView();
         this.infoController = new EmployeeInforController(infoView, empDao);
 
+        // 2. Thêm nhân viên (Add)
         this.addView = new AddEmployeeView();
         this.addController = new AddEmployeeController(addView, empDao, deptDao, deptController);
 
+        // 3. Cập nhật nhân viên (Update)
         this.findView = new FindIdEmployeeForUdpateView();
-        new FindForUdpateEmployeeController(findView, empDao, mainController);
 
         this.updateEmployeeView = new UpdateEmployeeView();
+
+        // Không truyền mainController vào đây nữa vì Controller này tự xử lý chuyển panel
+        new FindForUdpateEmployeeController(findView, updateEmployeeView, empDao);
+
+        // Khởi tạo UpdateController cho logic lưu sau khi sửa
         this.updateController = new UpdateEmployeeController(updateEmployeeView, empDao, deptDao, deptController);
 
+        // 4. Xóa nhân viên (Delete)
         this.deleteView = new DeleteEmployeeView();
         new DeleteEmployeeController(deleteView, empDao);
     }
@@ -57,18 +66,11 @@ public class EmployeeModule implements IModule {
         });
 
         actionMap.put("Add Employee", () -> {
-            // 1. Trước khi hiện form, hãy tải lại danh sách khoa mới nhất!
-            // (Lúc này dù bạn vừa thêm khoa ở Department xong, hàm này sẽ lấy được dữ liệu mới ngay)
             addController.reloadDepartmentList();
-
-            // 2. Xóa form cũ cho sạch (tùy chọn)
             addView.clearForm();
-
-            // 3. Giờ mới hiện form lên
             mainController.showPanelInContentArea(addView);
         });
 
-        // Làm tương tự cho nút Update Employee nếu cần
         actionMap.put("Update Employee", () -> {
             updateController.reloadDepartmentList();
             findView.clearForm();

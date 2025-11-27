@@ -14,6 +14,11 @@ import Java_project.Controller.LoginAdminController;
 import Java_project.Model.UserDAO;
 import Java_project.View.RegisterPatientView;
 
+// Import thêm các class mới của Doctor
+import Java_project.Controller.LoginDoctorController;
+import Java_project.View.LoginDoctorView;
+import Java_project.Model.DoctorUserDAO;
+
 public class MainApp extends JFrame {
 
     private final Color PRIMARY_COLOR = new Color(52, 152, 219);
@@ -61,14 +66,22 @@ public class MainApp extends JFrame {
         });
 
         // 2. Sự kiện cho Doctor
-        btnDoctor.addActionListener(e -> JOptionPane.showMessageDialog(this, "Đăng nhập: Doctor (Chưa phát triển)"));
+        btnDoctor.addActionListener(e -> {
+            this.dispose(); // Đóng cửa sổ chọn vai trò
+            try {
+                LoginDoctorView view = new LoginDoctorView();
+                DoctorUserDAO dao = new DoctorUserDAO();
+                new LoginDoctorController(view, dao);
+                view.setVisible(true);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, "Lỗi khi mở giao diện Doctor: " + ex.getMessage());
+            }
+        });
 
         // 3. Sự kiện cho Patient
         btnPatient.addActionListener(e -> {
-            // Tạo mảng các lựa chọn cho nút bấm
             Object[] options = {"Chưa", "Rồi"};
-
-            // Hiển thị hộp thoại
             int choice = JOptionPane.showOptionDialog(
                     this,
                     "Bạn đã có tài khoản chưa?",
@@ -80,7 +93,6 @@ public class MainApp extends JFrame {
                     options[1]
             );
 
-            // Xử lý kết quả trả về
             if (choice == 1) {
                 this.dispose();
                 try {
@@ -94,13 +106,11 @@ public class MainApp extends JFrame {
 
             } else if (choice == 0) {
                 this.dispose();
-
                 try {
                     RegisterPatientView registerView = new RegisterPatientView();
                     PatientUserDAO dao = new PatientUserDAO();
                     new RegisterPatientController(registerView, dao);
                     registerView.setVisible(true);
-
                 } catch (Exception ex) {
                     ex.printStackTrace();
                 }

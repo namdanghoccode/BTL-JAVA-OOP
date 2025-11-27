@@ -1,11 +1,8 @@
 package Java_project.Controller;
 
 import Java_project.MainApp;
-// [SỬA LẠI] Import DoctorUserDAO để dùng session mới
 import Java_project.Model.DoctorUserDAO;
 import Java_project.Model.EmployeeDAO;
-// [ĐÃ XÓA] import Java_project.Model.UserSessionModel; -> Không dùng nữa
-
 import Java_project.Modules.DoctorModule;
 import Java_project.View.LogoutView;
 import Java_project.View.ReceptionDoctorView;
@@ -35,7 +32,8 @@ public class ReceptionDoctorController extends ReceptionBaseController {
         this.doctorModule.initialize();
 
         // 2. Đăng ký hành động
-        this.doctorModule.registerActions(this.actionMap);
+        // [SỬA] Truyền thêm 'this' vào tham số thứ 2 để khớp với interface IModule
+        this.doctorModule.registerActions(actionMap, this);
 
         initController();
         this.view.setVisible(true);
@@ -84,9 +82,7 @@ public class ReceptionDoctorController extends ReceptionBaseController {
     protected Runnable getOnLogoutAction() {
         return () -> {
             try {
-                // [SỬA QUAN TRỌNG] Gọi hàm clearSession từ DoctorUserDAO
                 DoctorUserDAO.clearSession();
-
                 view.dispose();
                 new MainApp().setVisible(true);
             } catch (Exception e) {

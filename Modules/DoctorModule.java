@@ -12,8 +12,10 @@ import Java_project.View.DoctorUpdateInfoView;
 import javax.swing.*;
 import java.util.Map;
 
-public class DoctorModule {
+// [SỬA] Implement interface IModule với kiểu T là ReceptionDoctorController
+public class DoctorModule implements IModule<ReceptionDoctorController> {
 
+    // Giữ lại biến này để dùng trong initialize() hoặc các hàm tiện ích
     private final ReceptionDoctorController mainController;
     private final EmployeeDAO employeeDAO;
 
@@ -30,31 +32,35 @@ public class DoctorModule {
         this.employeeDAO = employeeDAO;
     }
 
+    @Override
     public void initialize() {
         // 1. Khởi tạo Views
         this.personalInfoView = new DoctorPersonalInfoView();
         this.updateInfoView = new DoctorUpdateInfoView();
 
         // 2. Khởi tạo Controllers
+        // Lưu ý: personalInfoController cần mainController, ta lấy từ field đã lưu trong constructor
         this.personalInfoController = new DoctorPersonalInfoController(personalInfoView, employeeDAO, mainController);
         this.updateInfoController = new DoctorUpdateInfoController(updateInfoView, employeeDAO);
     }
 
-    public void registerActions(Map<String, Runnable> actionMap) {
+    @Override
+    // [SỬA] Cập nhật tham số để khớp với Interface IModule
+    public void registerActions(Map<String, Runnable> actionMap, ReceptionDoctorController controller) {
 
         // --- Action: Personal Info ---
         actionMap.put("Personal Info", () -> personalInfoController.showPersonalInfo());
 
         // --- Action: Update Personal Info ---
         actionMap.put("Update Personal Info", () -> {
-            // [SỬA LẠI] Lấy user từ DoctorUserDAO
             String currentUser = DoctorUserDAO.getCurrentUsername();
 
             if (validateSession(currentUser)) {
                 Employee emp = employeeDAO.getEmployeeByUsername(currentUser);
                 if (emp != null) {
                     updateInfoView.setEmployeeData(emp);
-                    mainController.switchContentPanel(updateInfoView);
+                    // Sử dụng biến 'controller' được truyền vào từ tham số (hoặc dùng this.mainController đều được vì chúng là một)
+                    controller.switchContentPanel(updateInfoView);
                 } else {
                     showError("Không tìm thấy hồ sơ để cập nhật!");
                 }

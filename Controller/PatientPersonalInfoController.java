@@ -1,17 +1,20 @@
 package Java_project.Controller;
 
 import Java_project.Model.PatientUserDAO;
-import Java_project.Pattern.PatientUser;
+import Java_project.Objects.PatientUser;
 import Java_project.View.PatientPersonalInfoView;
 
 import javax.swing.*;
 
 public class PatientPersonalInfoController {
+    // View hiển thị thông tin cá nhân
     private final PatientPersonalInfoView view;
+    // DAO truy cập dữ liệu người dùng
     private final PatientUserDAO dao;
+    // Username hiện tại
     private final String currentUsername;
 
-    // THÊM MỚI: Biến lưu ID để reload dữ liệu chính xác kể cả khi username đổi
+    // Lưu trữ ID người dùng để tìm kiếm chính xác
     private int currentUserId = -1;
 
     public PatientPersonalInfoController(PatientPersonalInfoView view, PatientUserDAO dao, String currentUsername) {
@@ -20,28 +23,20 @@ public class PatientPersonalInfoController {
         this.currentUsername = currentUsername;
     }
 
-    /**
-     * Tải dữ liệu từ CSDL và hiển thị lên View
-     */
+    // Tải thông tin người dùng từ CSDL và hiển thị lên View
     public void loadData() {
         try {
             PatientUser user;
 
-            // SỬA ĐỔI QUAN TRỌNG: Ưu tiên dùng ID để tìm
-            // Nếu đã từng load (có ID), dùng ID để tìm lại chính xác người dùng đó
-            // (Phòng trường hợp họ vừa đổi username ở tab bên kia)
             if (currentUserId != -1) {
                 user = dao.getPatientUserById(currentUserId);
             } else {
-                // Lần đầu tiên chưa có ID thì dùng username ban đầu
                 user = dao.getPatientUserByUsername(currentUsername);
             }
 
             if (user != null) {
-                // Lưu lại ID để dùng cho các lần sau
                 this.currentUserId = user.getId();
 
-                // Đổ dữ liệu vào View
                 view.setPatientData(
                         user.getUsername(),
                         user.getPassword(),

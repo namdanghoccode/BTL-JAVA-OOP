@@ -1,8 +1,7 @@
 package Java_project.Controller;
 
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 import Java_project.Model.EmployeeDAO;
-// [SỬA LẠI] Import DoctorUserDAO thay vì UserSessionModel
 import Java_project.Model.DoctorUserDAO;
 import Java_project.View.DoctorPersonalInfoView;
 
@@ -10,21 +9,21 @@ import javax.swing.*;
 
 public class DoctorPersonalInfoController {
 
+    // View hiển thị thông tin cá nhân bác sĩ
     private final DoctorPersonalInfoView view;
+    // Đối tượng truy cập dữ liệu nhân viên
     private final EmployeeDAO dao;
-    private final ReceptionDoctorController mainController;
+    // Controller chính để điều hướng
+    private final MainDoctorController mainController;
 
-    public DoctorPersonalInfoController(DoctorPersonalInfoView view, EmployeeDAO dao, ReceptionDoctorController mainController) {
+    public DoctorPersonalInfoController(DoctorPersonalInfoView view, EmployeeDAO dao, MainDoctorController mainController) {
         this.view = view;
         this.dao = dao;
         this.mainController = mainController;
     }
 
-    /**
-     * Hàm xử lý chính: Lấy dữ liệu và hiển thị
-     */
+    // Lấy thông tin bác sĩ đang đăng nhập và hiển thị lên view
     public void showPersonalInfo() {
-        // 1. [SỬA QUAN TRỌNG] Lấy user hiện tại từ DoctorUserDAO (thay vì UserSessionModel)
         String currentUser = DoctorUserDAO.getCurrentUsername();
 
         if (currentUser == null || currentUser.isEmpty()) {
@@ -34,14 +33,11 @@ public class DoctorPersonalInfoController {
             return;
         }
 
-        // 2. Gọi DAO lấy thông tin
         Employee emp = dao.getEmployeeByUsername(currentUser);
 
         if (emp != null) {
-            // 3. Đổ dữ liệu vào View
             view.setEmployeeData(emp);
 
-            // 4. Yêu cầu MainController hiển thị View này lên
             mainController.switchContentPanel(view);
         } else {
             JOptionPane.showMessageDialog(mainController.getView().getFrame(),

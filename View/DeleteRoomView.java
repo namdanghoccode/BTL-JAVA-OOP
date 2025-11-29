@@ -20,19 +20,14 @@ public class DeleteRoomView extends JPanel {
     private final Dimension panelSize = new Dimension(800, 500);
     private final Insets componentInsets = new Insets(8, 8, 8, 8);
 
-    /**
-     * Constructor (Hàm khởi tạo)
-     * Giờ đây chỉ còn gọi các hàm helper, rất sạch sẽ.
-     */
+    // Constructor
     public DeleteRoomView() {
         initComponents();
         styleComponents();
         layoutComponents();
     }
 
-    /**
-     * Chỉ khởi tạo các đối tượng (dùng 'new')
-     */
+    // Khởi tạo các đối tượng
     private void initComponents() {
         titleLabel = new JLabel("Room number:");
         roomNoField = new JTextField(15);
@@ -42,10 +37,7 @@ public class DeleteRoomView extends JPanel {
         contentHolderPanel = new JPanel(new GridBagLayout());
     }
 
-    /**
-     * Đây là hàm styling riêng mà bạn muốn.
-     * Tập trung TOÀN BỘ code về Font, Color, Border vào đây.
-     */
+    // Styling
     private void styleComponents() {
         // 1. Styling cho panel chính (this)
         setBackground(panelBgColor);

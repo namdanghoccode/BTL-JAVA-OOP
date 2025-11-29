@@ -4,59 +4,54 @@ import Java_project.View.*;
 import Java_project.Model.*;
 import Java_project.Modules.*;
 
-public class ReceptionAdminController extends ReceptionBaseController {
+// MainAdmin còn đóng vai trò là người điều phối (điều phối khi mình ấn nút thì file View của nút sẽ được hiện lên tương ứng) - Mediator Design Patter
+public class MainAdminController extends MainBaseController {
+    // Các module quản lý từng chức năng của Adminn (Modular Design Pattern)
     private DepartmentModule departmentModule;
     private EmployeeModule employeeModule;
     private RoomModule roomModule;
     private PatientModule patientModule;
 
-    public ReceptionAdminController() {
+    public MainAdminController() {
         super(new ReceptionAdminView());
 
-        // 1. Khởi tạo DAOs
+        // Khởi tạo các DAO
         EmployeeDAO employeeDAO = new EmployeeDAO();
         DepartmentDAO departmentDAO = new DepartmentDAO();
         RoomDAO roomDAO = new RoomDAO();
         PatientDAO patientDAO = new PatientDAO();
 
-        // 2. KHỞI TẠO CÁC MODULES
-
-        // --- 2.1 Department Module (Tạo trước) ---
-        this.departmentModule = new DepartmentModule(this, departmentDAO);
+        // Khởi tạo và thiết lập dependency giữa các Modules
+        this.departmentModule = new DepartmentModule(this, departmentDAO, employeeDAO);
         this.departmentModule.initialize();
 
-        // --- 2.2 Employee Module (Tạo sau) ---
         this.employeeModule = new EmployeeModule(this, employeeDAO, departmentDAO, departmentModule.getController());
         this.employeeModule.initialize();
 
-        // --- BƯỚC QUAN TRỌNG: "NỐI DÂY" ---
         this.departmentModule.injectEmployeeDependencies(
                 this.employeeModule.getAddController(),
-                this.employeeModule.getUpdateController()
+                this.employeeModule.getUpdateController(),
+                this.employeeModule.getInfoController()
         );
 
-        // --- 2.3 Room Module ---
         this.roomModule = new RoomModule(this, roomDAO);
         this.roomModule.initialize();
 
-        // --- 2.4 Patient Module ---
         this.patientModule = new PatientModule(this, patientDAO, roomDAO, roomModule.getController());
         this.patientModule.initialize();
 
-        // 3. ĐĂNG KÝ CÁC HÀNH ĐỘNG
+        // Đăng ký hành động vào menu chính
         departmentModule.registerActions(actionMap, this);
         employeeModule.registerActions(actionMap, this);
         roomModule.registerActions(actionMap, this);
         patientModule.registerActions(actionMap, this);
 
-        // 4. Khởi chạy Controller (Tự động gắn nút Logout và hiển thị)
         initController();
     }
 
-    // Thay vì showLogoutDialog, chúng ta override getOnLogoutAction
+    // Định nghĩa hành động đăng xuất: Quay về màn hình Login Admin
     @Override
     protected Runnable getOnLogoutAction() {
-        // Trả về hành động: Mở màn hình đăng nhập Admin sau khi logout thành công
         return () -> {
             try {
                 LoginAdminView loginView = new LoginAdminView();
@@ -69,7 +64,7 @@ public class ReceptionAdminController extends ReceptionBaseController {
         };
     }
 
-    // Delegation Methods
+    // Các phương thức getter hỗ trợ truy cập View từ bên ngoài
     public UpdatePatientView getUpdatePatientView() { return this.patientModule.getUpdateView(); }
     public UpdateEmployeeView getUpdateEmployeeView() { return this.employeeModule.getUpdateView(); }
     public UpdateDepartmentView getUpdateDepartmentView() { return this.departmentModule.getUpdateView(); }

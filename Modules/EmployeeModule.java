@@ -6,60 +6,56 @@ import Java_project.Model.DepartmentDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-// SỬA: Thêm Generic <ReceptionAdminController>
-public class EmployeeModule implements IModule<ReceptionAdminController> {
-    private final ReceptionAdminController mainController;
+public class EmployeeModule implements IModule<MainAdminController> {
+    // Controller điều phối giao diện Admin
+    private final MainAdminController mainController;
+    // Đối tượng xử lý dữ liệu nhân viên
     private final EmployeeDAO empDao;
+    // Đối tượng xử lý dữ liệu phòng ban
     private final DepartmentDAO deptDao;
+    // Controller quản lý phòng ban (để lấy danh sách phòng ban khi thêm nhân viên)
     private final DepartmentController deptController;
 
-    // Public Getters
+    // Các thành phần View và Controller nội bộ
     private UpdateEmployeeView updateEmployeeView;
     private EmployeeInforController infoController;
     private AddEmployeeController addController;
     private UpdateEmployeeController updateController;
 
-    // Internal Views
     private EmployeeInforView infoView;
     private AddEmployeeView addView;
     private FindIdEmployeeForUdpateView findView;
     private DeleteEmployeeView deleteView;
 
-    public EmployeeModule(ReceptionAdminController mainController, EmployeeDAO empDao, DepartmentDAO deptDao, DepartmentController deptController) {
+    public EmployeeModule(MainAdminController mainController, EmployeeDAO empDao, DepartmentDAO deptDao, DepartmentController deptController) {
         this.mainController = mainController;
         this.empDao = empDao;
         this.deptDao = deptDao;
         this.deptController = deptController;
     }
 
+    // Khởi tạo các thành phần quản lý nhân viên
     @Override
     public void initialize() {
-        // 1. Quản lý thông tin (List)
         this.infoView = new EmployeeInforView();
         this.infoController = new EmployeeInforController(infoView, empDao);
 
-        // 2. Thêm nhân viên (Add)
         this.addView = new AddEmployeeView();
         this.addController = new AddEmployeeController(addView, empDao, deptDao, deptController);
 
-        // 3. Cập nhật nhân viên (Update)
         this.findView = new FindIdEmployeeForUdpateView();
-
         this.updateEmployeeView = new UpdateEmployeeView();
-
-        // Không truyền mainController vào đây nữa vì Controller này tự xử lý chuyển panel
         new FindForUdpateEmployeeController(findView, updateEmployeeView, empDao);
 
-        // Khởi tạo UpdateController cho logic lưu sau khi sửa
         this.updateController = new UpdateEmployeeController(updateEmployeeView, empDao, deptDao, deptController);
 
-        // 4. Xóa nhân viên (Delete)
         this.deleteView = new DeleteEmployeeView();
         new DeleteEmployeeController(deleteView, empDao);
     }
 
+    // Gán hành động chuyển màn hình cho các nút quản lý nhân viên
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, MainAdminController mainController) {
         actionMap.put("All Employee Info", () -> {
             infoController.refreshEmployeeData();
             mainController.showPanelInContentArea(infoView);

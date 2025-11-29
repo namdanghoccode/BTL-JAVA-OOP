@@ -1,11 +1,12 @@
 package Java_project.Controller;
 
 import Java_project.Model.DoctorUserDAO;
-// [ĐÃ XÓA] import Java_project.Model.UserSessionModel; -> Không dùng nữa
 import Java_project.View.LoginDoctorView;
 
 public class LoginDoctorController extends LoginBaseController {
+    // DAO kiểm tra thông tin đăng nhập bác sĩ
     private DoctorUserDAO dao;
+    // View đăng nhập bác sĩ
     private LoginDoctorView view;
 
     public LoginDoctorController(LoginDoctorView view, DoctorUserDAO dao) {
@@ -14,28 +15,24 @@ public class LoginDoctorController extends LoginBaseController {
         this.dao = dao;
     }
 
+    // Kiểm tra tính hợp lệ của username và password
     @Override
     protected boolean performValidation(String username, String password) {
         if (username.isEmpty() || password.isEmpty()) {
             return false;
         }
-        // Gọi hàm kiểm tra đăng nhập (Logic cũ)
         return dao.validateUser(username, password);
     }
 
+    // Xử lý khi đăng nhập thành công
     @Override
     protected void onLoginSuccess() {
-        // 1. Lấy username
         String username = view.getUsername();
 
-        // 2. [SỬA LẠI] Lưu vào Session (Gọi trực tiếp từ DoctorUserDAO)
-        // Thay vì: UserSessionModel.getInstance().setCurrentUser(...)
         DoctorUserDAO.setCurrentUser(username, "Doctor");
 
-        // 3. Chuyển màn hình
         view.dispose();
 
-        // Khởi tạo Controller màn hình chính (trong đó đã có lệnh setVisible(true))
-        new ReceptionDoctorController();
+        new MainDoctorController();
     }
 }

@@ -1,7 +1,7 @@
 package Java_project.Controller;
 
 import Java_project.Model.PatientDAO;
-import Java_project.Model.RoomDAO; // THÊM MỚI
+import Java_project.Model.RoomDAO;
 import Java_project.View.AddPatientView;
 import javax.swing.*;
 import java.sql.Date;
@@ -9,17 +9,16 @@ import java.sql.Date;
 public class AddPatientController {
     private final AddPatientView view;
     private final PatientDAO patientDAO;
-    private final RoomDAO roomDAO; // THÊM MỚI: Để cập nhật phòng
+    private final RoomDAO roomDAO;
     private final PatientController patientController;
-    private final RoomController roomController; // THÊM MỚI: Để làm mới bảng phòng
+    private final RoomController roomController;
 
-    // THAY ĐỔI: Constructor nhận thêm RoomDAO và RoomController
     public AddPatientController(AddPatientView view, PatientDAO patientDAO, RoomDAO roomDAO, PatientController patientController, RoomController roomController) {
         this.view = view;
         this.patientDAO = patientDAO;
-        this.roomDAO = roomDAO; // THÊM MỚI
+        this.roomDAO = roomDAO;
         this.patientController = patientController;
-        this.roomController = roomController; // THÊM MỚI
+        this.roomController = roomController;
 
         attachListeners();
     }
@@ -37,7 +36,7 @@ public class AddPatientController {
             String dobString = view.getDateOfBirthField().getText();
             String gender = (String) view.getGenderCombo().getSelectedItem();
             String phoneNumber = view.getPhoneNumberField().getText();
-            String room = view.getRoomField().getText(); // Lấy thông tin phòng
+            String room = view.getRoomField().getText();
             String address = view.getAddressField().getText();
             Date registrationDate = new Date(System.currentTimeMillis());
 
@@ -46,30 +45,27 @@ public class AddPatientController {
                 JOptionPane.showMessageDialog(view, "First Name, Last Name, and Room cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            Date dateOfBirth = Date.valueOf(dobString.trim()); // Giả định định dạng đúng
+            Date dateOfBirth = Date.valueOf(dobString.trim());
 
-            // --- 3. BẮT ĐẦU GIAO DỊCH LOGIC ---
-            // Bước 3.1: Cập nhật phòng TRƯỚC
+            // 3. Logic: Cập nhật phòng trước khi thêm bệnh nhân
             boolean roomUpdatedSuccessfully = roomDAO.updateRoomOnAdmission(room);
 
             if (!roomUpdatedSuccessfully) {
                 JOptionPane.showMessageDialog(view, "Failed to assign room. The room may not exist or is already full.", "Error", JOptionPane.ERROR_MESSAGE);
-                return; // Dừng lại nếu không cập nhật được phòng
+                return;
             }
 
-            // Bước 3.2: Nếu phòng cập nhật thành công, thêm bệnh nhân
+            // 4. Nếu phòng cập nhật thành công, thêm bệnh nhân vào CSDL
             boolean patientAddedSuccessfully = patientDAO.addPatient(firstName, lastName, dateOfBirth, gender, phoneNumber, room, address, registrationDate);
 
-            // --- 4. Phản hồi cho người dùng ---
             if (patientAddedSuccessfully) {
                 JOptionPane.showMessageDialog(view, "New patient added and room updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 clearForm();
 
-                // Làm mới cả hai bảng
+                // Làm mới cả hai bảng (bệnh nhân và phòng)
                 patientController.loadData();
                 roomController.loadData();
             } else {
-                // (Trường hợp hiếm gặp: phòng đã cập nhật nhưng thêm bệnh nhân lỗi)
                 JOptionPane.showMessageDialog(view, "Failed to add patient after updating room. Please check database consistency.", "Critical Error", JOptionPane.ERROR_MESSAGE);
             }
 

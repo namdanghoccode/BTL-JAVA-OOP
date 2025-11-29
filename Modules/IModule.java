@@ -1,14 +1,15 @@
 package Java_project.Modules;
 
-import Java_project.Controller.ReceptionBaseController;
+import Java_project.Controller.MainBaseController;
 import java.util.Map;
 
-// T ở đây sẽ là Controller cụ thể (Admin, Patient, hoặc Doctor)
-public interface IModule<T extends ReceptionBaseController> {
+// Interface chung cho các Module chức năng
+// T: Controller điều hướng chính (Admin, Patient, hoặc Doctor)
+public interface IModule<T extends MainBaseController> {
 
-    // Hàm này giúp Module tự khai báo các nút bấm và hành động tương ứng
+    // Đăng ký hành động (sự kiện) cho các nút trên Menu
     void registerActions(Map<String, Runnable> actionMap, T mainController);
 
-    // Hàm này để khởi tạo các view/controller con bên trong module
+    // Khởi tạo các View và Controller con bên trong Module
     void initialize();
 }

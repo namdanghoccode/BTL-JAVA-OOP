@@ -2,8 +2,8 @@ package Java_project.Controller;
 
 import Java_project.Model.PatientDAO;
 import Java_project.Model.RoomDAO;
-import Java_project.Pattern.Patient;
-import Java_project.Pattern.Room;
+import Java_project.Objects.Patient;
+import Java_project.Objects.Room;
 import Java_project.View.PatientDischargeView;
 
 import javax.swing.*;
@@ -11,12 +11,18 @@ import java.sql.Date;
 import java.time.temporal.ChronoUnit;
 
 public class PatientDischargeController {
+    // View xử lý xuất viện
     private final PatientDischargeView view;
+    // DAO truy cập dữ liệu bệnh nhân
     private final PatientDAO patientDAO;
+    // DAO truy cập dữ liệu phòng
     private final RoomDAO roomDAO;
+    // Controller quản lý phòng (để làm mới bảng phòng)
     private final RoomController roomController;
+    // Controller quản lý bệnh nhân (để làm mới bảng bệnh nhân)
     private final PatientController patientController;
 
+    // Đối tượng bệnh nhân đang được xử lý
     private Patient currentPatient;
 
     public PatientDischargeController(PatientDischargeView view, PatientDAO patientDAO, RoomDAO roomDAO,
@@ -30,11 +36,13 @@ public class PatientDischargeController {
         attachListeners();
     }
 
+    // Gán sự kiện cho các nút Tính toán và Xuất viện
     private void attachListeners() {
         view.getCalculateButton().addActionListener(e -> calculateBill());
         view.getDischargeButton().addActionListener(e -> processDischarge());
     }
 
+    // Tính toán hóa đơn dựa trên số ngày lưu trú và giá phòng
     private void calculateBill() {
         try {
             String idStr = view.getPatientIdField().getText();
@@ -52,7 +60,6 @@ public class PatientDischargeController {
                 return;
             }
 
-            // SỬA LỖI Ở ĐÂY: Dùng getRoomNO() (O hoa)
             Room room = roomDAO.getRoomByNumber(currentPatient.getRoom());
 
             if (room == null) {
@@ -60,7 +67,6 @@ public class PatientDischargeController {
                 return;
             }
 
-            // Tính toán ngày
             Date admissionDate = currentPatient.getRegistrationDate();
             Date dischargeDate = new Date(System.currentTimeMillis());
 
@@ -69,10 +75,9 @@ public class PatientDischargeController {
 
             long totalAmount = daysBetween * room.getPrice();
 
-            // Hiển thị lên View
             view.setInvoiceDetails(
                     currentPatient.getFirstName() + " " + currentPatient.getLastName(),
-                    currentPatient.getRoom(), // SỬA LỖI Ở ĐÂY
+                    currentPatient.getRoom(),
                     admissionDate.toString(),
                     dischargeDate.toString(),
                     String.valueOf(room.getPrice()),
@@ -87,6 +92,7 @@ public class PatientDischargeController {
         }
     }
 
+    // Thực hiện quy trình xuất viện: cập nhật phòng và xóa bệnh nhân
     private void processDischarge() {
         if (currentPatient == null) return;
 
@@ -95,7 +101,6 @@ public class PatientDischargeController {
                 "Confirm Discharge", JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
-            // SỬA LỖI Ở ĐÂY: Dùng getRoomNO() (O hoa)
             boolean roomUpdated = roomDAO.updateRoomOnDischarge(currentPatient.getRoom());
 
             boolean patientDeleted = patientDAO.deletePatient(currentPatient.getPatientId());

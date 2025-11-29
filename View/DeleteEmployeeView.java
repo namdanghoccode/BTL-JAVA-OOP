@@ -7,7 +7,7 @@ import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 public class DeleteEmployeeView extends JPanel {
-
+    // Components
     private JTextField idNumberField;
     private JButton deleteButton;
     private JPanel contentHolderPanel; 

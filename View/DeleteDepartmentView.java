@@ -6,13 +6,13 @@ import java.awt.*;
 
 public class DeleteDepartmentView extends JPanel {
 
-    // 1. Khai báo tất cả components
+    // Components
     private JTextField deptIDField; // Thay thế roomNoField
     private JButton deleteButton;
     private JLabel titleLabel;
     private JPanel contentHolderPanel;
 
-    // 2. Định nghĩa các hằng số styling (Giữ nguyên)
+    // Styling components
     private final Font labelFont = new Font("Segoe UI", Font.BOLD, 14);
     private final Font componentFont = new Font("Segoe UI", Font.PLAIN, 14);
     private final Color buttonColor = new Color(0xD9534F); // Màu đỏ cho nút Delete
@@ -20,18 +20,14 @@ public class DeleteDepartmentView extends JPanel {
     private final Dimension panelSize = new Dimension(800, 500);
     private final Insets componentInsets = new Insets(8, 8, 8, 8);
 
-    /**
-     * Constructor
-     */
+    // Constructor
     public DeleteDepartmentView() {
         initComponents();
         styleComponents();
         layoutComponents();
     }
 
-    /**
-     * Chỉ khởi tạo các đối tượng
-     */
+    // Khởi tạo các thành phần
     private void initComponents() {
         titleLabel = new JLabel("Department ID:"); // Thay đổi nhãn
         deptIDField = new JTextField(15);         // Thay đổi tên trường
@@ -40,9 +36,7 @@ public class DeleteDepartmentView extends JPanel {
         contentHolderPanel = new JPanel(new GridBagLayout());
     }
 
-    /**
-     * Tập trung TOÀN BỘ code về Font, Color, Border.
-     */
+    // Styling
     private void styleComponents() {
         // 1. Styling cho panel chính (this)
         setBackground(panelBgColor);
@@ -69,9 +63,7 @@ public class DeleteDepartmentView extends JPanel {
         deleteButton.setForeground(Color.WHITE);
     }
 
-    /**
-     * Tập trung TOÀN BỘ code về Layout.
-     */
+    // Layout
     private void layoutComponents() {
         // 1. Sắp xếp các component VÀO TRONG panel con
         GridBagConstraints gbc = new GridBagConstraints();
@@ -100,15 +92,15 @@ public class DeleteDepartmentView extends JPanel {
         add(contentHolderPanel, new GridBagConstraints());
     }
 
-    // --- Getters cho Controller ---
+    // Getters
     public JTextField getDeptIDField() {
         return deptIDField;
     }
-
     public JButton getDeleteButton() {
         return deleteButton;
     }
 
+    // Reset form
     public DeleteDepartmentView resetForm() {
         deptIDField.setText("");
         return this;

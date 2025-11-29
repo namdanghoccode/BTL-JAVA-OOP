@@ -1,11 +1,14 @@
 package Java_project.Controller;
 
-import Java_project.View.LogoutView; // Import view chung mới
+import Java_project.View.LogoutView;
 import javax.swing.*;
 
 public class LogoutController {
-    private LogoutView logoutView; // Đổi kiểu dữ liệu
+    // View xác nhận đăng xuất
+    private LogoutView logoutView;
+    // Frame cha cần đóng khi đăng xuất
     private JFrame parentFrame;
+    // Hành động cần thực hiện sau khi đăng xuất thành công
     private Runnable onLogoutSuccess;
 
     public LogoutController(LogoutView logoutView, JFrame parentFrame, Runnable onLogoutSuccess) {
@@ -16,14 +19,14 @@ public class LogoutController {
         initListeners();
     }
 
+    // Gán sự kiện cho các nút
     private void initListeners() {
-        // Nút Hủy
         logoutView.getBackButton().addActionListener(e -> logoutView.dispose());
 
-        // Nút Logout
         logoutView.getQuitButton().addActionListener(e -> performLogout());
     }
 
+    // Thực hiện quy trình đăng xuất
     private void performLogout() {
         logoutView.dispose();
 

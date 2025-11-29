@@ -1,24 +1,24 @@
-package Java_project.Pattern;
+package Java_project.Objects;
 
 import java.sql.Date;
 import java.math.BigDecimal;
 
 public class Employee {
-    // 1. Các thuộc tính cơ bản (Khớp với bảng EMPLOYEE_INFOR)
-    private String id;
-    private String name;
-    private String address;
-    private String gender;
+    // --- 1. Thông tin cá nhân cơ bản ---
+    private String id;          // Mã nhân viên (CCCD hoặc ID nội bộ)
+    private String name;        // Họ và tên
+    private String address;     // Địa chỉ
+    private String gender;      // Giới tính
     private Date dob;           // Ngày sinh
-    private String position;    // Chức vụ
-    private String deptName;    // Tên phòng ban
-    private BigDecimal salary;  // Lương (Dùng BigDecimal để chính xác tiền tệ)
+    private String position;    // Chức vụ (Bác sĩ, Tiếp tân...)
+    private String deptName;    // Tên phòng ban đang làm việc
+    private BigDecimal salary;  // Mức lương (Dùng BigDecimal để tính tiền chính xác)
 
-    // 2. [MỚI] Các thuộc tính tài khoản (Để thêm vào bảng Employee_Account)
-    private String username;
-    private String password;
+    // --- 2. Thông tin tài khoản đăng nhập ---
+    private String username;    // Tên đăng nhập
+    private String password;    // Mật khẩu
 
-    // 3. Constructor đầy đủ tham số
+    // Hàm khởi tạo: Tạo đối tượng nhân viên với đầy đủ thông tin cá nhân và tài khoản
     public Employee(String id, String name, String address, String gender, Date dob,
                     String position, String deptName, BigDecimal salary,
                     String username, String password) {
@@ -34,7 +34,7 @@ public class Employee {
         this.password = password;
     }
 
-    // 4. Các hàm Getter (Để lấy dữ liệu ra)
+    // --- Các hàm Getter: Lấy dữ liệu ra ---
     public String getId() { return id; }
     public String getName() { return name; }
     public String getAddress() { return address; }
@@ -43,12 +43,10 @@ public class Employee {
     public String getPosition() { return position; }
     public String getDeptName() { return deptName; }
     public BigDecimal getSalary() { return salary; }
-
-    // Getter cho tài khoản
     public String getUsername() { return username; }
     public String getPassword() { return password; }
 
-    // 5. Các hàm Setter (Để sửa dữ liệu nếu cần)
+    // --- Các hàm Setter: Cập nhật dữ liệu lại (khi cần sửa) ---
     public void setId(String id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setAddress(String address) { this.address = address; }

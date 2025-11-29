@@ -1,18 +1,20 @@
-package Java_project.Pattern;
+package Java_project.Objects;
 
 import java.sql.Date;
 
 public class PatientUser {
-    // Các thuộc tính khớp với bảng patient_user
-    private int id;
-    private String username;
-    private String password;
-    private String firstName;
-    private String lastName;
-    private Date dateOfBirth;
-    private String phoneNumber;
+    // Các thông tin tài khoản người dùng
+    private int id;                 // Mã ID tài khoản
+    private String username;        // Tên đăng nhập
+    private String password;        // Mật khẩu
 
-    // Constructor
+    // Các thông tin cá nhân gắn liền với tài khoản
+    private String firstName;       // Tên
+    private String lastName;        // Họ
+    private Date dateOfBirth;       // Ngày sinh
+    private String phoneNumber;     // Số điện thoại
+
+    // Hàm khởi tạo: Tạo đối tượng người dùng
     public PatientUser(int id, String username, String password, String firstName, String lastName, Date dateOfBirth, String phoneNumber) {
         this.id = id;
         this.username = username;
@@ -23,7 +25,7 @@ public class PatientUser {
         this.phoneNumber = phoneNumber;
     }
 
-    // Các hàm Getters để lấy dữ liệu ra
+    // --- Các hàm Getter: Lấy thông tin tài khoản ---
     public int getId() { return id; }
     public String getUsername() { return username; }
     public String getPassword() { return password; }
@@ -31,6 +33,4 @@ public class PatientUser {
     public String getLastName() { return lastName; }
     public Date getDateOfBirth() { return dateOfBirth; }
     public String getPhoneNumber() { return phoneNumber; }
-
-    // (Có thể thêm Setters nếu sau này bạn muốn cập nhật thông tin user)
 }

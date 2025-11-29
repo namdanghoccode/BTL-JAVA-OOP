@@ -1,24 +1,25 @@
-package Java_project.Pattern;
+package Java_project.Objects;
 
 import java.util.Date;
 
 public class Appointment {
-    // [THÊM MỚI] ID của tài khoản bệnh nhân đang đặt lịch
+    // ID tài khoản của bệnh nhân (để biết ai đặt lịch)
     private int patientId;
 
-    private String patientName;
-    private String patientPhone;
-    private Date dob;
-    private int age;
-    private String symptoms;
-    private String doctorName;
-    private Date appointmentDate;
-    private String appointmentTime;
+    // Các thông tin chi tiết của phiếu đặt lịch
+    private String patientName;     // Tên bệnh nhân
+    private String patientPhone;    // Số điện thoại liên lạc
+    private Date dob;               // Ngày sinh
+    private int age;                // Tuổi
+    private String symptoms;        // Triệu chứng bệnh
+    private String doctorName;      // Tên bác sĩ phụ trách
+    private Date appointmentDate;   // Ngày hẹn khám
+    private String appointmentTime; // Giờ hẹn khám
 
-    // [CẬP NHẬT] Constructor nhận thêm patientId
+    // Hàm khởi tạo: Tạo mới một đối tượng lịch hẹn với đầy đủ thông tin
     public Appointment(int patientId, String patientName, String patientPhone, Date dob, int age,
                        String symptoms, String doctorName, Date appointmentDate, String appointmentTime) {
-        this.patientId = patientId; // Lưu ID
+        this.patientId = patientId;
         this.patientName = patientName;
         this.patientPhone = patientPhone;
         this.dob = dob;
@@ -29,10 +30,8 @@ public class Appointment {
         this.appointmentTime = appointmentTime;
     }
 
-    // [THÊM] Getter
+    // --- Các hàm Getter: Dùng để lấy dữ liệu ra ---
     public int getPatientId() { return patientId; }
-
-    // Các Getters cũ giữ nguyên...
     public String getPatientName() { return patientName; }
     public String getPatientPhone() { return patientPhone; }
     public Date getDob() { return dob; }

@@ -1,6 +1,6 @@
 package Java_project.View;
 
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 import javax.swing.*;
 import java.awt.*;
 

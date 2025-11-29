@@ -5,16 +5,14 @@ import javax.swing.border.Border;
 import java.awt.*;
 
 public abstract class BaseDepartmentForm extends JPanel {
-
-    // Components (Đã loại bỏ Head Doctor Name và ID)
+    // Components
     protected JTextField deptIDField;
     protected JTextField deptNameField;
     protected JTextField locationField;
-
     protected JButton saveButton;
     protected JButton cancelButton;
 
-    // Styling Constants (Giữ nguyên)
+    // Styling Constants
     protected final Font labelFont = new Font("Segoe UI", Font.BOLD, 14);
     protected final Font componentFont = new Font("Segoe UI", Font.PLAIN, 14);
     protected final Color saveButtonColor = new Color(0x004D4D);
@@ -23,30 +21,24 @@ public abstract class BaseDepartmentForm extends JPanel {
     protected final Color panelBgColor = Color.WHITE;
     protected final Dimension panelSize = new Dimension(800, 500);
 
-    /**
-     * Constructor
-     */
+    // Controller
     public BaseDepartmentForm(String titleText, String saveButtonText) {
         initComponents(saveButtonText);
         styleComponents(titleText);
         layoutComponents();
     }
 
-    /**
-     * Khởi tạo các đối tượng (Đã loại bỏ Head Doctor components)
-     */
+    // Khởi tạo các thành phần
     private void initComponents(String saveButtonText) {
         deptIDField = new JTextField(15);
         deptNameField = new JTextField(15);
-        locationField = new JTextField(15); // Chỉ còn 3 trường nhập liệu chính
+        locationField = new JTextField(15);
 
         saveButton = new JButton(saveButtonText);
         cancelButton = new JButton("Cancel");
     }
 
-    /**
-     * Tập trung code styling
-     */
+    // Styling
     private void styleComponents(String titleText) {
         // 1. Panel chính
         setPreferredSize(panelSize);
@@ -79,9 +71,7 @@ public abstract class BaseDepartmentForm extends JPanel {
         cancelButton.setForeground(Color.WHITE);
     }
 
-    /**
-     * Tập trung code layout (Đã điều chỉnh lại vị trí)
-     */
+    // Layout
     private void layoutComponents() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();

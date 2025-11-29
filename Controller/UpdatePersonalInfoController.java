@@ -1,19 +1,23 @@
 package Java_project.Controller;
 
 import Java_project.Model.PatientUserDAO;
-import Java_project.Pattern.PatientUser;
+import Java_project.Objects.PatientUser;
 import Java_project.View.UpdatePersonalInfoView;
 
 import javax.swing.*;
 import java.sql.Date;
 
 public class UpdatePersonalInfoController {
+    // View cập nhật thông tin cá nhân
     private final UpdatePersonalInfoView view;
+    // DAO tương tác dữ liệu User
     private final PatientUserDAO dao;
+    // Username hiện tại
     private final String currentUsername;
+    // Đối tượng User hiện tại
     private PatientUser currentUser;
 
-    // Biến lưu hành động cần thực hiện khi update thành công
+    // Callback thực thi sau khi update thành công
     private final Runnable onUpdateSuccess;
 
     public UpdatePersonalInfoController(UpdatePersonalInfoView view, PatientUserDAO dao, String currentUsername, Runnable onUpdateSuccess) {
@@ -30,18 +34,14 @@ public class UpdatePersonalInfoController {
         view.getCancelButton().addActionListener(e -> loadData());
     }
 
-    /**
-     * SỬA ĐỔI QUAN TRỌNG: Ưu tiên dùng ID để tải lại dữ liệu
-     */
+    // Tải thông tin User lên form
     public void loadData() {
         try {
-            // LOGIC MỚI:
-            // Nếu currentUser != null nghĩa là đã load ít nhất 1 lần.
-            // Lúc này ta dùng ID để tìm lại user (vì ID không bao giờ đổi).
             if (this.currentUser != null) {
+                // Tải lại theo ID để đảm bảo chính xác
                 this.currentUser = dao.getPatientUserById(this.currentUser.getId());
             } else {
-                // Lần đầu tiên chưa có ID thì dùng username ban đầu
+                // Lần đầu tải theo username
                 this.currentUser = dao.getPatientUserByUsername(currentUsername);
             }
 
@@ -60,11 +60,11 @@ public class UpdatePersonalInfoController {
         }
     }
 
+    // Lưu các thay đổi thông tin cá nhân
     private void saveChanges() {
         if (currentUser == null) return;
 
         try {
-            // 1. Lấy dữ liệu từ View
             String newUsername = view.getUsername();
             String newPass = view.getPassword();
             String fName = view.getFirstName();
@@ -72,7 +72,6 @@ public class UpdatePersonalInfoController {
             String dobStr = view.getDob();
             String phone = view.getPhone();
 
-            // 2. Validate
             if (newUsername.isEmpty() || newPass.isEmpty() || fName.isEmpty()) {
                 JOptionPane.showMessageDialog(view, "Username, Password and Name cannot be empty!", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -86,7 +85,6 @@ public class UpdatePersonalInfoController {
                 return;
             }
 
-            // 3. Gọi DAO Update
             boolean success = dao.updatePatientUser(
                     currentUser.getId(),
                     newUsername, newPass, fName, lName, dob, phone
@@ -95,10 +93,8 @@ public class UpdatePersonalInfoController {
             if (success) {
                 JOptionPane.showMessageDialog(view, "Information updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
 
-                // Reload lại dữ liệu (lúc này hàm loadData sẽ dùng ID để tìm username mới)
                 loadData();
 
-                // Gọi callback để báo cho bên ngoài (PersonalInfoView) cập nhật theo
                 if (onUpdateSuccess != null) {
                     onUpdateSuccess.run();
                 }

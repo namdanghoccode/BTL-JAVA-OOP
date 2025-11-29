@@ -15,7 +15,6 @@ public abstract class LoginBaseController {
 
         // Gắn sự kiện chung
         this.view.addLoginListener(new LoginListener());
-
         this.view.addBackListener(e -> {
             view.dispose();
             SwingUtilities.invokeLater(() -> new MainApp().setVisible(true));

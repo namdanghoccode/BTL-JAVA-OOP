@@ -1,7 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-import Java_project.Pattern.Room;
+import Java_project.Objects.Room;
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
@@ -137,9 +137,7 @@ public class RoomDAO {
         }
     }
 
-    /**
-     * SỬA LỖI: Chỉ cập nhật AvailableBeds, Status sẽ tự đổi
-     */
+    // Cập nhật phòng khi có bệnh nhân NHẬP VIỆN
     public boolean updateRoomOnAdmission(String roomNo) {
         try (Connection conn = DatabaseConnector.getConnection()) {
             Room room = getRoomByNumber(roomNo);
@@ -167,9 +165,7 @@ public class RoomDAO {
         }
     }
 
-    /**
-     * SỬA LỖI: Chỉ cập nhật AvailableBeds, Status sẽ tự đổi
-     */
+    // Cập nhật phòng khi bệnh nhân XUẤT VIỆN
     public boolean updateRoomOnDischarge(String roomNo) {
         try (Connection conn = DatabaseConnector.getConnection()) {
             Room room = getRoomByNumber(roomNo);

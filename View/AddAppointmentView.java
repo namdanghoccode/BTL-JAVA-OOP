@@ -15,7 +15,6 @@ public class AddAppointmentView extends JPanel {
     private JComboBox<String> cbDoctorName;
     private JTextField txtAppointmentDate;
     private JComboBox<String> cbAppointmentTime;
-
     private JButton btnBook;
     private JButton btnCancel;
 
@@ -90,10 +89,16 @@ public class AddAppointmentView extends JPanel {
 
         addFormRow(formPanel, gbc, "Symptoms:", txtSymptoms, row++);
 
-        // [ĐÃ SỬA] Đưa phần nhập Ngày lên trước phần chọn Bác sĩ
+        // --- [ĐÃ SỬA THỨ TỰ] ---
+        // 1. Nhập Ngày
         addFormRow(formPanel, gbc, "Appointment Date (YYYY-MM-DD):", txtAppointmentDate, row++);
-        addFormRow(formPanel, gbc, "Select Doctor:", cbDoctorName, row++);
+
+        // 2. Chọn Giờ (Time Slot) -> Đưa lên đây
         addFormRow(formPanel, gbc, "Time Slot:", cbAppointmentTime, row++);
+
+        // 3. Chọn Bác sĩ (Doctor) -> Đẩy xuống dưới cùng
+        addFormRow(formPanel, gbc, "Select Doctor:", cbDoctorName, row++);
+        // -----------------------
 
         add(formPanel, BorderLayout.CENTER);
 
@@ -134,12 +139,10 @@ public class AddAppointmentView extends JPanel {
     public String getDOB() { return txtDOB.getText().trim(); }
     public String getAge() { return txtAge.getText().trim(); }
     public String getSymptoms() { return txtSymptoms.getText().trim(); }
-
     public String getSelectedDoctor() {
         if (cbDoctorName.getSelectedItem() == null || !cbDoctorName.isEnabled()) return "";
         return cbDoctorName.getSelectedItem().toString();
     }
-
     public String getAppointmentDate() { return txtAppointmentDate.getText().trim(); }
     public String getSelectedTime() { return cbAppointmentTime.getSelectedItem().toString(); }
 

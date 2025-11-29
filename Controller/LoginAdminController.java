@@ -4,22 +4,23 @@ import Java_project.View.LoginAdminView;
 import Java_project.Model.UserDAO;
 
 public class LoginAdminController extends LoginBaseController {
+    // DAO để kiểm tra đăng nhập Admin
     private UserDAO userDAO;
 
     public LoginAdminController(LoginAdminView view, UserDAO dao) {
-        super(view); // Gọi constructor của class cha để thiết lập giao diện
+        super(view);
         this.userDAO = dao;
     }
 
+    // Kiểm tra thông tin đăng nhập
     @Override
     protected boolean performValidation(String username, String password) {
-        // Sử dụng UserDAO của Admin
         return userDAO.validateUser(username, password);
     }
 
+    // Chuyển hướng khi đăng nhập thành công
     @Override
     protected void onLoginSuccess() {
-        // Mở màn hình Reception
-        new ReceptionAdminController();
+        new MainAdminController();
     }
 }

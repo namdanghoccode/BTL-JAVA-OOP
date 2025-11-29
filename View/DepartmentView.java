@@ -45,7 +45,7 @@ public class DepartmentView extends JPanel {
         add(scrollPane, gbc);
     }
 
-    // Làm đẹp cho Table
+    // Styling
     private void styleTable() {
         // 1. Làm đẹp Header
         JTableHeader header = departmentTable.getTableHeader();

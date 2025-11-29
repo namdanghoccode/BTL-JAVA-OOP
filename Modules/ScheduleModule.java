@@ -1,6 +1,6 @@
 package Java_project.Modules;
 
-import Java_project.Controller.ReceptionDoctorController; // [QUAN TRỌNG] Import Controller đúng
+import Java_project.Controller.MainDoctorController;
 import Java_project.Controller.RegisterScheduleController;
 import Java_project.Model.EmployeeDAO;
 import Java_project.Model.ScheduleDAO;
@@ -8,24 +8,29 @@ import Java_project.View.RegisterScheduleView;
 
 import java.util.Map;
 
-// [SỬA] Chỉ định rõ T là ReceptionDoctorController
-public class ScheduleModule implements IModule<ReceptionDoctorController> {
+public class ScheduleModule implements IModule<MainDoctorController> {
 
-    private final ReceptionDoctorController mainController;
+    // Controller điều phối giao diện Bác sĩ
+    private final MainDoctorController mainController;
+    // Đối tượng xử lý lịch làm việc
     private final ScheduleDAO scheduleDAO;
+    // Đối tượng xử lý thông tin nhân viên
     private final EmployeeDAO employeeDAO;
+    // Mã định danh bác sĩ hiện tại
     private final String doctorId;
 
+    // View và Controller quản lý lịch làm việc
     private RegisterScheduleView registerScheduleView;
     private RegisterScheduleController registerScheduleController;
 
-    public ScheduleModule(ReceptionDoctorController mainController, ScheduleDAO scheduleDAO, String doctorId) {
+    public ScheduleModule(MainDoctorController mainController, ScheduleDAO scheduleDAO, String doctorId) {
         this.mainController = mainController;
         this.scheduleDAO = scheduleDAO;
         this.doctorId = doctorId;
         this.employeeDAO = new EmployeeDAO();
     }
 
+    // Khởi tạo màn hình đăng ký lịch
     @Override
     public void initialize() {
         this.registerScheduleView = new RegisterScheduleView();
@@ -37,17 +42,12 @@ public class ScheduleModule implements IModule<ReceptionDoctorController> {
         );
     }
 
-    /**
-     * [SỬA QUAN TRỌNG] Chuyển toàn bộ logic vào hàm override chuẩn này.
-     * Lưu ý tham số thứ 2 là ReceptionDoctorController.
-     */
+    // Gán hành động cho các nút quản lý lịch làm việc
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionDoctorController controller) {
+    public void registerActions(Map<String, Runnable> actionMap, MainDoctorController controller) {
 
-        // --- 1. Nút REGISTER SCHEDULE ---
         actionMap.put("Register Schedule", () -> {
-            System.out.println("DEBUG: Đã bấm Register Schedule"); // Thêm log để kiểm tra
-
+            // Kiểm tra dữ liệu để hiển thị chế độ Xem hoặc Đăng ký mới
             if (registerScheduleController.hasScheduleData()) {
                 registerScheduleController.loadDataForViewMode();
                 registerScheduleController.setViewTitle("Schedule (Registered)");
@@ -55,28 +55,21 @@ public class ScheduleModule implements IModule<ReceptionDoctorController> {
                 registerScheduleController.loadDataForEditMode();
                 registerScheduleController.setViewTitle("Register New Schedule");
             }
-            // Gọi hàm hiển thị panel
             controller.switchContentPanel(registerScheduleView);
         });
 
-        // --- 2. Nút UPDATE SCHEDULE ---
         actionMap.put("Update Schedule", () -> {
-            System.out.println("DEBUG: Đã bấm Update Schedule");
-
+            // Chuyển sang chế độ Chỉnh sửa lịch
             registerScheduleController.loadDataForEditMode();
             registerScheduleController.setViewTitle("Update Schedule Information");
             controller.switchContentPanel(registerScheduleView);
         });
 
-        // --- 3. Nút SCHEDULE ---
         actionMap.put("Schedule", () -> {
-            System.out.println("DEBUG: Đã bấm Schedule");
-
+            // Chuyển sang chế độ Xem lịch
             registerScheduleController.loadDataForViewMode();
             registerScheduleController.setViewTitle("My Personal Schedule");
             controller.switchContentPanel(registerScheduleView);
         });
     }
-
-    // Xóa hàm registerDoctorActions cũ đi để tránh nhầm lẫn
 }

@@ -1,7 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-import Java_project.Pattern.PatientUser;
+import Java_project.Objects.PatientUser;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,7 +11,7 @@ import java.sql.Date;
 
 public class PatientUserDAO {
 
-    // Hàm kiểm tra đăng nhập (Giữ nguyên)
+    // Hàm kiểm tra đăng nhập
     public boolean validateUser(String username, String password) {
         String sqlQuery = "SELECT * FROM patient_user WHERE username = ? AND password = ?";
         try (Connection conn = DatabaseConnector.getConnection();
@@ -26,7 +26,7 @@ public class PatientUserDAO {
         }
     }
 
-    // Hàm đăng ký (Giữ nguyên)
+    // Hàm đăng ký
     public boolean registerPatient(String username, String password, String fName, String lName, Date dob, String phone) {
         if (username.isEmpty() || password.isEmpty()) return false;
 
@@ -51,7 +51,7 @@ public class PatientUserDAO {
         }
     }
 
-    // Lấy thông tin chi tiết bệnh nhân qua username (Giữ nguyên)
+    // Lấy thông tin chi tiết bệnh nhân qua username
     public PatientUser getPatientUserByUsername(String username) {
         String sqlQuery = "SELECT * FROM patient_user WHERE username = ?";
         PatientUser user = null;
@@ -104,8 +104,7 @@ public class PatientUserDAO {
         }
     }
 
-    // --- HÀM MỚI QUAN TRỌNG: Lấy thông tin bằng ID ---
-    // Hàm này giúp reload dữ liệu chính xác ngay cả khi username bị đổi
+    // Lấy thông tin bệnh nhân bằng ID
     public PatientUser getPatientUserById(int id) {
         String sqlQuery = "SELECT * FROM patient_user WHERE id = ?";
         PatientUser user = null;

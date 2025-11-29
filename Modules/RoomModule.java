@@ -5,26 +5,27 @@ import Java_project.Model.RoomDAO;
 import Java_project.View.*;
 import java.util.Map;
 
-// SỬA: Thêm Generic <ReceptionAdminController>
-public class RoomModule implements IModule<ReceptionAdminController> {
-    private final ReceptionAdminController mainController;
+public class RoomModule implements IModule<MainAdminController> {
+    // Controller điều phối giao diện Admin
+    private final MainAdminController mainController;
+    // Đối tượng xử lý dữ liệu phòng bệnh
     private final RoomDAO roomDao;
 
-    // Public Getters
+    // Các Controller và View quản lý phòng
     private RoomController roomController;
     private UpdateRoomView updateRoomView;
 
-    // Internal Views
     private RoomView roomView;
     private AddRoomView addRoomView;
     private FindForUpdateView findRoomView;
     private DeleteRoomView deleteRoomView;
 
-    public RoomModule(ReceptionAdminController mainController, RoomDAO roomDao) {
+    public RoomModule(MainAdminController mainController, RoomDAO roomDao) {
         this.mainController = mainController;
         this.roomDao = roomDao;
     }
 
+    // Khởi tạo tất cả các View và Controller chức năng (Thêm, Sửa, Xóa, Xem)
     @Override
     public void initialize() {
         this.roomView = new RoomView();
@@ -43,8 +44,9 @@ public class RoomModule implements IModule<ReceptionAdminController> {
         new DeleteRoomController(deleteRoomView, roomDao, roomController);
     }
 
+    // Gán hành động chuyển màn hình cho các nút quản lý phòng
     @Override
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionAdminController mainController) {
+    public void registerActions(Map<String, Runnable> actionMap, MainAdminController mainController) {
         actionMap.put("All Room Info", () -> {
             roomController.loadData();
             mainController.showPanelInContentArea(roomView);

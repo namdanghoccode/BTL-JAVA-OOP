@@ -1,43 +1,44 @@
 package Java_project.Controller;
 
-import Java_project.Model.AppointmentDAO; // Import DAO
+import Java_project.Model.AppointmentDAO;
 import Java_project.Model.PatientUserDAO;
 import Java_project.Modules.AppointmentModule;
 import Java_project.Modules.PatientUserModule;
 import Java_project.View.LoginPatientView;
 import Java_project.View.ReceptionPatientView;
 
-public class ReceptionPatientController extends ReceptionBaseController {
-
+public class MainPatientController extends MainBaseController {
+    // Tên tài khoản người dùng hiện tại
     private final String currentUsername;
 
-    // Khai báo module
+    // Module quản lý đặt lịch hẹn
     private AppointmentModule appointmentModule;
+    // Module quản lý thông tin người dùng bệnh nhân
     private PatientUserModule patientUserModule;
 
-    public ReceptionPatientController(String username) {
+    public MainPatientController(String username) {
         super(new ReceptionPatientView());
         this.currentUsername = username;
 
-        // 1. Khởi tạo các DAO
+        // Khởi tạo các DAO
         PatientUserDAO patientUserDAO = new PatientUserDAO();
         AppointmentDAO appointmentDAO = new AppointmentDAO();
 
-        // 2. Khởi tạo các Module
+        // Khởi tạo và cấu hình các Module
         this.patientUserModule = new PatientUserModule(this, patientUserDAO, currentUsername);
         this.patientUserModule.initialize();
 
         this.appointmentModule = new AppointmentModule(this, appointmentDAO);
         this.appointmentModule.initialize();
 
-        // 3. Đăng ký hành động từ module vào actionMap (Map này nằm ở class cha ReceptionBaseController)
+        // Đăng ký hành động vào hệ thống menu chung
         this.patientUserModule.registerActions(actionMap, this);
         this.appointmentModule.registerActions(actionMap, this);
 
-        // 4. Khởi chạy (Gắn listener cho menu và hiển thị)
         initController();
     }
 
+    // Định nghĩa hành động khi đăng xuất: Quay về màn hình Login Patient
     @Override
     protected Runnable getOnLogoutAction() {
         return () -> {

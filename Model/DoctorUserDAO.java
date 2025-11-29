@@ -16,36 +16,24 @@ public class DoctorUserDAO {
     private static String currentUsername;
     private static String currentRole;
 
-    /**
-     * Lưu thông tin người vừa đăng nhập thành công
-     */
+    // Lưu thông tin người vừa đăng nhập thành công
     public static void setCurrentUser(String username, String role) {
         currentUsername = username;
         currentRole = role;
     }
 
-    /**
-     * Lấy tên người đang đăng nhập hiện tại
-     */
+    // Lấy tên người đang đăng nhập hiện tại
     public static String getCurrentUsername() {
         return currentUsername;
     }
 
-    /**
-     * Xóa thông tin khi đăng xuất
-     */
+    // Xóa thông tin khi đăng xuất
     public static void clearSession() {
         currentUsername = null;
         currentRole = null;
     }
 
-    // ==========================================================
-    // PHẦN 2: TƯƠNG TÁC CƠ SỞ DỮ LIỆU (Database Interaction)
-    // ==========================================================
-
-    /**
-     * Kiểm tra tài khoản và mật khẩu trong Database
-     */
+    // Kiểm tra tài khoản và mật khẩu trong Database
     public boolean validateUser(String username, String pass) {
         // Query kiểm tra cả Username, Password và Role phải là Doctor
         String sql = "SELECT * FROM Employee_Account WHERE Username = ? AND Password = ? AND Role = 'Doctor'";

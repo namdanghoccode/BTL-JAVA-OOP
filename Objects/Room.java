@@ -1,16 +1,16 @@
-package Java_project.Pattern;
+package Java_project.Objects;
 
-// Class để chứa dữ liệu phòng
 public class Room {
-    private int id;
-    private String roomNo;
-    private String roomType;
-    private int price;
-    private int totalBeds;
-    private int availableBeds;
-    private String status;
+    // Thông tin chi tiết về phòng bệnh
+    private int id;                 // Mã ID trong database
+    private String roomNo;          // Số phòng hiển thị (VD: P101)
+    private String roomType;        // Loại phòng (VIP, Thường, Hồi sức...)
+    private int price;              // Giá phòng 1 ngày
+    private int totalBeds;          // Tổng số giường trong phòng
+    private int availableBeds;      // Số giường còn trống
+    private String status;          // Trạng thái phòng (Đầy/Còn chỗ)
 
-    // Thêm constructor
+    // Hàm khởi tạo: Tạo đối tượng phòng
     public Room(int id, String roomNo, String roomType, int price, int totalBeds, int availableBeds, String status) {
         this.id = id;
         this.roomNo = roomNo;
@@ -21,7 +21,7 @@ public class Room {
         this.status = status;
     }
 
-    // Getters
+    // --- Các hàm Getter: Lấy thông tin phòng ---
     public int getId() { return id; }
     public String getRoomNo() { return roomNo; }
     public String getRoomType() { return roomType; }

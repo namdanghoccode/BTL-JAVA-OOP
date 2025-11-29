@@ -259,21 +259,14 @@ public abstract class BaseEmployeeForm extends JPanel {
         return (selected != null) ? selected.toString() : null;
     }
 
-    // --- Getters ---
+    // Getters
     public JTextField getIdNumberField() { return idNumberField; }
-
-    // [MỚI] Getter cho 2 ô tài khoản để Controller lấy dữ liệu
     public JTextField getUsernameField() { return usernameField; }
     public JPasswordField getPasswordField() { return passwordField; }
-
     public JTextField getNameField() { return nameField; }
     public JTextField getDobField() { return dobField; }
     public JTextField getAddressField() { return addressField; }
     public JTextField getPositionField() { return positionField; }
     public JTextField getSalaryField() { return salaryField; }
-    public JComboBox<String> getDeptNameComboBox() { return deptNameComboBox; }
-    public JRadioButton getMaleRadio() { return maleRadio; }
-    public JRadioButton getFemaleRadio() { return femaleRadio; }
-
     public JButton getActionButton() { return actionButton; }
 }

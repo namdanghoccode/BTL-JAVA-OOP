@@ -3,7 +3,7 @@ package Java_project.Controller;
 import Java_project.View.UpdateEmployeeView;
 import Java_project.Model.EmployeeDAO;
 import Java_project.Model.DepartmentDAO;
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 
 import javax.swing.JOptionPane;
 import java.time.format.DateTimeFormatter;
@@ -15,9 +15,13 @@ import java.util.List;
 
 public class UpdateEmployeeController {
 
+    // View chứa form cập nhật nhân viên
     private final UpdateEmployeeView view;
+    // DAO tương tác dữ liệu nhân viên
     private final EmployeeDAO employeeDAO;
+    // DAO tương tác dữ liệu phòng ban (để lấy danh sách tên phòng ban)
     private final DepartmentDAO departmentDAO;
+    // Controller để refresh dữ liệu nếu cần thiết
     private final DepartmentController departmentController;
 
     public UpdateEmployeeController(UpdateEmployeeView view, EmployeeDAO employeeDAO, DepartmentDAO departmentDAO, DepartmentController departmentController) {
@@ -30,10 +34,12 @@ public class UpdateEmployeeController {
         initListeners();
     }
 
+    // Gắn sự kiện cho nút cập nhật
     private void initListeners() {
         this.view.getUpdateButton().addActionListener(e -> handleUpdateEmployee());
     }
 
+    // Tải danh sách phòng ban vào combobox
     public void loadDepartmentNames() {
         List<String> departments = employeeDAO.getAllDepartmentNames();
         if (departments != null) {
@@ -41,6 +47,7 @@ public class UpdateEmployeeController {
         }
     }
 
+    // Tải lại danh sách phòng ban (công khai để module khác gọi)
     public void reloadDepartmentList() {
         List<String> departments = departmentDAO.getAllDepartmentNames();
         if (departments != null) {
@@ -51,9 +58,10 @@ public class UpdateEmployeeController {
         }
     }
 
+    // Xử lý logic cập nhật nhân viên
     private void handleUpdateEmployee() {
         try {
-            // 1. Thu thập dữ liệu từ View
+            // Lấy dữ liệu từ các trường nhập liệu
             String idNumber = view.getIdNumberField().getText().trim();
             String name = view.getNameField().getText().trim();
             String address = view.getAddressField().getText().trim();
@@ -63,30 +71,26 @@ public class UpdateEmployeeController {
             String deptName = view.getSelectedDepartment();
             String salaryString = view.getSalaryField().getText().trim();
 
-            // 2. Validate cơ bản
             if (idNumber.isEmpty() || name.isEmpty()) {
                 JOptionPane.showMessageDialog(view, "ID và Tên không được để trống.", "Lỗi", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
-            // 3. Convert dữ liệu
             BigDecimal salary = new BigDecimal(salaryString);
             LocalDate localDate = LocalDate.parse(dobString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             Date dob = Date.valueOf(localDate);
 
-            // 4. [ĐÃ SỬA] Tạo đối tượng Employee với 10 tham số
-            // Thêm null, null vào cuối vì Update không thay đổi Username/Password
+            // Tạo đối tượng Employee mới để update
             Employee updatedEmployee = new Employee(
                     idNumber, name, address, gender, dob, position, deptName, salary, null, null
             );
 
-            // 5. Gọi DAO cập nhật
             boolean success = employeeDAO.updateEmployee(updatedEmployee);
 
-            // 6. Phản hồi
             if (success) {
                 JOptionPane.showMessageDialog(view, "Cập nhật thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
 
+                // Nếu chức vụ là Trưởng khoa thì cập nhật vào bảng Department
                 if ("Head Doctor".equalsIgnoreCase(position)) {
                     departmentDAO.updateHeadDoctor(deptName, idNumber, name);
                     departmentController.loadData();

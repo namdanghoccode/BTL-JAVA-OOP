@@ -12,10 +12,7 @@ import java.util.Map;
 
 public class ScheduleDAO {
 
-    /**
-     * 1. Lấy danh sách các ngày trong tuần từ bảng danh mục (Master_Days).
-     * Dùng để khởi tạo cấu trúc bảng trên giao diện.
-     */
+    // Lấy danh sách các ngày trong tuần
     public List<String> getAllDays() {
         List<String> days = new ArrayList<>();
         String sql = "SELECT DayName FROM Master_Days ORDER BY ID ASC"; // Sắp xếp theo ID (Thứ 2 -> CN)
@@ -35,12 +32,7 @@ public class ScheduleDAO {
         return days;
     }
 
-    /**
-     * 2. Lấy lịch làm việc hiện tại của một bác sĩ cụ thể.
-     * Dùng để đánh dấu tích (✔) vào các ngày bác sĩ đã chọn trước đó.
-     * @param doctorId ID của bác sĩ
-     * @return Map<Tên ngày, Trạng thái (True/False)>
-     */
+    // Lấy lịch làm việc hiện tại của một bác sĩ cụ thể
     public Map<String, Boolean> getSchedule(String doctorId) {
         Map<String, Boolean> scheduleMap = new HashMap<>();
         String sql = "SELECT Day, Is_Available FROM Doctor_Schedule WHERE Doctor_ID = ?";
@@ -64,17 +56,8 @@ public class ScheduleDAO {
         return scheduleMap;
     }
 
-    /**
-     * 3. Lưu hoặc Cập nhật lịch làm việc của bác sĩ.
-     * Sử dụng Transaction để đảm bảo toàn vẹn dữ liệu.
-     * @param doctorId ID của bác sĩ
-     * @param scheduleMap Map<String, Boolean> (Ngày trong tuần, Trạng thái làm việc)
-     * @return true nếu thành công, false nếu thất bại
-     */
+    // Lưu hoặc Cập nhật lịch làm việc của bác sĩ
     public boolean saveDoctorSchedule(String doctorId, Map<String, Boolean> scheduleMap) {
-        // Sử dụng cú pháp MySQL: INSERT ... ON DUPLICATE KEY UPDATE
-        // Nếu cặp (Doctor_ID, Day) đã có -> Cập nhật Is_Available.
-        // Nếu chưa có -> Thêm dòng mới.
         String sql = "INSERT INTO Doctor_Schedule (Doctor_ID, Day, Is_Available) VALUES (?, ?, ?) " +
                 "ON DUPLICATE KEY UPDATE Is_Available = VALUES(Is_Available)";
 

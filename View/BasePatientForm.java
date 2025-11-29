@@ -6,7 +6,7 @@ import java.awt.*;
 
 public abstract class BasePatientForm extends JPanel {
 
-    // Components cho Patient
+    // Components
     protected JTextField patientIdField;
     protected JTextField firstNameField;
     protected JTextField lastNameField;
@@ -16,7 +16,6 @@ public abstract class BasePatientForm extends JPanel {
     protected JTextField roomField; // Đã đổi
     protected JTextField addressField;
     protected JTextField registrationDateField;
-
     protected JButton saveButton;
     protected JButton cancelButton;
 
@@ -29,9 +28,7 @@ public abstract class BasePatientForm extends JPanel {
     protected final Color panelBgColor = Color.WHITE;
     protected final Dimension panelSize = new Dimension(800, 500);
 
-    /**
-     * Constructor
-     */
+   // Constructor
     public BasePatientForm(String titleText, String saveButtonText) {
         initComponents(saveButtonText);
         styleComponents(titleText);
@@ -59,9 +56,7 @@ public abstract class BasePatientForm extends JPanel {
         cancelButton = new JButton("Cancel");
     }
 
-    /**
-     * Styling cho các component của Patient
-     */
+    // Styling
     private void styleComponents(String titleText) {
         // 1. Panel chính
         setPreferredSize(panelSize);
@@ -101,9 +96,7 @@ public abstract class BasePatientForm extends JPanel {
         cancelButton.setForeground(Color.WHITE);
     }
 
-    /**
-     * SỬA ĐỔI: Layout cho các component của Patient
-     */
+    // Layout
     private void layoutComponents() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -174,14 +167,14 @@ public abstract class BasePatientForm extends JPanel {
         add(buttonPanel, gbc);
     }
 
-    // Hàm helper
+    // Helper function
     private JLabel createLabel(String text, Font font) {
         JLabel label = new JLabel(text);
         label.setFont(font);
         return label;
     }
 
-    // Getters cho các component của Patient
+    // Getters
     public JTextField getPatientIdField() { return patientIdField; }
     public JTextField getFirstNameField() { return firstNameField; }
     public JTextField getLastNameField() { return lastNameField; }

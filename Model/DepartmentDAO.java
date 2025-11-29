@@ -2,7 +2,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-import Java_project.Pattern.Department; // Giả sử class Department nằm trong package này
+import Java_project.Objects.Department; // Giả sử class Department nằm trong package này
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;

@@ -1,7 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,6 +18,7 @@ public class EmployeeDAO {
     public EmployeeDAO() {
     }
 
+    // Tải toàn bộ dữ liệu nhân viên
     public TableModel getAllEmployees() {
         TableModel model = null;
         String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR";
@@ -35,6 +36,7 @@ public class EmployeeDAO {
         return model;
     }
 
+    // Lấy ra toàn bộ Danh sách các khoa
     public List<String> getAllDepartmentNames() {
         List<String> deptNames = new ArrayList<>();
         String query = "SELECT DeptName FROM Department ORDER BY DeptName";
@@ -53,6 +55,7 @@ public class EmployeeDAO {
         return deptNames;
     }
 
+    // Thêm nhân viên
     public boolean addEmployee(Employee emp) {
         String sqlInfo = "INSERT INTO EMPLOYEE_INFOR (ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         String sqlAccount = "INSERT INTO Employee_Account (Username, Password, Emp_ID, Role) VALUES (?, ?, ?, 'Doctor')";
@@ -110,6 +113,7 @@ public class EmployeeDAO {
         }
     }
 
+    // Lấy ra thông tin employee bằng ID
     public Employee getEmployeeById(String idNumber) {
         String query = "SELECT ID_Number, Name, Address, Gender, DoB, Position, DeptName, Salary FROM EMPLOYEE_INFOR WHERE ID_Number = ?";
 
@@ -140,6 +144,7 @@ public class EmployeeDAO {
         return null;
     }
 
+    // Lấy ra thông tin employee bằng Username
     public Employee getEmployeeByUsername(String username) {
         String query = "SELECT i.* FROM EMPLOYEE_INFOR i " +
                 "JOIN Employee_Account a ON i.ID_Number = a.Emp_ID " +
@@ -172,6 +177,7 @@ public class EmployeeDAO {
         return null;
     }
 
+    // Cập nhật thông tin bệnh nhân
     public boolean updateEmployee(Employee employee) {
         String updateSQL = "UPDATE EMPLOYEE_INFOR SET Name=?, Address=?, Gender=?, DoB=?, Position=?, DeptName=?, Salary=? WHERE ID_Number=?";
 
@@ -197,6 +203,7 @@ public class EmployeeDAO {
         }
     }
 
+    // Xóa bệnh nhân bằng ID
     public boolean deleteEmployeeById(String idNumber) {
         String query = "DELETE FROM EMPLOYEE_INFOR WHERE ID_Number = ?";
 
@@ -214,22 +221,21 @@ public class EmployeeDAO {
         }
     }
 
+    // Xóa liên kết employee và department
     public boolean unlinkEmployeesFromDepartment(String deptName) {
-        String query = "UPDATE EMPLOYEE_INFOR SET DeptName = NULL WHERE DeptName = ?";
-
-        try (Connection conn = DatabaseConnector.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
-
-            pstmt.setString(1, deptName);
-            pstmt.executeUpdate();
+        String sql = "UPDATE EMPLOYEE_INFOR SET DeptName = NULL WHERE DeptName = ?";
+        try (java.sql.Connection conn = Java_project.DatabaseConnector.getConnection();
+             java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, deptName);
+            ps.executeUpdate();
             return true;
-
-        } catch (SQLException e) {
-            System.err.println("❌ Lỗi SQL khi ngắt kết nối nhân viên: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
     }
 
+    // Cập nhật thông tin cá nhân VÀ Mật khẩu (Dành cho Doctor tự sửa)
     public boolean updateEmployeeWithPassword(Employee emp) {
         // 1. SQL cập nhật thông tin cá nhân (Không cho sửa Lương, Chức vụ, Phòng ban)
         String sqlInfo = "UPDATE EMPLOYEE_INFOR SET Name=?, Address=?, Gender=?, DoB=? WHERE ID_Number=?";

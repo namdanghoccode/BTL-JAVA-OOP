@@ -3,8 +3,7 @@ package Java_project.Controller;
 import Java_project.View.AddEmployeeView;
 import Java_project.Model.EmployeeDAO;
 import Java_project.Model.DepartmentDAO;
-// [QUAN TRỌNG] Phải dùng Entity mới trong Model, không dùng Pattern nữa
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 
 import javax.swing.JOptionPane;
 import java.time.LocalDate;
@@ -54,15 +53,14 @@ public class AddEmployeeController {
         String deptName = view.getSelectedDepartment();
         String salaryString = view.getSalaryField().getText().trim();
 
-        // 2. [MỚI] Lấy thông tin tài khoản
+        // 2. Lấy thông tin tài khoản
         String username = view.getUsernameField().getText().trim();
-        // PasswordField trả về char[], cần chuyển sang String
         String password = new String(view.getPasswordField().getPassword()).trim();
 
-        // 3. Validate dữ liệu (Thêm check user/pass)
+        // 3. Validate dữ liệu
         if (idNumber.isEmpty() || name.isEmpty() || address.isEmpty() ||
                 dobString.isEmpty() || position.isEmpty() || salaryString.isEmpty() ||
-                username.isEmpty() || password.isEmpty() || // <-- Check thêm ở đây
+                username.isEmpty() || password.isEmpty() ||
                 gender == null || deptName == null) {
 
             JOptionPane.showMessageDialog(view, "Vui lòng điền đầy đủ tất cả các trường (bao gồm tài khoản)!", "Lỗi Thiếu Thông Tin", JOptionPane.WARNING_MESSAGE);
@@ -78,20 +76,20 @@ public class AddEmployeeController {
 
             Date dob = Date.valueOf(LocalDate.parse(dobString, DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
-            // 4. [MỚI] Tạo đối tượng Employee với đầy đủ 10 tham số (User + Pass)
+            // 4. Tạo đối tượng Employee bao gồm thông tin đăng nhập
             Employee newEmployee = new Employee(
                     idNumber, name, address, gender, dob, position, deptName, salary,
-                    username, password // <-- Truyền vào đây
+                    username, password
             );
 
-            // 5. Gọi DAO (Hàm này đã được sửa để Transaction cả 2 bảng)
+            // 5. Gọi DAO để thêm nhân viên và tài khoản
             boolean success = employeeDAO.addEmployee(newEmployee);
 
             if (success) {
                 JOptionPane.showMessageDialog(view, "Thêm nhân viên & Tạo tài khoản thành công!", "Thành công", JOptionPane.INFORMATION_MESSAGE);
                 view.clearForm();
 
-                // Logic cập nhật Head Doctor (giữ nguyên)
+                // Cập nhật Head Doctor nếu chức vụ là Head Doctor
                 if (position.equalsIgnoreCase("Head Doctor")) {
                     boolean updateDeptSuccess = departmentDAO.updateHeadDoctor(deptName, idNumber, name);
                     if (updateDeptSuccess) {

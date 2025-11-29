@@ -1,20 +1,20 @@
-package Java_project.Pattern;
+package Java_project.Objects;
 
-import java.sql.Date; // Cần import kiểu Date cho CSDL
+import java.sql.Date;
 
-// Class để chứa dữ liệu bệnh nhân
 public class Patient {
-    private int patientId;
-    private String firstName;
-    private String lastName;
-    private Date dateOfBirth;
-    private String gender;
-    private String phoneNumber;
-    private String room;
-    private String address;
-    private Date registrationDate;
+    // Các thông tin trong hồ sơ bệnh án
+    private int patientId;          // Mã hồ sơ bệnh nhân (tự tăng)
+    private String firstName;       // Tên
+    private String lastName;        // Họ
+    private Date dateOfBirth;       // Ngày sinh
+    private String gender;          // Giới tính
+    private String phoneNumber;     // Số điện thoại
+    private String room;            // Số phòng đang nằm (nếu có)
+    private String address;         // Địa chỉ nhà
+    private Date registrationDate;  // Ngày đăng ký hồ sơ
 
-    // Thêm constructor
+    // Hàm khởi tạo: Tạo hồ sơ bệnh nhân mới
     public Patient(int patientId, String firstName, String lastName, Date dateOfBirth, String gender, String phoneNumber, String roomNO, String address, Date registrationDate) {
         this.patientId = patientId;
         this.firstName = firstName;
@@ -27,7 +27,7 @@ public class Patient {
         this.registrationDate = registrationDate;
     }
 
-    // Getters
+    // --- Các hàm Getter: Lấy thông tin hồ sơ ---
     public int getPatientId() { return patientId; }
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }

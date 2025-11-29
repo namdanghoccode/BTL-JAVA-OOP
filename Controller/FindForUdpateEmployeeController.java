@@ -1,7 +1,6 @@
 package Java_project.Controller;
 
-// [QUAN TRỌNG] Sửa dòng import này: Dùng Model.Employee thay vì Pattern.Employee
-import Java_project.Pattern.Employee;
+import Java_project.Objects.Employee;
 import Java_project.View.FindIdEmployeeForUdpateView;
 import Java_project.View.UpdateEmployeeView;
 import Java_project.Model.EmployeeDAO;
@@ -11,8 +10,11 @@ import java.awt.Container;
 
 public class FindForUdpateEmployeeController {
 
+    // View tìm kiếm nhân viên
     private final FindIdEmployeeForUdpateView findView;
+    // View cập nhật thông tin nhân viên
     private final UpdateEmployeeView updateView;
+    // Đối tượng truy cập dữ liệu nhân viên
     private final EmployeeDAO employeeDAO;
 
     public FindForUdpateEmployeeController(FindIdEmployeeForUdpateView findView,
@@ -25,11 +27,12 @@ public class FindForUdpateEmployeeController {
         initListeners();
     }
 
+    // Gán sự kiện cho nút tìm kiếm
     private void initListeners() {
-        // Lắng nghe sự kiện nút "Find Employee ID"
         this.findView.getFindButton().addActionListener(e -> handleFindEmployee());
     }
 
+    // Xử lý tìm kiếm nhân viên và chuyển màn hình
     private void handleFindEmployee() {
         String idNumber = findView.getIdNumberField().getText().trim();
 
@@ -38,12 +41,9 @@ public class FindForUdpateEmployeeController {
             return;
         }
 
-        // Gọi DAO lấy nhân viên (Lúc này nó trả về Model.Employee)
         Employee foundEmployee = employeeDAO.getEmployeeById(idNumber);
 
         if (foundEmployee != null) {
-            // Chuyển dữ liệu từ Entity sang View để hiển thị
-            // Lưu ý: convert java.sql.Date sang String
             String dobStr = (foundEmployee.getDob() != null) ? foundEmployee.getDob().toString() : "";
 
             updateView.setEmployeeData(
@@ -57,7 +57,6 @@ public class FindForUdpateEmployeeController {
                     foundEmployee.getSalary()
             );
 
-            // Chuyển màn hình từ FindView sang UpdateView
             switchPanel(findView, updateView);
 
         } else {
@@ -65,7 +64,7 @@ public class FindForUdpateEmployeeController {
         }
     }
 
-    // Hàm tiện ích để chuyển đổi Panel
+    // Hàm tiện ích để chuyển đổi giữa các Panel
     private void switchPanel(JPanel currentPanel, JPanel nextPanel) {
         Container parent = currentPanel.getParent();
         if (parent != null) {

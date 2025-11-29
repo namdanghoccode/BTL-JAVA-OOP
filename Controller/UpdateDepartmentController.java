@@ -1,47 +1,42 @@
 package Java_project.Controller;
 
-import Java_project.Model.DepartmentDAO; // Import DAO của Department
-import Java_project.View.UpdateDepartmentView; // Import View cập nhật Department
+import Java_project.Model.DepartmentDAO;
+import Java_project.View.UpdateDepartmentView;
 import javax.swing.*;
 
 public class UpdateDepartmentController {
 
+    // View chứa form cập nhật phòng ban
     private final UpdateDepartmentView view;
+    // DAO để tương tác với cơ sở dữ liệu Department
     private final DepartmentDAO dao;
-    private final DepartmentController departmentController; // Để làm mới (refresh) JTable chính
+    // Controller chính để refresh lại bảng danh sách phòng ban sau khi update
+    private final DepartmentController departmentController;
 
-    /**
-     * Constructor cho UpdateDepartmentController.
-     */
     public UpdateDepartmentController(UpdateDepartmentView view, DepartmentDAO dao, DepartmentController departmentController) {
         this.view = view;
         this.dao = dao;
         this.departmentController = departmentController;
 
-        // Gắn các trình lắng nghe
         attachListeners();
     }
 
+    // Gắn sự kiện cho các nút chức năng trên View
     private void attachListeners() {
-        // Nút "Cập nhật" (tên biến là saveButton trong UpdateDepartmentView)
         view.getSaveButton().addActionListener(e -> saveUpdatedDepartment());
 
-        // Nút "Hủy bỏ"
         view.getCancelButton().addActionListener(e -> resetForm());
     }
 
-    /**
-     * Lấy dữ liệu từ form, kiểm tra (validate) và gọi DAO để cập nhật CSDL.
-     */
+    // Thực hiện logic cập nhật thông tin phòng ban vào CSDL
     private void saveUpdatedDepartment() {
         try {
-            // --- 1. Lấy dữ liệu từ View ---
+            // Lấy dữ liệu từ giao diện
             String deptIDStr = view.getDeptIDField().getText();
             String deptName = view.getDeptNameField().getText();
             String location = view.getLocationField().getText();
 
-            // --- 2. Kiểm tra (validate) dữ liệu ---
-            // Cập nhật: Kiểm tra nếu ID không được tải vào (sử dụng placeholder mới)
+            // Validate dữ liệu đầu vào
             if (deptIDStr.trim().isEmpty() || deptIDStr.equals("(Select department to edit)")) {
                 JOptionPane.showMessageDialog(view, "Error: Department ID not loaded. Please find a department first.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -52,7 +47,7 @@ public class UpdateDepartmentController {
                 return;
             }
 
-            int deptID = Integer.parseInt(deptIDStr);
+            int deptID;
             try {
                 deptID = Integer.parseInt(deptIDStr);
             } catch (NumberFormatException e) {
@@ -60,20 +55,19 @@ public class UpdateDepartmentController {
                 return;
             }
 
-            // --- 3. Gọi DAO để cập nhật ---
+            // Gọi DAO để thực hiện update
             boolean success = dao.updateDepartment(
                     deptID,
                     deptName,
                     location
             );
 
-            // 4. Phản hồi cho người dùng
             if (success) {
                 JOptionPane.showMessageDialog(view, "Department updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
 
-                // Tự động làm mới JTable bên DepartmentView
+                // Cập nhật lại bảng hiển thị
                 departmentController.loadData();
-                resetForm(); // Reset form sau khi cập nhật thành công
+                resetForm();
             } else {
                 JOptionPane.showMessageDialog(view, "Update failed. Please check if ID exists or Department Name is unique.", "Error", JOptionPane.ERROR_MESSAGE);
             }
@@ -84,16 +78,12 @@ public class UpdateDepartmentController {
         }
     }
 
-    /**
-     * Đặt lại form về trạng thái ban đầu.
-     */
+    // Xóa trắng form hoặc đưa về trạng thái mặc định
     private void resetForm() {
-        // CẬP NHẬT: Thay thế placeholder "Auto create" bằng hướng dẫn hoặc để trống
-        view.getDeptIDField().setText("(Select department to edit)"); // Đặt placeholder mới
+        view.getDeptIDField().setText("(Select department to edit)");
         view.getDeptNameField().setText("");
         view.getLocationField().setText("");
 
-        // Đảm bảo trường ID luôn không cho sửa khi form ở trạng thái reset
         view.getDeptIDField().setEditable(false);
     }
 }

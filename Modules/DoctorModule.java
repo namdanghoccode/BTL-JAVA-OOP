@@ -1,74 +1,71 @@
 package Java_project.Modules;
 
+import Java_project.Controller.AppointmentDoctorController;
 import Java_project.Controller.DoctorPersonalInfoController;
 import Java_project.Controller.DoctorUpdateInfoController;
-import Java_project.Controller.ReceptionDoctorController;
-import Java_project.Pattern.Employee;
-import Java_project.Model.EmployeeDAO;
+import Java_project.Controller.MainDoctorController;
 import Java_project.Model.DoctorUserDAO;
+import Java_project.Model.EmployeeDAO;
+import Java_project.View.AppointmentDoctorView;
 import Java_project.View.DoctorPersonalInfoView;
 import Java_project.View.DoctorUpdateInfoView;
+import Java_project.Objects.Employee;
 
 import javax.swing.*;
 import java.util.Map;
 
-// [SỬA] Implement interface IModule với kiểu T là ReceptionDoctorController
-public class DoctorModule implements IModule<ReceptionDoctorController> {
+public class DoctorModule {
 
-    // Giữ lại biến này để dùng trong initialize() hoặc các hàm tiện ích
-    private final ReceptionDoctorController mainController;
+    // Controller điều phối giao diện Bác sĩ
+    private final MainDoctorController mainController;
+    // Đối tượng xử lý dữ liệu nhân viên/bác sĩ
     private final EmployeeDAO employeeDAO;
 
-    // Views
+    // Các thành phần View và Controller nội bộ
     private DoctorPersonalInfoView personalInfoView;
     private DoctorUpdateInfoView updateInfoView;
-
-    // Controllers
-    private DoctorUpdateInfoController updateInfoController;
     private DoctorPersonalInfoController personalInfoController;
+    private DoctorUpdateInfoController updateInfoController;
 
-    public DoctorModule(ReceptionDoctorController mainController, EmployeeDAO employeeDAO) {
+    public DoctorModule(MainDoctorController mainController, EmployeeDAO employeeDAO) {
         this.mainController = mainController;
         this.employeeDAO = employeeDAO;
     }
 
-    @Override
+    // Khởi tạo màn hình thông tin cá nhân và cập nhật
     public void initialize() {
-        // 1. Khởi tạo Views
         this.personalInfoView = new DoctorPersonalInfoView();
         this.updateInfoView = new DoctorUpdateInfoView();
-
-        // 2. Khởi tạo Controllers
-        // Lưu ý: personalInfoController cần mainController, ta lấy từ field đã lưu trong constructor
         this.personalInfoController = new DoctorPersonalInfoController(personalInfoView, employeeDAO, mainController);
         this.updateInfoController = new DoctorUpdateInfoController(updateInfoView, employeeDAO);
     }
 
-    @Override
-    // [SỬA] Cập nhật tham số để khớp với Interface IModule
-    public void registerActions(Map<String, Runnable> actionMap, ReceptionDoctorController controller) {
+    // Gán hành động cho các nút trên menu Bác sĩ
+    public void registerActions(Map<String, Runnable> actionMap, MainDoctorController controller) {
 
-        // --- Action: Personal Info ---
         actionMap.put("Personal Info", () -> personalInfoController.showPersonalInfo());
 
-        // --- Action: Update Personal Info ---
         actionMap.put("Update Personal Info", () -> {
             String currentUser = DoctorUserDAO.getCurrentUsername();
-
             if (validateSession(currentUser)) {
                 Employee emp = employeeDAO.getEmployeeByUsername(currentUser);
                 if (emp != null) {
                     updateInfoView.setEmployeeData(emp);
-                    // Sử dụng biến 'controller' được truyền vào từ tham số (hoặc dùng this.mainController đều được vì chúng là một)
                     controller.switchContentPanel(updateInfoView);
                 } else {
                     showError("Không tìm thấy hồ sơ để cập nhật!");
                 }
             }
         });
+
+        actionMap.put("Appointment", () -> {
+            AppointmentDoctorView appView = new AppointmentDoctorView();
+            new AppointmentDoctorController(appView);
+            controller.switchContentPanel(appView);
+        });
     }
 
-    // Các hàm tiện ích
+    // Kiểm tra phiên đăng nhập có hợp lệ không
     private boolean validateSession(String user) {
         if (user == null || user.isEmpty()) {
             JOptionPane.showMessageDialog(mainController.getView().getFrame(), "Phiên đăng nhập hết hạn!", "Lỗi", JOptionPane.ERROR_MESSAGE);
@@ -77,6 +74,7 @@ public class DoctorModule implements IModule<ReceptionDoctorController> {
         return true;
     }
 
+    // Hiển thị thông báo lỗi
     private void showError(String msg) {
         JOptionPane.showMessageDialog(mainController.getView().getFrame(), msg, "Lỗi", JOptionPane.ERROR_MESSAGE);
     }

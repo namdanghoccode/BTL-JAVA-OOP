@@ -5,7 +5,6 @@ import javax.swing.border.Border;
 import java.awt.*;
 
 public abstract class BaseRoomForm extends JPanel {
-
     // Components
     protected JTextField idField;
     protected JTextField roomNoField;
@@ -26,18 +25,14 @@ public abstract class BaseRoomForm extends JPanel {
     protected final Color panelBgColor = Color.WHITE;
     protected final Dimension panelSize = new Dimension(800, 500);
 
-    /**
-     * Constructor
-     */
+    // Constructor
     public BaseRoomForm(String titleText, String saveButtonText) {
         initComponents(saveButtonText);
         styleComponents(titleText);
         layoutComponents();
     }
 
-    /**
-     * Chỉ khởi tạo các đối tượng
-     */
+    // Khởi tạo các thành phần
     private void initComponents(String saveButtonText) {
         idField = new JTextField(15);
         roomNoField = new JTextField(15);
@@ -56,9 +51,7 @@ public abstract class BaseRoomForm extends JPanel {
         cancelButton = new JButton("Cancel");
     }
 
-    /**
-     * SỬA LỖI: Xóa code "Auto create" để cho phép nhập ID
-     */
+    // Styling
     private void styleComponents(String titleText) {
         // 1. Panel chính
         setPreferredSize(panelSize);
@@ -96,9 +89,7 @@ public abstract class BaseRoomForm extends JPanel {
         cancelButton.setForeground(Color.WHITE);
     }
 
-    /**
-     * Tập trung code layout (Giữ nguyên)
-     */
+    // Layout
     private void layoutComponents() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();

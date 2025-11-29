@@ -1,7 +1,7 @@
 package Java_project.Model;
 
 import Java_project.DatabaseConnector;
-import Java_project.Pattern.Patient;
+import Java_project.Objects.Patient;
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
@@ -9,9 +9,7 @@ import java.util.ArrayList;
 
 public class PatientDAO {
 
-    /**
-     * Lấy tất cả các bệnh nhân (Đã đúng).
-     */
+    // Lấy danh sách tất cả bệnh nhân và trả về dưới dạng TableModel cho JTable
     public DefaultTableModel getAllPatients() throws SQLException {
         String sqlQuery = "select * from patient";
 
@@ -27,9 +25,7 @@ public class PatientDAO {
         }
     }
 
-    /**
-     * Phương thức helper để xây dựng TableModel (Đã đúng).
-     */
+    // Hàm hỗ trợ chuyển đổi ResultSet thành DefaultTableModel
     private DefaultTableModel buildTableModel(ResultSet rs) throws SQLException {
         ResultSetMetaData metaData = rs.getMetaData();
         int columnCount = metaData.getColumnCount();
@@ -57,12 +53,8 @@ public class PatientDAO {
         return model;
     }
 
-    /**
-     * SỬA LỖI: Thêm bệnh nhân với đúng tên cột CSDL (PascalCase và RoomNO).
-     */
+    // Thêm bệnh nhân mới vào CSDL
     public boolean addPatient(String firstName, String lastName, Date dateOfBirth, String gender, String phoneNumber, String roomNO, String address, Date registrationDate) {
-
-        // SỬA: Dùng tên cột từ CSDL (khớp với image_12a5e5.png và yêu cầu của bạn)
         String sqlQuery = "INSERT INTO patient (FirstName, LastName, DateOfBirth, Gender, PhoneNumber, RoomNO, Address, RegistrationDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try(Connection conn = DatabaseConnector.getConnection();
@@ -73,7 +65,7 @@ public class PatientDAO {
             ps.setDate(3, dateOfBirth);
             ps.setString(4, gender);
             ps.setString(5, phoneNumber);
-            ps.setString(6, roomNO); // SỬA: Gán giá trị cho RoomNO
+            ps.setString(6, roomNO);
             ps.setString(7, address);
             ps.setDate(8, registrationDate);
 
@@ -86,11 +78,8 @@ public class PatientDAO {
         }
     }
 
-    /**
-     * SỬA LỖI: Lấy bệnh nhân bằng ID và đọc đúng tên cột (PascalCase).
-     */
+    // Lấy thông tin chi tiết của một bệnh nhân theo ID
     public Patient getPatientById(int patientId) {
-        // SỬA: Dùng 'PatientId' (khớp với image_12a5e5.png)
         String query = "SELECT * FROM patient WHERE PatientId = ?";
         Patient patient = null;
 
@@ -101,7 +90,6 @@ public class PatientDAO {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    // SỬA: Lấy dữ liệu bằng tên cột PascalCase
                     String firstName = rs.getString("FirstName");
                     String lastName = rs.getString("LastName");
                     Date dateOfBirth = rs.getDate("DateOfBirth");
@@ -109,10 +97,8 @@ public class PatientDAO {
                     String phoneNumber = rs.getString("PhoneNumber");
                     String address = rs.getString("Address");
                     Date registrationDate = rs.getDate("RegistrationDate");
-                    String roomNO = rs.getString("RoomNO"); // SỬA: Lấy RoomNO (theo yêu cầu)
+                    String roomNO = rs.getString("RoomNO");
 
-                    // SỬA: Gọi constructor Patient mới (giả định)
-                    // (Bạn cần đảm bảo file Patient.java cũng dùng roomNO)
                     patient = new Patient(patientId, firstName, lastName, dateOfBirth, gender, phoneNumber, roomNO, address, registrationDate);
                 }
             }
@@ -122,16 +108,12 @@ public class PatientDAO {
         return patient;
     }
 
-    /**
-     * SỬA LỖI: Cập nhật bệnh nhân với đúng tên cột (PascalCase, RoomNO, PatientId).
-     */
+    // Cập nhật thông tin bệnh nhân
     public boolean updatePatient(int patientId, String firstName, String lastName, Date dateOfBirth, String gender, String phoneNumber, String roomNO, String address, Date registrationDate) {
-
-        // SỬA: Cập nhật tất cả các cột PascalCase
         String sqlQuery = "UPDATE patient SET "
                 + "FirstName = ?, LastName = ?, DateOfBirth = ?, Gender = ?, "
                 + "PhoneNumber = ?, RoomNO = ?, Address = ?, RegistrationDate = ? "
-                + "WHERE PatientId = ?"; // SỬA: Dùng PatientId
+                + "WHERE PatientId = ?";
 
         try (Connection conn = DatabaseConnector.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlQuery)) {
@@ -141,10 +123,10 @@ public class PatientDAO {
             ps.setDate(3, dateOfBirth);
             ps.setString(4, gender);
             ps.setString(5, phoneNumber);
-            ps.setString(6, roomNO); // SỬA: Dùng roomNO
+            ps.setString(6, roomNO);
             ps.setString(7, address);
             ps.setDate(8, registrationDate);
-            ps.setInt(9, patientId); // SỬA: Gán PatientId cho mệnh đề WHERE
+            ps.setInt(9, patientId);
 
             int rowsAffected = ps.executeUpdate();
             return rowsAffected > 0;
@@ -155,11 +137,8 @@ public class PatientDAO {
         }
     }
 
-    /**
-     * SỬA LỖI: Xóa bệnh nhân bằng 'PatientId'.
-     */
+    // Xóa bệnh nhân khỏi hệ thống
     public boolean deletePatient(int patientId) {
-        // SỬA: Dùng 'PatientId' (khớp với image_12a5e5.png)
         String query = "DELETE FROM patient WHERE PatientId = ?";
 
         try (Connection conn = DatabaseConnector.getConnection();
